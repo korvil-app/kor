@@ -20,7 +20,7 @@ O **S.O.K.** não é uma IA — é o sistema operacional que liga tudo e guarda 
 | KORVIL | https://github.com/korvil-app/korvil-app | https://korvil-app.github.io/korvil-app/ |
 | Alfa | https://github.com/korvil-app/alfa | https://korvil-app.github.io/alfa/ |
 | S.O.K. | https://github.com/korvil-app/sok | https://korvil-app.github.io/sok/ |
-| K-A.I | https://github.com/korvil-app/kai-app | https://korvil-app.github.io/kai-app/ |
+| K-A.I | https://github.com/korvil-app/kai | https://korvil-app.github.io/kai/ |
 | K-B.D | https://github.com/korvil-app/kbd | https://korvil-app.github.io/kbd/ |
 | K-O.R | https://github.com/korvil-app/kor | https://korvil-app.github.io/kor/ |
 | Forja | https://github.com/korvil-app/forja | https://korvil-app.github.io/forja/ |
