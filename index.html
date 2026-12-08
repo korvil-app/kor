@@ -33,7 +33,7 @@
         background:var(--bg);
         color:var(--text);
         font-family:"Google Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        font-size:13.5px;
+        font-size:13px;
         -webkit-font-smoothing:antialiased;
       }
       button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
@@ -78,10 +78,15 @@
 
       /* ---------- Área de trabalho ---------- */
       .workspace{ flex:1; display:flex; min-height:0; }
+      /* Ordem das telas: menu | conversa e produção | Preview renderizado | Run settings */
+      .sidebar{ order:1; }
+      .chat{ order:2; }
+      .stage{ order:3; }
+      .settings{ order:4; }
 
       /* ---------- Menu da esquerda (AI Studio) ---------- */
       .sidebar{
-        width:224px; flex:none;
+        width:198px; flex:none;
         background:var(--sidebar);
         display:flex; flex-direction:column;
         padding:12px 10px 10px;
@@ -135,7 +140,7 @@
 
       /* ---------- Meio: conversa e produção ---------- */
       .chat{
-        width:348px; flex:none;
+        width:300px; flex:none;
         border-right:1px solid var(--border-soft);
         display:flex; flex-direction:column; min-height:0;
         background:var(--panel);
@@ -203,7 +208,7 @@
       }
       .send-btn:disabled{ background:var(--hover); color:var(--text-faint); cursor:default; }
 
-      /* ---------- Centro: Preview / Code ---------- */
+      /* ---------- Direita: Preview / Code (projeto renderizado) ---------- */
       .stage{ flex:1; min-width:0; display:flex; flex-direction:column; background:var(--panel); }
       .stage-bar{
         display:flex; align-items:center; gap:6px;
@@ -225,7 +230,7 @@
         padding:5px 12px; min-height:30px; background:var(--panel);
       }
       .edit-btn:hover{ background:var(--hover); color:var(--text); }
-      .stage-body{ flex:1; overflow:auto; padding:22px; display:flex; justify-content:center; align-items:flex-start; }
+      .stage-body{ flex:1; overflow:auto; padding:14px; display:flex; justify-content:center; align-items:flex-start; }
       .stage-body.code-mode{ padding:0; display:block; }
       .code-view{
         display:none; margin:0; height:100%;
@@ -238,7 +243,7 @@
 
       /* App renderizado no Preview (Korvil Auto WhatsApp) */
       .wa-app{
-        width:100%; max-width:600px;
+        width:100%; max-width:520px;
         background:radial-gradient(120% 90% at 50% 0%, #0d2438 0%, #071522 55%, #050f18 100%);
         color:#e6f2f8; border-radius:10px; overflow:hidden;
         box-shadow:0 4px 28px rgba(7,21,34,.35);
@@ -255,13 +260,13 @@
         font-size:9.5px; color:#bfe3f5; border:1px solid rgba(56,189,248,.35);
         padding:3px 9px; border-radius:999px;
       }
-      .wa-hero{ padding:20px 22px 6px; text-align:center; }
+      .wa-hero{ padding:16px 18px 4px; text-align:center; }
       .wa-badge{
         display:inline-block; font-size:9px; letter-spacing:.14em; color:#7dd3fc;
         border:1px solid rgba(56,189,248,.4); border-radius:999px; padding:3px 10px;
       }
       .wa-hero h2{
-        margin:12px 0 6px; font-size:21px; line-height:1.25; font-weight:700; color:#fff;
+        margin:10px 0 5px; font-size:19px; line-height:1.25; font-weight:700; color:#fff;
       }
       .wa-hero h2 em{
         font-style:normal;
@@ -300,7 +305,7 @@
 
       /* ---------- Direita: Run settings ---------- */
       .settings{
-        width:296px; flex:none;
+        width:254px; flex:none;
         border-left:1px solid var(--border-soft);
         background:var(--panel);
         overflow-y:auto; padding:12px 16px 18px;
@@ -367,29 +372,104 @@
       .adv-row svg{ margin-left:auto; color:var(--text-faint); }
 
       .scrim{ display:none; }
+      .app[hidden]{ display:none; }
 
-      @media (max-width: 1240px){
-        .chat{ width:308px; }
-        .settings{ width:264px; }
+      /* ---------- Página inicial do projeto ---------- */
+      .home{
+        min-height:100dvh; display:flex; flex-direction:column;
+        background:#04070c; color:#e8f1f8;
       }
-      @media (max-width: 980px){
-        .app{ height:auto; min-height:100dvh; }
-        .workspace{ flex-direction:column; }
-        .sidebar{ display:none; }
-        .sidebar.open{
-          display:flex; position:fixed; inset:0 auto 0 0; z-index:40;
-          width:248px; box-shadow:0 0 60px rgba(0,0,0,.3); height:100dvh;
-        }
-        .scrim{ position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:30; }
-        .scrim.show{ display:block; }
-        .menu-btn{ display:grid; }
-        .chat{ width:100%; border-right:0; border-bottom:1px solid var(--border-soft); }
-        .messages{ overflow:visible; }
-        .stage{ min-height:520px; }
-        .stage-body{ min-height:440px; }
-        .settings{ width:100%; border-left:0; border-top:1px solid var(--border-soft); }
+      .home[hidden]{ display:none; }
+      .home-top{ text-align:center; padding:36px 16px 4px; }
+      .home-logo{ font-size:clamp(30px, 6vw, 54px); font-weight:800; letter-spacing:.18em; line-height:1.1; }
+      .home-logo em{ font-style:normal; color:#38bdf8; }
+      .home-sub{ margin-top:7px; color:#8fb0c4; font-size:13px; letter-spacing:.05em; }
+      .home-access{ margin-top:3px; color:#5f7d90; font-size:11.5px; }
+      .home-flow{
+        flex:1; display:flex; align-items:center; justify-content:center;
+        gap:10px; padding:18px 14px;
+      }
+      .h-node{
+        border:1px solid rgba(56,189,248,.35); background:rgba(56,189,248,.06);
+        border-radius:14px; padding:16px 18px; text-align:center; min-width:0;
+      }
+      .h-node strong{ display:block; font-size:19px; letter-spacing:.08em; white-space:nowrap; }
+      .h-node span{ display:block; margin-top:4px; font-size:11.5px; color:#8fb0c4; }
+      .h-node .h-tag{ font-size:9.5px; letter-spacing:.16em; color:#7dd3fc; margin:0 0 6px; }
+      .h-alfa{ border-color:#38bdf8; box-shadow:0 0 0 1px rgba(56,189,248,.35); }
+      .h-arrow{ color:#38bdf8; font-size:20px; flex:none; }
+      .h-trinity{
+        border:1px dashed rgba(125,211,252,.4); border-radius:14px;
+        padding:12px; text-align:center; min-width:0;
+      }
+      .h-trinity .h-tag{ font-size:9.5px; letter-spacing:.16em; color:#7dd3fc; display:block; margin-bottom:8px; }
+      .h-trio{ display:flex; gap:8px; }
+      .h-ia{
+        border:1px solid rgba(125,211,252,.3); background:rgba(255,255,255,.04);
+        color:#e8f1f8; border-radius:10px; padding:10px 12px;
+        font-size:14px; font-weight:600; min-height:44px; white-space:nowrap;
+      }
+      .h-ia small{ display:block; font-size:10.5px; font-weight:400; color:#8fb0c4; margin-top:2px; }
+      .h-ia:disabled{ opacity:.45; cursor:default; }
+      .h-kor{ border-color:#22c55e; background:rgba(34,197,94,.12); cursor:pointer; }
+      .h-kor:hover{ background:rgba(34,197,94,.22); }
+      .h-kor small{ color:#a7e8c0; }
+      .home-foot{ text-align:center; padding:0 16px 28px; color:#8fb0c4; font-size:12.5px; letter-spacing:.05em; }
+
+      /* ---------- Sempre horizontal: computador e celular ----------
+         As colunas ficam lado a lado em qualquer largura; no celular
+         elas só ficam mais estreitas, nunca empilham na vertical. */
+      @media (max-width: 1240px){
+        .chat{ width:272px; }
+        .settings{ width:228px; }
+        .wa-app{ max-width:470px; }
+      }
+      @media (max-width: 1020px){
+        .sidebar{ width:158px; }
+        .chat{ width:232px; }
+        .settings{ width:196px; }
+        .wa-app{ max-width:420px; }
         .bar-btn .bar-txt{ display:none; }
-        .wa-grid{ grid-template-columns:1fr; }
+      }
+      @media (max-width: 700px){
+        body{ font-size:12px; }
+        .appbar{ padding:0 8px; gap:4px; }
+        .appbar .proj-title{ font-size:12px; }
+        .back-btn{ font-size:0; gap:0; padding:6px; }
+        .back-btn svg{ width:18px; height:18px; }
+        .sidebar{ width:46px; padding:10px 4px; }
+        .brand{ justify-content:center; padding:2px 0 10px; }
+        .brand .name{ display:none; }
+        .brand .panel-ic{ display:none; }
+        .nav-label{ display:none; }
+        .nav-item{ font-size:0; justify-content:center; gap:0; padding:7px 0; }
+        .nav-item .chev, .nav-item .tag{ display:none; }
+        .upgrade{ display:none; }
+        .side-icons{ display:none; }
+        .side-foot{ justify-content:center; padding:7px 0 2px; }
+        .side-foot .mail{ display:none; }
+        .chat{ flex:0 0 27%; width:auto; min-width:0; }
+        .messages{ padding:4px 8px 8px; }
+        .chat-head{ padding:8px 8px 4px; }
+        .run-status{ padding:2px 8px 6px; }
+        .chat-input{ padding:6px 6px 8px; }
+        .stage-bar{ padding:6px; }
+        .stage-body{ padding:8px; }
+        .wa-hero{ padding:12px 10px 4px; }
+        .wa-hero h2{ font-size:15px; }
+        .wa-grid{ padding:8px; gap:8px; }
+        .settings{ flex:0 0 19%; width:auto; min-width:0; padding:10px 7px 14px; }
+        .home-flow{ gap:3px; padding:12px 2px; }
+        .h-node{ padding:8px 5px; border-radius:10px; }
+        .h-node strong{ font-size:12px; white-space:normal; }
+        .h-node span{ font-size:9px; }
+        .h-node .h-tag{ font-size:8px; letter-spacing:.08em; }
+        .h-arrow{ font-size:10px; }
+        .h-trinity{ flex:1 1 auto; padding:6px; border-radius:10px; }
+        .h-trinity .h-tag{ font-size:8px; letter-spacing:.08em; margin-bottom:5px; }
+        .h-trio{ gap:4px; }
+        .h-ia{ flex:1; min-width:0; padding:6px 3px; font-size:10.5px; border-radius:8px; white-space:normal; text-align:center; }
+        .h-ia small{ font-size:8px; }
       }
       @media (prefers-reduced-motion: reduce){
         .building .dot{ animation:none; }
@@ -398,7 +478,44 @@
     </style>
   </head>
   <body>
-    <div class="app">
+    <!-- ===== Página inicial do projeto ===== -->
+    <div class="home" id="homeView">
+      <header class="home-top">
+        <div class="home-logo">KORV<em>I</em>L APP</div>
+        <div class="home-sub">app pronto pra clientes</div>
+        <div class="home-access">Daqui pra baixo, acesso só interno</div>
+      </header>
+
+      <div class="home-flow" aria-label="Estrutura do projeto">
+        <div class="h-node h-alfa">
+          <span class="h-tag">PRIMEIRO · PRIMÁRIO</span>
+          <strong>ALFA</strong>
+        </div>
+        <div class="h-arrow" aria-hidden="true">→</div>
+        <div class="h-node">
+          <strong>S.O.K.</strong>
+          <span>Sistema Operacional</span>
+        </div>
+        <div class="h-arrow" aria-hidden="true">→</div>
+        <div class="h-trinity">
+          <span class="h-tag">TRINDADE</span>
+          <div class="h-trio">
+            <button class="h-ia" type="button" disabled>K-A.I<small>Arquiteto · Todas as IA</small></button>
+            <button class="h-ia" type="button" disabled>K-B.D<small>Engenheiro</small></button>
+            <button class="h-ia h-kor" type="button" id="openKor">K-O.R<small>Construtor · abrir</small></button>
+          </div>
+        </div>
+        <div class="h-arrow" aria-hidden="true">→</div>
+        <div class="h-node">
+          <strong>FORJA</strong>
+          <span>Ômega, por último</span>
+        </div>
+      </div>
+
+      <p class="home-foot">Fluxo: Alfa → Ômega</p>
+    </div>
+
+    <div class="app" id="korView" hidden>
       <!-- ===== Barra superior ===== -->
       <header class="appbar">
         <button class="icon-btn menu-btn" id="menuBtn" aria-label="Abrir menu">
@@ -549,80 +666,12 @@
           </div>
           <div class="side-foot">
             <span class="avatar">K</span>
-            <span>korvil.p@gmail.com</span>
+            <span class="mail">korvil.p@gmail.com</span>
           </div>
         </aside>
         <div class="scrim" id="scrim"></div>
 
-        <!-- ===== Meio: conversa e produção ===== -->
-        <section class="chat" aria-label="Conversa e produção">
-          <div class="chat-head">
-            <span class="model-name">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2z"/></svg>
-              Gemini
-            </span>
-            <button class="icon-btn add-btn" aria-label="Nova conversa" style="width:30px;height:30px">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
-            </button>
-          </div>
-
-          <div class="messages" id="messages">
-            <div class="msg">
-              <div class="m-meta">
-                <svg class="spark-ic" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2z"/></svg>
-                Gemini 4 Hydrogen • Concluído
-              </div>
-              <ul>
-                <li>Pausa humanizada aleatória configurável (15 a 30 segundos) entre mensagens.</li>
-                <li>Painel de mensagens agendadas com barra de progresso em tempo real, botões de pausar, reagendar, disparar agora e excluir.</li>
-                <li>Histórico detalhado de disparos com taxa de sucesso, data/hora e motivos de falha se houver.</li>
-              </ul>
-              <h4>Instruções de Uso</h4>
-              <ol>
-                <li>Abra o link do aplicativo no navegador do celular ou computador.</li>
-                <li>Clique no botão do topo <span class="code-chip">[INSTALAR APP NO CELULAR]</span> para adicionar o ícone à tela inicial.</li>
-                <li>Com o número 5513297628093 no campo, clique em <span class="code-chip">[GERAR CÓDIGO DE CONEXÃO 8 DÍGITOS]</span>.</li>
-                <li>Copie o código exibido e no WhatsApp acesse: Menu (3 pontinhos) &gt; Aparelhos conectados &gt; Conectar aparelho &gt; Conectar com número de telefone e insira o código.</li>
-                <li>Após o status mudar para <strong>CONECTADO REAL</strong>, selecione ou importe os contatos, escolha a mensagem com variáveis <span class="code-chip">{nome}</span> e clique em <span class="code-chip">[AGENDAR ENVIO AUTOMÁTICO SOZINHO]</span> ou <span class="code-chip">[ENVIAR AGORA]</span>.</li>
-              </ol>
-            </div>
-
-            <div class="msg user">
-              <div class="bubble">The dev server didn't start, please fix it</div>
-            </div>
-          </div>
-
-          <div class="run-status">
-            <div class="rs-line">
-              <svg class="spark-ic" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2z"/></svg>
-              Gemini 4 Hydrogen • Running for 1m 1s
-            </div>
-            <div class="building"><span class="dot"></span> Building</div>
-          </div>
-
-          <div class="chat-input">
-            <form class="chat-box" id="chatForm">
-              <textarea id="chatInput" rows="2" placeholder="Make changes, add new features, ask for anything" aria-label="Peça uma mudança no projeto"></textarea>
-              <div class="chat-row">
-                <button type="button" class="icon-btn" aria-label="Ajustes do prompt" style="width:30px;height:30px">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h10M18 8h2M4 16h4M12 16h8"/><circle cx="16" cy="8" r="2.2"/><circle cx="10" cy="16" r="2.2"/></svg>
-                </button>
-                <span class="grow"></span>
-                <button type="button" class="mode-btn">Default
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-                </button>
-                <button type="button" class="icon-btn" aria-label="Falar o prompt" style="width:30px;height:30px">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
-                </button>
-                <button type="submit" class="send-btn" id="sendBtn" aria-label="Enviar" disabled>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-                </button>
-              </div>
-            </form>
-          </div>
-        </section>
-
-        <!-- ===== Centro: Preview do projeto renderizado ===== -->
+        <!-- ===== Direita: Preview do projeto renderizado ===== -->
         <section class="stage" aria-label="Projeto renderizado">
           <div class="stage-bar">
             <div class="stage-tabs" role="tablist" aria-label="Visualização">
@@ -715,6 +764,74 @@
   &lt;/section&gt;
 &lt;/body&gt;
 &lt;/html&gt;</pre>
+          </div>
+        </section>
+
+        <!-- ===== Meio: conversa e produção ===== -->
+        <section class="chat" aria-label="Conversa e produção">
+          <div class="chat-head">
+            <span class="model-name">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2z"/></svg>
+              Gemini
+            </span>
+            <button class="icon-btn add-btn" aria-label="Nova conversa" style="width:30px;height:30px">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+
+          <div class="messages" id="messages">
+            <div class="msg">
+              <div class="m-meta">
+                <svg class="spark-ic" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2z"/></svg>
+                Gemini 4 Hydrogen • Concluído
+              </div>
+              <ul>
+                <li>Pausa humanizada aleatória configurável (15 a 30 segundos) entre mensagens.</li>
+                <li>Painel de mensagens agendadas com barra de progresso em tempo real, botões de pausar, reagendar, disparar agora e excluir.</li>
+                <li>Histórico detalhado de disparos com taxa de sucesso, data/hora e motivos de falha se houver.</li>
+              </ul>
+              <h4>Instruções de Uso</h4>
+              <ol>
+                <li>Abra o link do aplicativo no navegador do celular ou computador.</li>
+                <li>Clique no botão do topo <span class="code-chip">[INSTALAR APP NO CELULAR]</span> para adicionar o ícone à tela inicial.</li>
+                <li>Com o número 5513297628093 no campo, clique em <span class="code-chip">[GERAR CÓDIGO DE CONEXÃO 8 DÍGITOS]</span>.</li>
+                <li>Copie o código exibido e no WhatsApp acesse: Menu (3 pontinhos) &gt; Aparelhos conectados &gt; Conectar aparelho &gt; Conectar com número de telefone e insira o código.</li>
+                <li>Após o status mudar para <strong>CONECTADO REAL</strong>, selecione ou importe os contatos, escolha a mensagem com variáveis <span class="code-chip">{nome}</span> e clique em <span class="code-chip">[AGENDAR ENVIO AUTOMÁTICO SOZINHO]</span> ou <span class="code-chip">[ENVIAR AGORA]</span>.</li>
+              </ol>
+            </div>
+
+            <div class="msg user">
+              <div class="bubble">The dev server didn't start, please fix it</div>
+            </div>
+          </div>
+
+          <div class="run-status">
+            <div class="rs-line">
+              <svg class="spark-ic" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2z"/></svg>
+              Gemini 4 Hydrogen • Running for 1m 1s
+            </div>
+            <div class="building"><span class="dot"></span> Building</div>
+          </div>
+
+          <div class="chat-input">
+            <form class="chat-box" id="chatForm">
+              <textarea id="chatInput" rows="2" placeholder="Make changes, add new features, ask for anything" aria-label="Peça uma mudança no projeto"></textarea>
+              <div class="chat-row">
+                <button type="button" class="icon-btn" aria-label="Ajustes do prompt" style="width:30px;height:30px">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h10M18 8h2M4 16h4M12 16h8"/><circle cx="16" cy="8" r="2.2"/><circle cx="10" cy="16" r="2.2"/></svg>
+                </button>
+                <span class="grow"></span>
+                <button type="button" class="mode-btn">Default
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <button type="button" class="icon-btn" aria-label="Falar o prompt" style="width:30px;height:30px">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+                </button>
+                <button type="submit" class="send-btn" id="sendBtn" aria-label="Enviar" disabled>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                </button>
+              </div>
+            </form>
           </div>
         </section>
 
@@ -823,11 +940,15 @@
         document.getElementById('getCodeBtn').addEventListener('click', showCode);
         document.getElementById('getCodeBtn2').addEventListener('click', showCode);
         document.getElementById('remixBtn').addEventListener('click', function(){ chatInput.focus(); });
+        var homeView = document.getElementById('homeView');
+        var korView = document.getElementById('korView');
+        document.getElementById('openKor').addEventListener('click', function(){
+          homeView.hidden = true;
+          korView.hidden = false;
+        });
         document.getElementById('backBtn').addEventListener('click', function(){
-          document.querySelectorAll('.nav-item.is-active').forEach(function(n){ n.classList.remove('is-active'); });
-          var pg = document.querySelector('[data-nav="Playground"]');
-          if(pg) pg.classList.add('is-active');
-          showPreview();
+          korView.hidden = true;
+          homeView.hidden = false;
         });
 
         document.querySelectorAll('.switch').forEach(function(sw){
