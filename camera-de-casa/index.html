@@ -54,6 +54,36 @@ ol{margin:6px 0;padding-left:22px;line-height:1.55}
       <button id="instalar" hidden>Instalar app</button>
     </div>
   </section>
+  <section class="conectar" id="korComandante">
+    <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+      <img src="../icon.svg" alt="Ícone da IA K-O.R" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #8b5cf6;box-shadow:0 0 30px #6d4bd8"
+        onerror="this.outerHTML='<svg width=96 height=96 viewBox=\'0 0 100 100\'><circle cx=50 cy=50 r=46 fill=\'#07031a\' stroke=\'#8b5cf6\' stroke-width=4/><circle cx=50 cy=50 r=24 fill=none stroke=\'#38bdf8\' stroke-width=5/><circle cx=50 cy=50 r=9 fill=\'#a78bfa\'/></svg>'">
+      <div style="flex:1;min-width:260px">
+        <h2>⚡ KOR comandando</h2>
+        <p class="aviso">Um botão liga tudo: escuta chamando <b>Kor, entrada</b> ou <b>Kor, varanda</b>,
+          conversa pela K-ONVERSA, gestos de mão neste aparelho <b>e na frente das câmeras</b>,
+          movimento, foto, gravação, luz, sirene, sons e despertador.</p>
+        <div class="linha">
+          <button id="ligarKorCompleto">▶ Ligar o Kor completo</button>
+          <button id="pararKorCompleto">⏹ Parar o Kor</button>
+          <select id="fonteGestos">
+            <option value="aparelho">Gestos: câmera deste aparelho</option>
+            <option value="1">Gestos: na frente da ENTRADA</option>
+            <option value="2">Gestos: na frente da VARANDA</option>
+          </select>
+        </div>
+        <div class="linha">
+          <button data-kor="Kor, entrada, olha para a esquerda">Entrada esquerda</button>
+          <button data-kor="Kor, varanda, olha para a direita">Varanda direita</button>
+          <button data-kor="Kor, entrada, tira uma foto">Foto entrada</button>
+          <button data-kor="Kor, varanda, liga a luz">Luz varanda</button>
+          <button data-kor="Kor, que horas são">Que horas são</button>
+        </div>
+        <pre id="statusKor">Kor pronto. Toca em Ligar o Kor completo.</pre>
+      </div>
+    </div>
+  </section>
+
   <div id="cameras" style="display:contents"></div>
 
   <section>
@@ -72,6 +102,19 @@ ol{margin:6px 0;padding-left:22px;line-height:1.55}
       <button id="testarPonte">Testar ponte do notebook</button>
     </div>
     <pre id="saidaBluetoothWifi">Bluetooth e Wi-Fi prontos para procurar.</pre>
+  </section>
+
+  <section>
+    <h2>📷 Conectar câmera pelo QR do Wi-Fi</h2>
+    <p class="aviso">Se a câmera estiver em modo de instalação, ela lê este QR com a própria lente
+      e entra no Wi-Fi sem você subir nela: aumente o brilho da tela e mostre o QR na direção dela.
+      A senha fica só neste aparelho, não é enviada para lugar nenhum.</p>
+    <div class="linha">
+      <input id="ssidQr" value="KZA FUNDOS" placeholder="nome do Wi-Fi">
+      <input id="senhaQr" type="password" placeholder="senha do Wi-Fi (só aqui)">
+      <button id="gerarQrWifi">Gerar QR para a câmera ler</button>
+    </div>
+    <div id="qrWifi" style="background:#fff;padding:14px;border-radius:12px;width:fit-content;margin-top:10px"></div>
   </section>
 
   <section>
@@ -142,6 +185,7 @@ ol{margin:6px 0;padding-left:22px;line-height:1.55}
     <pre id="saidaSons">Sons prontos. O alto-falante da câmera responde se o canal de voz funcionar no teste.</pre>
   </section>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
 <script>
@@ -362,6 +406,56 @@ $("testarPonte").onclick=async()=>{
   mostrarBW({notebook:host(),testes,
     proximo:"Se vídeo estiver ok e as telas pretas, roda o RENOVAR-CAMERAS.bat para achar ENTRADA e VARANDA."});
 };
+
+$("gerarQrWifi").onclick=()=>{
+  const ssid=$("ssidQr").value.trim(),senha=$("senhaQr").value;
+  $("qrWifi").innerHTML="";
+  if(!window.QRCode){$("qrWifi").textContent="QR não carregou; precisa de internet na primeira vez.";return}
+  new QRCode($("qrWifi"),{text:`WIFI:T:WPA;S:${ssid};P:${senha};;`,width:280,height:280});
+};
+
+/* ---------- Kor comandante: voz + gestos + cameras ---------- */
+let gestosCameraTimer=null;
+async function gestosNaFrenteDaCamera(n,hands){
+  const img=new Image();img.crossOrigin="anonymous";
+  const passo=async()=>{
+    img.src=`http://${host()}:1984/api/frame.jpeg?src=camera${n}&t=${Date.now()}`;
+    await new Promise(r=>{img.onload=r;img.onerror=r});
+    if(img.naturalWidth)await hands.send({image:img}).catch(()=>{});
+  };
+  await passo();
+  gestosCameraTimer=setInterval(passo,700);
+}
+$("ligarKorCompleto").onclick=async()=>{
+  $("statusKor").textContent="Kor ligando: voz, gestos e ponte das câmeras...";
+  $("ligarVoz").click();
+  $("testarPonte").click();
+  const fonte=$("fonteGestos").value;
+  if(fonte==="aparelho"){$("ligarGestos").click()}
+  else{
+    if(!window.Hands){$("statusKor").textContent="Biblioteca de gestos não carregou; precisa de internet na primeira vez.";return}
+    const hands=new Hands({locateFile:f=>`https://cdn.jsdelivr.net/npm/@mediapipe/hands/${f}`});
+    hands.setOptions({maxNumHands:1,modelComplexity:0,minDetectionConfidence:.5,minTrackingConfidence:.5});
+    hands.onResults(r=>{
+      if(r.multiHandLandmarks&&r.multiHandLandmarks[0]){
+        maoAtual=r.multiHandLandmarks[0];
+        $("alvoGesto").value=fonte;
+        tratarGesto(reconhecerGesto(maoAtual),maoAtual);
+      }
+    });
+    await gestosNaFrenteDaCamera(+fonte,hands);
+    $("statusKor").textContent="Kor ligado. Gestos lendo na frente da "+NOMES[+fonte]+
+      ". Mostra a mão para ela: aberta para, apontar move, punho foto, dois dedos grava.";
+    return;
+  }
+  $("statusKor").textContent="Kor ligado: chama Kor, entrada ou Kor, varanda, ou mostra a mão.";
+};
+$("pararKorCompleto").onclick=()=>{
+  $("desligarVoz").click();$("desligarGestos").click();
+  if(gestosCameraTimer)clearInterval(gestosCameraTimer);
+  $("statusKor").textContent="Kor parado.";
+};
+document.querySelectorAll("[data-kor]").forEach(b=>b.onclick=()=>executarComando(b.dataset.kor));
 
 /* baixar / copiar / instalar */
 $("baixar").onclick=()=>{
