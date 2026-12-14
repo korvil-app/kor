@@ -1,0 +1,25 @@
+{
+  "ia": "K-O.R",
+  "repositorio": "kor",
+  "responsabilidade": "Câmeras, visual, construção e execução visual",
+  "loop": [
+    "receber",
+    "interpretar",
+    "memorizar",
+    "aprender",
+    "praticar",
+    "decidir",
+    "executar",
+    "avaliar",
+    "evoluir"
+  ],
+  "cerebro": "K-A.I",
+  "memoria": "K-B.D",
+  "camera_visual_execucao_visual": "K-O.R",
+  "voz_conversa": "K-ONVERSA",
+  "orquestrador": "S.O.K.",
+  "fonte_backup": "Alfa",
+  "gerador_programa": "Forja",
+  "executor_final": "Ômega",
+  "sem_duplicar": true
+}
