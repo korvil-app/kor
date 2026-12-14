@@ -1,0 +1,9 @@
+# Nunca subir senhas, conexao local, relatorios nem binarios para o repositorio
+go2rtc.yaml
+config-conexao.json
+relatorio-conexao.txt
+teste-camera*.jpg
+go2rtc.exe
+go2rtc
+go2rtc_*.zip
+__pycache__/

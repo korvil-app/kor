@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KORVIL ⚡ Painel de Câmeras</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  html,body{height:100%;overflow:hidden;background:#05030d;color:#e8e6ff}
+  body{background:radial-gradient(900px 500px at 15% -10%,rgba(124,58,237,.35),transparent 60%),
+               radial-gradient(900px 500px at 90% 110%,rgba(37,99,235,.30),transparent 60%),#05030d;
+       display:flex;flex-direction:column}
+  header{display:flex;align-items:center;gap:12px;padding:10px 16px;flex:0 0 auto}
+  .logo{font-weight:900;letter-spacing:2px;font-size:20px}
+  .logo b{background:linear-gradient(90deg,#a78bfa,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .logo span{color:#facc15;text-shadow:0 0 12px #facc15}
+  .sub{font-size:12px;color:#9d97c7;letter-spacing:1px;text-transform:uppercase}
+  .spacer{flex:1}
+  #clock{font-variant-numeric:tabular-nums;font-size:14px;color:#c4b5fd}
+  button{background:rgba(124,58,237,.18);border:1px solid rgba(167,139,250,.55);color:#e8e6ff;
+         border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer}
+  button:hover{background:rgba(124,58,237,.38);box-shadow:0 0 14px rgba(124,58,237,.55)}
+  main{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px 12px;min-height:0}
+  @media (max-width:760px){main{grid-template-columns:1fr;grid-template-rows:1fr 1fr}}
+  .cam{position:relative;border:1px solid rgba(124,58,237,.6);border-radius:16px;overflow:hidden;
+       background:#0a0618;box-shadow:0 0 24px rgba(124,58,237,.25),inset 0 0 40px rgba(0,0,0,.6);cursor:pointer;min-height:0}
+  .cam .media{position:absolute;inset:0}
+  .cam video,.cam img,.cam iframe{width:100%;height:100%;object-fit:cover;border:0;display:block;background:#000}
+  .empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px}
+  .empty .bolt{font-size:54px;color:#7c3aed;text-shadow:0 0 26px #7c3aed;animation:pulse 2.2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.45;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+  .empty p{color:#9d97c7;font-size:14px;max-width:340px;line-height:1.5}
+  .bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;
+       padding:10px 14px;background:linear-gradient(transparent,rgba(3,0,12,.88))}
+  .dot{width:10px;height:10px;border-radius:50%;background:#64748b;flex:0 0 auto}
+  .dot.on{background:#22c55e;box-shadow:0 0 10px #22c55e}
+  .name{font-weight:800;letter-spacing:1px}
+  .state{font-size:12px;color:#9d97c7}
+  .rec{margin-left:auto;font-size:11px;font-weight:900;letter-spacing:2px;color:#f87171;display:none}
+  .rec.show{display:block;animation:pulse 1.4s infinite}
+  /* Config */
+  #cfg{position:fixed;inset:0;background:rgba(3,0,12,.78);backdrop-filter:blur(6px);display:none;z-index:10}
+  #cfg.open{display:flex;align-items:center;justify-content:center;padding:16px}
+  .box{background:#0d0820;border:1px solid rgba(167,139,250,.6);border-radius:18px;max-width:640px;width:100%;
+       max-height:92vh;overflow:auto;padding:22px;box-shadow:0 0 40px rgba(124,58,237,.45)}
+  .box h2{font-size:18px;margin-bottom:6px}
+  .box p{font-size:13px;color:#b6b0dd;line-height:1.6;margin-bottom:14px}
+  .box code{background:#1b1238;padding:1px 6px;border-radius:6px;color:#93c5fd;font-size:12px}
+  label{display:block;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#a78bfa;margin:14px 0 6px}
+  input{width:100%;background:#07031a;border:1px solid rgba(124,58,237,.55);border-radius:10px;
+        color:#fff;padding:11px 12px;font-size:14px;outline:none}
+  input:focus{border-color:#60a5fa;box-shadow:0 0 12px rgba(96,165,250,.5)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .row button{flex:1;padding:12px}
+  .primary{background:linear-gradient(90deg,#7c3aed,#2563eb);border:0}
+  #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);z-index:20;
+         background:#160b33;border:1px solid #7c3aed;border-radius:12px;padding:11px 18px;font-size:14px;
+         transition:transform .3s;box-shadow:0 0 24px rgba(124,58,237,.6)}
+  #toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo"><b>KORVIL</b> <span>⚡</span></div>
+    <div class="sub">Monitoramento · K-O.R</div>
+  </div>
+  <div class="spacer"></div>
+  <div id="clock">--:--:--</div>
+  <button id="btnCfg" type="button">⚙ Configurar</button>
+  <button id="btnFull" type="button">⛶ Tela cheia</button>
+</header>
+
+<main id="grid"></main>
+
+<div id="cfg" role="dialog" aria-label="Configurar câmeras">
+  <div class="box">
+    <h2>⚡ Configurar as duas câmeras</h2>
+    <p>O navegador não toca RTSP direto. A ponte local (ex.: <code>go2rtc</code> num PC/mini PC na mesma rede)
+       converte o RTSP das câmeras e entrega um endereço que este painel toca. Cole aqui o endereço de cada câmera:</p>
+    <p>• go2rtc: <code>http://IP-DA-PONTE:1984/stream.html?src=camera1</code><br>
+       • HLS: endereço terminando em <code>.m3u8</code> &nbsp;•&nbsp; MJPEG/snapshot: endereço da imagem</p>
+    <div id="fields"></div>
+    <div class="row">
+      <button class="primary" id="btnSave" type="button">Salvar e conectar</button>
+      <button id="btnClose" type="button">Fechar</button>
+    </div>
+    <div class="row">
+      <button id="btnDownload" type="button">⬇ Baixar este painel</button>
+      <button id="btnCopy" type="button">⧉ Copiar código completo</button>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+"use strict";
+const KEY = "korvil-cameras-v1";
+const defaults = [
+  { name: "ENTRADA", url: "" },
+  { name: "VARANDA", url: "" }
+];
+let cams = defaults;
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(s) && s.length === 2) cams = s; } catch (e) {}
+/* O conector KORVIL abre este painel com ?ponte=IP-DO-NOTEBOOK e ele se configura sozinho. */
+try {
+  const ponte = new URLSearchParams(location.search).get("ponte");
+  if (ponte) {
+    cams = cams.map((cam, i) => ({
+      name: cam.name,
+      url: "http://" + ponte + ":1984/stream.html?src=camera" + (i + 1) + "&mode=webrtc,mse,mp4,mjpeg&background=true"
+    }));
+    localStorage.setItem(KEY, JSON.stringify(cams));
+  }
+} catch (e) {}
+
+const grid = document.getElementById("grid");
+const toast = document.getElementById("toast");
+let toastTimer;
+function showToast(msg){
+  toast.textContent = msg; toast.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+}
+
+function mediaFor(url){
+  const u = url.trim();
+  if (!u) return null;
+  if (/\.m3u8(\?|$)/i.test(u) || /\.(mp4|webm)(\?|$)/i.test(u)) {
+    const v = document.createElement("video");
+    v.src = u; v.autoplay = true; v.muted = true; v.playsInline = true; v.controls = false;
+    v.play().catch(() => {});
+    return v;
+  }
+  if (/\.(mjpg|mjpeg|jpg|jpeg|png)(\?|$)/i.test(u)) {
+    const img = document.createElement("img"); img.alt = "Câmera";
+    const load = () => { img.src = u + (u.includes("?") ? "&" : "?") + "t=" + Date.now(); };
+    img.onerror = () => setTimeout(load, 3000);
+    load();
+    return img;
+  }
+  const f = document.createElement("iframe");   // go2rtc / WebRTC / página do stream
+  f.src = u; f.allow = "autoplay; fullscreen"; f.setAttribute("allowfullscreen", "");
+  return f;
+}
+
+function render(){
+  grid.innerHTML = "";
+  cams.forEach((cam, i) => {
+    const card = document.createElement("section");
+    card.className = "cam"; card.title = "Toque para tela cheia";
+    const media = document.createElement("div"); media.className = "media";
+    const el = mediaFor(cam.url || "");
+    if (el) media.appendChild(el);
+    else media.innerHTML = '<div class="empty"><div class="bolt">⚡</div>' +
+      '<p>Aguardando conexão.<br>Toque em <b>Configurar</b> e cole o endereço do stream desta câmera.</p></div>';
+    const bar = document.createElement("div"); bar.className = "bar";
+    bar.innerHTML = '<span class="dot' + (el ? " on" : "") + '"></span>' +
+      '<span class="name"></span><span class="state">' + (el ? "ao vivo" : "sem sinal") + '</span>' +
+      '<span class="rec' + (el ? " show" : "") + '">● LIVE</span>';
+    bar.querySelector(".name").textContent = cam.name || ("CÂMERA " + (i + 1));
+    card.append(media, bar);
+    card.addEventListener("click", () => {
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      else if (card.requestFullscreen) card.requestFullscreen().catch(() => {});
+    });
+    grid.appendChild(card);
+  });
+}
+
+/* Config */
+const cfg = document.getElementById("cfg");
+const fields = document.getElementById("fields");
+function buildFields(){
+  fields.innerHTML = "";
+  cams.forEach((cam, i) => {
+    const l1 = document.createElement("label"); l1.textContent = "Nome da câmera " + (i + 1);
+    const n = document.createElement("input"); n.id = "name" + i; n.value = cam.name || "";
+    n.placeholder = i === 0 ? "ENTRADA" : "VARANDA";
+    const l2 = document.createElement("label"); l2.textContent = "Endereço do stream " + (i + 1);
+    const u = document.createElement("input"); u.id = "url" + i; u.value = cam.url || "";
+    u.placeholder = "http://192.168.0.10:1984/stream.html?src=camera" + (i + 1);
+    u.autocomplete = "off"; u.spellcheck = false;
+    fields.append(l1, n, l2, u);
+  });
+}
+document.getElementById("btnCfg").addEventListener("click", () => { buildFields(); cfg.classList.add("open"); });
+document.getElementById("btnClose").addEventListener("click", () => cfg.classList.remove("open"));
+cfg.addEventListener("click", e => { if (e.target === cfg) cfg.classList.remove("open"); });
+document.getElementById("btnSave").addEventListener("click", () => {
+  cams = cams.map((cam, i) => ({
+    name: document.getElementById("name" + i).value.trim() || ("CÂMERA " + (i + 1)),
+    url: document.getElementById("url" + i).value.trim()
+  }));
+  try { localStorage.setItem(KEY, JSON.stringify(cams)); } catch (e) {}
+  cfg.classList.remove("open"); render();
+  showToast("⚡ Câmeras salvas. Conectando…");
+});
+document.getElementById("btnFull").addEventListener("click", () => {
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  else document.documentElement.requestFullscreen().catch(() => {});
+});
+document.getElementById("btnDownload").addEventListener("click", () => {
+  const blob = new Blob(["<!DOCTYPE html>\n" + document.documentElement.outerHTML], { type: "text/html" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "painel-cameras-korvil-v3.html"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+});
+document.getElementById("btnCopy").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText("<!DOCTYPE html>\n" + document.documentElement.outerHTML);
+    showToast("⚡ Código completo copiado.");
+  } catch (e) { showToast("Não consegui copiar aqui; use Baixar."); }
+});
+
+function tick(){
+  document.getElementById("clock").textContent =
+    new Date().toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+}
+tick(); setInterval(tick, 1000);
+render();
+if (!cams.some(c => c.url)) showToast("⚡ Painel pronto: toque em Configurar para ligar as câmeras.");
+</script>
+</body>
+</html>

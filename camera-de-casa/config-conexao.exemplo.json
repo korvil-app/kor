@@ -1,0 +1,1 @@
+{"cameras":[{"ip":"192.168.1.50","mac":"AA:BB:CC:DD:EE:01","modo":"rtsp","nome":"ENTRADA","numero":1,"portas":[554,8899,34567],"usuario":"admin"},{"ip":"192.168.1.51","mac":"AA:BB:CC:DD:EE:02","modo":"rtsp","nome":"VARANDA","numero":2,"portas":[554,8899,34567],"usuario":"admin"}],"ponte_ip":"IP-DO-NOTEBOOK"}

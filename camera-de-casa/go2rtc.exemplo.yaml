@@ -1,0 +1,12 @@
+# Exemplo SEM senhas reais. O configurar-cameras.py gera o go2rtc.yaml de verdade.
+api:
+  listen: ":1984"
+rtsp:
+  listen: ":8554"
+webrtc:
+  listen: ":8555"
+streams:
+  camera1: rtsp://192.168.1.50:554/user=admin&password=SENHA_DA_CAMERA_1&channel=1&stream=0.sdp?real_stream
+  camera1_leve: rtsp://192.168.1.50:554/user=admin&password=SENHA_DA_CAMERA_1&channel=1&stream=1.sdp?real_stream
+  camera2: rtsp://192.168.1.51:554/user=admin&password=SENHA_DA_CAMERA_2&channel=1&stream=0.sdp?real_stream
+  camera2_leve: rtsp://192.168.1.51:554/user=admin&password=SENHA_DA_CAMERA_2&channel=1&stream=1.sdp?real_stream
