@@ -1,0 +1,3 @@
+# Backups de configuracao e arquivos locais nunca sobem para o repositorio
+backup-config-*.json
+__pycache__/

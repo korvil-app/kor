@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KORVIL — Controladores ENTRADA e VARANDA</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;background:#05030d;color:#e8e4ff;font-family:system-ui,sans-serif}
+  header{padding:14px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  h1{font-size:20px;margin:0} .raio{color:#8b5cf6}
+  main{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;padding:0 14px 18px}
+  section{background:#0d0820;border:1px solid #3b2a7a;border-radius:16px;padding:14px}
+  h2{margin:0 0 10px;font-size:17px} h3{margin:16px 0 8px;font-size:14px;color:#b7a8ff}
+  iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+  button{background:#1b1140;color:#fff;border:1px solid #6d4bd8;border-radius:10px;padding:10px 12px;cursor:pointer;font-size:15px}
+  button:active{background:#6d4bd8}
+  .grade{display:grid;grid-template-columns:repeat(3,64px);gap:8px;justify-content:center}
+  .linha{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  select,input{background:#120b2e;color:#fff;border:1px solid #3b2a7a;border-radius:8px;padding:8px}
+  pre{white-space:pre-wrap;word-break:break-word;background:#08051a;border-radius:10px;padding:10px;max-height:220px;overflow:auto;font-size:12px}
+  .aviso{color:#b7a8ff;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="raio">⚡</span> KORVIL Controladores</h1>
+  <span class="aviso">Movimento, luz, imagem, detecção, foto e gravação — direto na rede de casa, sem deslogar.</span>
+</header>
+<main id="cameras"></main>
+<script>
+const NOMES = {1:"ENTRADA", 2:"VARANDA"};
+async function api(rota, dados){
+  const r = await fetch(rota,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(dados)});
+  return r.json();
+}
+function secaoCamera(n){
+  const host = location.hostname;
+  const presets = [0,1,2,3,4,5,6,7,8,9].map(i=>`<option>${i}</option>`).join("");
+  return `<section>
+    <h2>${NOMES[n]}</h2>
+    <iframe allow="microphone; autoplay; fullscreen" src="http://${host}:1984/stream.html?src=camera${n}&mode=webrtc,mse,mp4,mjpeg&background=true"></iframe>
+    <p class="aviso">Para falar pela câmera, toque no microfone dentro do vídeo (WebRTC), se o modelo tiver alto-falante e o canal de voz responder.</p>
+    <h3>Movimento (segure para mover, solte para parar)</h3>
+    <div class="grade">
+      <button data-ptz="cima-esquerda">↖</button><button data-ptz="cima">↑</button><button data-ptz="cima-direita">↗</button>
+      <button data-ptz="esquerda">←</button><button data-preset="ir">⌂</button><button data-ptz="direita">→</button>
+      <button data-ptz="baixo-esquerda">↙</button><button data-ptz="baixo">↓</button><button data-ptz="baixo-direita">↘</button>
+    </div>
+    <div class="linha">
+      <button data-ptz="zoom-mais">Zoom +</button><button data-ptz="zoom-menos">Zoom −</button>
+      <button data-ptz="foco-perto">Foco perto</button><button data-ptz="foco-longe">Foco longe</button>
+      <label>Velocidade <input type="range" min="1" max="8" value="5" id="passo${n}"></label>
+    </div>
+    <h3>Posições salvas (presets)</h3>
+    <div class="linha">
+      <select id="preset${n}">${presets}</select>
+      <button data-acao="ir-preset">Ir</button>
+      <button data-acao="salvar-preset">Salvar aqui</button>
+      <button data-acao="apagar-preset">Apagar</button>
+    </div>
+    <h3>Foto, gravação e sistema</h3>
+    <div class="linha">
+      <button data-acao="foto">📷 Foto</button>
+      <button data-acao="gravar">⏺ Gravar</button>
+      <button data-acao="parar-gravar">⏹ Parar</button>
+      <button data-acao="capacidades">O que esta câmera tem</button>
+      <button data-acao="reiniciar">Reiniciar câmera</button>
+    </div>
+    <h3>Configurações originais (luz, imagem, detecção, áudio…)</h3>
+    <p class="aviso">Escolha a seção, leia os valores reais da câmera e altere pelo caminho. Antes de gravar, um backup local é salvo.</p>
+    <div class="linha">
+      <select id="secao${n}"></select>
+      <button data-acao="ler-config">Ler da câmera</button>
+    </div>
+    <div class="linha">
+      <input id="caminho${n}" placeholder="caminho, ex.: 0.DayNightColor" size="24">
+      <input id="valor${n}" placeholder="valor (número, texto, true/false)" size="24">
+      <button data-acao="gravar-config">Gravar na câmera</button>
+    </div>
+    <pre id="saida${n}">Pronto.</pre>
+  </section>`;
+}
+document.getElementById("cameras").innerHTML = secaoCamera(1) + secaoCamera(2);
+fetch("/api/cameras").then(r=>r.json()).then(d=>{
+  for(const n of [1,2]){
+    document.getElementById("secao"+n).innerHTML = d.secoes_config.map(s=>`<option>${s}</option>`).join("");
+  }
+});
+function mostrar(n, dados){
+  document.getElementById("saida"+n).textContent = typeof dados === "string" ? dados : JSON.stringify(dados,null,2);
+}
+function valorDigitado(texto){
+  if(texto==="true") return true;
+  if(texto==="false") return false;
+  const numero = Number(texto);
+  return texto.trim()!=="" && !Number.isNaN(numero) ? numero : texto;
+}
+for(const n of [1,2]){
+  const raiz = document.querySelectorAll("section")[n-1];
+  raiz.querySelectorAll("[data-ptz]").forEach(botao=>{
+    const comando = botao.dataset.ptz;
+    botao.addEventListener("pointerdown",e=>{ e.preventDefault();
+      api("/api/ptz",{camera:n,comando,passo:+document.getElementById("passo"+n).value}).then(d=>mostrar(n,d)); });
+    const parar = ()=>api("/api/ptz",{camera:n,comando,parar:true});
+    botao.addEventListener("pointerup",parar);
+    botao.addEventListener("pointerleave",parar);
+  });
+  raiz.querySelector("[data-preset]").addEventListener("click",()=>
+    api("/api/ptz",{camera:n,comando:"ir-preset",preset:0}).then(d=>mostrar(n,d)));
+  raiz.querySelectorAll("[data-acao]").forEach(botao=>{
+    botao.addEventListener("click",async()=>{
+      const acao = botao.dataset.acao;
+      if(acao==="foto"){ window.open("/api/foto?camera="+n,"_blank"); return; }
+      if(acao==="gravar"||acao==="parar-gravar"){ mostrar(n, await api("/api/gravar",{camera:n,ligar:acao==="gravar"})); return; }
+      if(acao==="capacidades"){ mostrar(n, await api("/api/capacidades",{camera:n})); return; }
+      if(acao==="reiniciar"){
+        if(confirm("Reiniciar a câmera "+NOMES[n]+"? Ela volta sozinha em cerca de 1 minuto."))
+          mostrar(n, await api("/api/reiniciar",{camera:n}));
+        return;
+      }
+      if(acao.endsWith("-preset")){
+        mostrar(n, await api("/api/ptz",{camera:n,comando:acao,preset:+document.getElementById("preset"+n).value})); return;
+      }
+      if(acao==="ler-config"){
+        mostrar(n, await api("/api/config/ler",{camera:n,secao:document.getElementById("secao"+n).value})); return;
+      }
+      if(acao==="gravar-config"){
+        mostrar(n, await api("/api/config/gravar",{camera:n,
+          secao:document.getElementById("secao"+n).value,
+          caminho:document.getElementById("caminho"+n).value.trim(),
+          valor:valorDigitado(document.getElementById("valor"+n).value)}));
+      }
+    });
+  });
+}
+</script>
+</body>
+</html>
