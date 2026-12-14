@@ -1,0 +1,12 @@
+{
+  "name": "K-O.R APP — Câmeras de Casa",
+  "short_name": "K-O.R Casa",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#04020d",
+  "theme_color": "#07031a",
+  "icons": [
+    {"src": "../icon.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}
