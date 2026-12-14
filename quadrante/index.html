@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>K-O.R — Quadrante e Câmeras</title>
+<style>:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:radial-gradient(1200px 600px at 50% -10%,#123a5c,#050b14 60%);color:#e8f4fb;min-height:100vh}
+main{max-width:760px;margin:0 auto;padding:28px 18px 48px}h1{font-size:30px;margin:6px 0 4px;letter-spacing:.5px}
+.sub{color:#9fc6dd;margin:0 0 20px}.card{background:rgba(10,25,40,.72);border:1px solid rgba(94,200,255,.35);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 0 24px rgba(0,180,255,.12)}
+.card h2{margin:0 0 8px;font-size:18px;color:#7fdcff}.card p,.card li{line-height:1.55;color:#d7ecf7}ul{margin:8px 0;padding-left:20px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}a.btn,button{appearance:none;border:1px solid rgba(127,220,255,.6);background:linear-gradient(135deg,#0b3552,#071a2c);color:#eaf7ff;border-radius:999px;padding:12px 18px;font-size:15px;text-decoration:none;cursor:pointer}
+a.btn:hover,button:hover{border-color:#7fdcff;box-shadow:0 0 16px rgba(0,190,255,.35)}.tag{display:inline-block;border:1px solid rgba(127,220,255,.5);border-radius:999px;padding:3px 10px;font-size:12px;color:#aee6ff;margin-right:6px}
+footer{color:#7fa8bf;font-size:13px;margin-top:22px}</style>
+</head>
+<body>
+<main>
+<span class="tag">K-O.R</span><span class="tag">câmeras</span><span class="tag">visual</span><span class="tag">construção</span>
+<h1>K-O.R — Quadrante e Câmeras</h1>
+<p class="sub">Módulo do K-O.R: câmeras, imagens, visual e construção. É ele quem cuida de tudo que é câmera e visual nos apps do KORVIL — o K-TP só usa esse funcionamento.</p>
+<section class="card"><h2>O que este módulo faz</h2><ul><li>Câmera frontal inteira sem cortar, com zoom afastado (campo mais aberto que o aparelho permitir), para pegar o corpo inteiro sem a pessoa ficar muito longe.</li><li>Quadrante holográfico que se molda ao tamanho e à largura de cada pessoa, com pontos e linhas por parte do corpo: verde no certo, vermelho no que está fora, com ponto de sinalização.</li><li>Orientação de distância: chegar para trás, poder chegar mais perto, centralizar, abaixar ou levantar o celular, até o corpo inteiro enquadrar.</li><li>Sincronização fácil, sem muita cobrança: tolerância generosa e tremida não reinicia.</li></ul></section><section class="card"><h2>Registro rápido das poses</h2><p>Com o corpo todo certo no quadrante, o registro é rápido: <b>2 segundos</b> e a pose é registrada (foto e vídeo), passando na hora para a próxima pose, sem demora.</p><p>Depois da última pose, gera as <b>fotos das 4 poses</b> (frente, lado esquerdo, costas e lado direito) e um <b>GIF girando 360°</b> com as 4 poses, mostrando os ângulos 360 da pessoa. Fotos e GIF são sempre salvos na conta e na evolução do aluno.</p></section><section class="card"><h2>Quem cuida do quê</h2><p><b>K-O.R</b> cuida das câmeras, do quadrante, do reconhecimento, das fotos, do GIF, do visual e da construção. <b>K-ONVERSA</b> cuida das vozes, conversas, comunicação e interações. O <b>K-TP</b> só usa o funcionamento deles, com o conteúdo de treino e do Projeto Transformação.</p><p>Cada código e comando fica no repositório certo de cada um: <b>kor</b>, <b>konversa</b> e <b>ktp</b> — sem mudar o visual dos apps.</p></section>
+<div class="row"><a class="btn" href="https://korvil-app.github.io/ktp/">Abrir o app Projeto Transformação (K-TP)</a><a class="btn" href="https://korvil-app.github.io/konversa/voz-ktp/">Voz e interações (K-ONVERSA)</a><a class="btn" href="https://korvil-app.github.io/kor/">Página inicial do K-O.R</a><button onclick="baixar()">Baixar arquivo</button><button onclick="copiar(this)">Copiar código</button></div>
+<footer>Módulo K-O.R do KORVIL — câmeras, quadrante holográfico, fotos das poses e GIF 360.</footer>
+</main>
+<script>function baixar(){var b=new Blob(['<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='index.html';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
+function copiar(btn){var t='<!DOCTYPE html>\n'+document.documentElement.outerHTML;function ok(){btn.textContent='Copiado!';setTimeout(function(){btn.textContent='Copiar código'},1800)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok)}else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();ok()}}</script>
+</body>
+</html>
