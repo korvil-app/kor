@@ -1,0 +1,10 @@
+{
+ "ia": "K-O.R",
+ "automacoes": [
+  {
+   "nome": "vigiar câmeras e reconhecer gestos",
+   "quando": "sempre, em segundo plano",
+   "salva": "memoria/memoria.json"
+  }
+ ]
+}

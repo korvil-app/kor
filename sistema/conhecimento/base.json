@@ -1,0 +1,14 @@
+{
+ "ia": "K-O.R",
+ "foco": "câmeras, visual, scanner e construção",
+ "sabe": [
+  "visão computacional",
+  "gestos",
+  "3D e holograma"
+ ],
+ "aprende_de": [
+  "conversas com o dono",
+  "resultados das execuções",
+  "outras IAs via interligacao/ias.json"
+ ]
+}

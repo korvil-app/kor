@@ -1,0 +1,17 @@
+{
+ "ia": "K-O.R",
+ "meus_comandos": [
+  "abrir câmera",
+  "escanear",
+  "construir visual"
+ ],
+ "chamo": {
+  "voz": "K-ONVERSA",
+  "visao": "K-O.R",
+  "clonar": "K-LONE",
+  "concluir": "Ômega",
+  "fonte": "Alfa",
+  "sistema": "S.O.K."
+ },
+ "regra": "não duplicar função de outra IA; chamar o comando dela"
+}
