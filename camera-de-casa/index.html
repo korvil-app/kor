@@ -57,6 +57,24 @@ ol{margin:6px 0;padding-left:22px;line-height:1.55}
   <div id="cameras" style="display:contents"></div>
 
   <section>
+    <h2>📶 Bluetooth + Wi-Fi</h2>
+    <p class="aviso">Os dois juntos: o <b>Bluetooth</b> procura e reconhece aparelhos perto
+      (inclusive a câmera, se ela estiver anunciando Bluetooth na instalação) e o
+      <b>Wi-Fi</b> é quem traz vídeo, som e comandos das câmeras já configuradas.
+      Câmera já configurada normalmente não aparece no Bluetooth — isso é normal e não precisa de reset.</p>
+    <div class="linha">
+      <select id="alvoBluetooth"><option value="1">ENTRADA</option><option value="2">VARANDA</option></select>
+      <button id="procurarBluetooth">Procurar Bluetooth</button>
+      <button id="conectarBluetooth">Conectar Bluetooth escolhido</button>
+    </div>
+    <div class="linha">
+      <button id="procurarWifi">Procurar câmeras no Wi-Fi</button>
+      <button id="testarPonte">Testar ponte do notebook</button>
+    </div>
+    <pre id="saidaBluetoothWifi">Bluetooth e Wi-Fi prontos para procurar.</pre>
+  </section>
+
+  <section>
     <h2>🖐 Gestos de mão — K-O.R</h2>
     <p class="aviso">Ative a câmera deste aparelho e faça o gesto na frente dela.
       Também serve para comandar quando você estiver na frente da ENTRADA ou da VARANDA:
@@ -300,6 +318,50 @@ $("ligarGestos").onclick=async()=>{
 $("desligarGestos").onclick=()=>{if(cameraGestos)cameraGestos.stop();
   const v=$("videoGestos");if(v.srcObject)v.srcObject.getTracks().forEach(t=>t.stop());
   $("saidaGestos").textContent="Gestos desligados."};
+
+/* ---------- Bluetooth + Wi-Fi ---------- */
+let aparelhoBluetooth=null;
+function mostrarBW(d){$("saidaBluetoothWifi").textContent=typeof d==="string"?d:JSON.stringify(d,null,2)}
+$("procurarBluetooth").onclick=async()=>{
+  if(!navigator.bluetooth){mostrarBW("Este navegador não tem Bluetooth web. Usa o Chrome no notebook/celular, com o Bluetooth ligado.");return}
+  try{
+    aparelhoBluetooth=await navigator.bluetooth.requestDevice({
+      acceptAllDevices:true,
+      optionalServices:["battery_service","device_information","generic_access"]});
+    const nome=aparelhoBluetooth.name||"(sem nome)";
+    localStorage.setItem("korBluetooth"+$("alvoBluetooth").value,
+      JSON.stringify({nome,id:aparelhoBluetooth.id,camera:NOMES[+$("alvoBluetooth").value]}));
+    mostrarBW("Bluetooth encontrado e salvo para "+NOMES[+$("alvoBluetooth").value]+": "+nome+
+      "\nAgora toca em Conectar Bluetooth escolhido.");
+  }catch(e){mostrarBW("Nenhum aparelho Bluetooth escolhido ou encontrado. Se a câmera já está configurada no Wi-Fi, ela pode não anunciar Bluetooth — usa Procurar câmeras no Wi-Fi.")}
+};
+$("conectarBluetooth").onclick=async()=>{
+  if(!aparelhoBluetooth){mostrarBW("Primeiro toca em Procurar Bluetooth e escolhe o aparelho.");return}
+  try{
+    const servidor=await aparelhoBluetooth.gatt.connect();
+    const servicos=await servidor.getPrimaryServices().catch(()=>[]);
+    mostrarBW({conectado:true,aparelho:aparelhoBluetooth.name||"(sem nome)",
+      servicos:servicos.map(s=>s.uuid),
+      aviso:"Bluetooth conectado para reconhecimento. Vídeo e comandos continuam pelo Wi-Fi."});
+  }catch(e){mostrarBW("Não consegui conectar nesse Bluetooth: "+e.message)}
+};
+$("procurarWifi").onclick=async()=>{
+  try{
+    const r=await fetch(`http://${host()}:1985/api/cameras`);
+    const d=await r.json();
+    mostrarBW(d.cameras&&d.cameras.length?{cameras_salvas_no_wifi:d.cameras}:
+      "A ponte respondeu, mas ainda não há câmera salva. Roda o RENOVAR-CAMERAS.bat no notebook, na mesma Wi-Fi 2.4 GHz.");
+  }catch(e){mostrarBW("Ponte não respondeu. Confere: notebook na mesma Wi-Fi, CONTROLADORES.bat aberto e IP do notebook certo no topo.")}
+};
+$("testarPonte").onclick=async()=>{
+  const testes={};
+  for(const [nome,porta,rota] of [["video",1984,"/api/streams"],["controle",1985,"/api/cameras"],["voz-sons",1986,"/api/alarmes"]]){
+    try{const r=await fetch(`http://${host()}:${porta}${rota}`);testes[nome]=r.ok?"ok":"respondeu "+r.status}
+    catch(e){testes[nome]="sem resposta"}
+  }
+  mostrarBW({notebook:host(),testes,
+    proximo:"Se vídeo estiver ok e as telas pretas, roda o RENOVAR-CAMERAS.bat para achar ENTRADA e VARANDA."});
+};
 
 /* baixar / copiar / instalar */
 $("baixar").onclick=()=>{
