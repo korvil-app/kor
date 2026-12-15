@@ -1,0 +1,59 @@
+{
+  "ia": "K-O.R",
+  "repo": "kor",
+  "nicho": "imagem, câmera e visual",
+  "comandos": [
+    {
+      "nome": "Visão pela câmera em tempo real",
+      "tipo": "funciona-aqui"
+    },
+    {
+      "nome": "Scanner de imagem e documento",
+      "tipo": "funciona-aqui"
+    },
+    {
+      "nome": "Reconhecer objetos e gestos",
+      "tipo": "funciona-aqui"
+    },
+    {
+      "nome": "Vídeo combinado com a voz da K-ONVERSA",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Telas renderizadas",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Câmeras de casa ENTRADA e VARANDA",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Foto e captura da câmera",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Descrição visual para o Kai resumir",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Monitoramento visual",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Chamar K-EDITOR para editar",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    }
+  ],
+  "combinacoes": {
+    "pesquisa": "kbd",
+    "extracao": "klone",
+    "voz": "konversa",
+    "imagem_camera": "kor",
+    "edicao": "keditor",
+    "texto": "kai",
+    "construcao": "forja",
+    "automacao": "sok",
+    "memoria": "alfa",
+    "entrega": "omega"
+  }
+}
