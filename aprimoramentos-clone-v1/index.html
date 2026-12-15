@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K-O.R — Estúdio visual ao vivo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#060612;color:#eef}
+header{padding:18px;background:linear-gradient(120deg,#1b0533,#001a33);border-bottom:2px solid #00e5ff}
+h1{margin:0;font-size:24px}header p{margin:6px 0 0;color:#bcd}
+main{max-width:980px;margin:0 auto;padding:16px;display:grid;gap:14px}
+.cartao{background:#101024;border:1px solid #7b2ff7;border-radius:14px;padding:16px}
+button{background:#7b2ff7;color:#fff;border:0;border-radius:10px;padding:11px 16px;cursor:pointer;font-weight:700;margin:4px 4px 4px 0}
+button:hover{background:#00a8cc}video,canvas{width:100%;border-radius:12px;background:#000;min-height:180px}
+canvas{touch-action:none}.cores{display:flex;gap:8px;flex-wrap:wrap}.cor{width:54px;height:54px;border-radius:10px;border:1px solid #fff3;display:flex;align-items:flex-end;justify-content:center;font-size:11px;padding:3px}
+#descricao{font-size:17px;line-height:1.5}.aviso{color:#ffd166}
+</style></head><body>
+<header><h1>⚡ K-O.R — Estúdio visual ao vivo</h1>
+<p>Câmera ou tela, captura, anotação e análise local de brilho, cores e movimento. Quem fala a descrição é a K-ONVERSA, pelo evento de captura.</p></header>
+<main>
+<section class="cartao">
+<button id="camera">Ligar câmera</button>
+<button id="tela">Compartilhar tela</button>
+<button id="capturar">Capturar e analisar</button>
+<button id="parar">Parar</button>
+<p id="status" class="aviso">Nada ligado ainda. O navegador vai pedir permissão.</p>
+<video id="video" playsinline muted></video>
+</section>
+<section class="cartao">
+<h2>Captura (desenhe por cima para anotar)</h2>
+<canvas id="canvas" width="640" height="360"></canvas>
+<button id="marcar">Marcar o centro</button>
+<button id="baixar">Baixar captura PNG</button>
+<div class="cores" id="cores"></div>
+<p id="descricao">Capture para ver a descrição aqui.</p>
+</section>
+</main>
+<script src="modulo.js"></script>
+<script>
+var video=document.getElementById('video'),canvas=document.getElementById('canvas'),
+statusEl=document.getElementById('status'),origem='camera';
+KorEstudio.ativarAnotacao(canvas,{});
+function erro(e){statusEl.textContent='Não deu: '+e.message}
+document.getElementById('camera').onclick=function(){KorEstudio.ligarCamera(video).then(function(){origem='camera';statusEl.textContent='Câmera ligada.'}).catch(erro)};
+document.getElementById('tela').onclick=function(){KorEstudio.compartilharTela(video).then(function(){origem='tela';statusEl.textContent='Tela compartilhada.'}).catch(erro)};
+document.getElementById('parar').onclick=function(){KorEstudio.pararFluxo();video.srcObject=null;statusEl.textContent='Parado.'};
+function capturar(){
+  try{
+    var r=KorEstudio.capturar(video,canvas,origem);
+    document.getElementById('descricao').textContent=r.descricao;
+    document.getElementById('cores').innerHTML=r.analise.coresDominantes.map(function(c){
+      return '<div class="cor" style="background:'+c.hex+'">'+c.percentual+'%</div>'}).join('');
+    statusEl.textContent='Captura feita e evento korvil:video-captura emitido.';
+  }catch(e){erro(e)}
+}
+document.getElementById('capturar').onclick=capturar;
+document.getElementById('marcar').onclick=function(){KorEstudio.marcarPonto(canvas,canvas.width/2,canvas.height/2,'aqui')};
+document.getElementById('baixar').onclick=function(){
+  var a=document.createElement('a');a.download='captura-kor.png';a.href=canvas.toDataURL('image/png');a.click()};
+KorEstudio.escutarComandos({capturar:capturar,
+  camera:function(){document.getElementById('camera').click()},
+  tela:function(){document.getElementById('tela').click()},
+  parar:function(){document.getElementById('parar').click()}});
+</script></body></html>
