@@ -1,0 +1,49 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K-O.R — Voz com vídeo combinado</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#05010d;color:#eef;min-height:100vh}
+main{max-width:920px;margin:auto;padding:28px 18px}h1{letter-spacing:-.03em}.neon{color:#38e8ff;text-shadow:0 0 18px #7b2cff}
+.card{background:rgba(20,8,45,.85);border:1px solid #4b2a8f;border-radius:22px;padding:20px;margin:16px 0;box-shadow:0 0 32px rgba(123,44,255,.25)}
+button{background:linear-gradient(90deg,#7b2cff,#00c2ff);color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:700;cursor:pointer;margin:4px}
+button.sec{background:#160a33;border:1px solid #38e8ff}video{width:100%;border-radius:16px;background:#000;aspect-ratio:16/9;object-fit:cover}
+#log{white-space:pre-wrap;line-height:1.55;color:#cfe9ff}img.foto{max-width:100%;border-radius:14px;margin-top:10px}
+select,input{background:#0b0520;color:#eef;border:1px solid #4b2a8f;border-radius:10px;padding:9px}
+</style></head><body><main>
+<h1>⚡ Voz com vídeo <span class="neon">combinado</span></h1>
+<p>Página do <strong>K-O.R</strong>: o código de vídeo é local (<code>video.js</code>, repo kor) e a voz vem do repo da <strong>K-ONVERSA</strong>. Fale “capturar” ou “o que você vê” e a descrição volta falada.</p>
+<div class="card"><video id="cam" autoplay playsinline muted></video><img class="foto" id="foto" alt=""></div>
+<div class="card">
+<button id="btnVoz">🎤 Ligar voz</button><button id="btnVideo">📹 Ligar vídeo</button>
+<button id="btnVer">👁️ Falar sobre o que vê</button><button class="sec" id="btnParar">⏹ Parar</button>
+<p><label>Voz <select id="selVoz"></select></label> <label>Velocidade <input id="vel" type="range" min="0.6" max="1.6" step="0.1" value="1"></label></p>
+<p><strong>Transcrição:</strong> <span id="transcricao">—</span></p><div id="log"></div>
+<p><button class="sec" id="btnBaixar">Baixar arquivo completo</button><button class="sec" id="btnCopiar">Copiar código completo</button></p>
+</div></main>
+<script src="video.js"></script>
+<script src="https://korvil-app.github.io/konversa/voz-video-combinado/voz.js" onerror="window._remotoFalhou=true"></script>
+<script>
+var log=document.getElementById('log'),cam=document.getElementById('cam');
+function dizer(t){log.textContent+=t+"\n";}
+function conectar(){
+  if(window.KONVERSA_VOZ&&window.KOR_VIDEO){window.KONVERSA_VOZ.conectarVideo(window.KOR_VIDEO);dizer('Combinado ligado: voz da K-ONVERSA + vídeo do K-O.R, cada código no repo da dona.');}
+  else if(window.KONVERSA_VOZ){dizer('Aviso: o vídeo do K-O.R não carregou aqui. A voz funciona sozinha.');}
+  else if(window.KOR_VIDEO){dizer('Aviso: a voz da K-ONVERSA não carregou aqui. O vídeo funciona sozinho.');}
+  else dizer('Aviso: nenhum dos dois códigos carregou.');
+}
+window.addEventListener('load',function(){
+  conectar();
+  if(window.KONVERSA_VOZ){var sel=document.getElementById('selVoz');
+    function encher(){sel.innerHTML='';window.KONVERSA_VOZ.vozes().forEach(function(v){var o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';sel.appendChild(o);});}
+    encher();if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=encher;}
+});
+window.addEventListener('korvil:voz-transcricao',function(e){document.getElementById('transcricao').textContent=e.detail.texto;});
+window.addEventListener('korvil:video-captura',function(e){dizer(e.detail.descricao);if(e.detail.foto)document.getElementById('foto').src=e.detail.foto;});
+document.getElementById('btnVoz').onclick=function(){if(window.KONVERSA_VOZ)window.KONVERSA_VOZ.ouvir();else dizer('Voz não carregou.');};
+document.getElementById('btnVideo').onclick=function(){if(window.KOR_VIDEO)window.KOR_VIDEO.ligarCamera(cam);else dizer('Vídeo não carregou.');};
+document.getElementById('btnVer').onclick=function(){
+  if(window.KOR_VIDEO&&window.KOR_VIDEO.estado().ligada)window.KOR_VIDEO.capturarEDescrever();
+  else if(window.KONVERSA_VOZ)window.KONVERSA_VOZ.falar('A câmera ainda não está ligada. Toque em ligar vídeo primeiro.');
+  else dizer('Ligue o vídeo primeiro.');};
+document.getElementById('btnParar').onclick=function(){if(window.KONVERSA_VOZ){window.KONVERSA_VOZ.pararOuvir();window.KONVERSA_VOZ.pararFala();}if(window.KOR_VIDEO)window.KOR_VIDEO.desligar();};
+document.getElementById('btnBaixar').onclick=function(){var b=new Blob(['<!doctype html>\n'+document.documentElement.outerHTML],{type:'text/html'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='voz-video-combinado.html';a.click();};
+document.getElementById('btnCopiar').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText('<!doctype html>\n'+document.documentElement.outerHTML);dizer('Código completo copiado.');};
+</script></body></html>
