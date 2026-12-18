@@ -10,6 +10,7 @@ function emitir(tipo,nome,extra){var agora=Date.now();if(ultimo[nome]&&agora-ult
  var det=Object.assign({tipo:tipo,nome:nome,pagina:pagina,quando:agora},extra||{});
  window.dispatchEvent(new CustomEvent('korvil-cg',{detail:det}));
  if(window.KORVIL_CG_ON)try{KORVIL_CG_ON(det)}catch(e){}
+ try{acaoPadrao(det)}catch(e){}
  mostrar(tipo+': '+nome);
  // Edição: segurar o gesto 3s no modo editar salva assinatura do comando.
  if(editando){if(segurando.nome!==nome){segurando={nome:nome,desde:agora}}else if(agora-segurando.desde>=3000){salvarEdicao(nome);segurando={nome:null,desde:0}}}
@@ -23,7 +24,7 @@ function revelar(){var b=document.getElementById('korvil-cg-btn');if(b){b.style.
 // ---- Voz (CV) ao mesmo tempo que gestos: reconhecimento contínuo paralelo ----
 var ativos=null;try{ativos=JSON.parse(localStorage.getItem('korvil-cg-ativos-'+pagina)||'null')}catch(e){}
 var PRON={'calma':'kalma','para calma':'kalma','afortunado':'kafortunado','ca te pe':'ktp','sistema cá':'sistemak','ca ele':'kloja','kaede':'kloja','com fome':'komfome','konfome':'komfome','cai':'kai','ca be de':'kbd','soc':'sok','omega':'omega','conversa':'konversa','koponversa':'konversa','caitor':'keditor','clone':'klone','alfa':'alfa','forja':'forja'};
-var CV=['transformar','girar automático','aumentar','diminuir','mostrar comandos','esconder','adicionar comando','tirar comando','mudar comando',,'girar','parar','abrir asas','voar','ativar ia','confirmar','voltar','menu','ampliar','reduzir','fechar','abrir chat'];
+var CV=['transformar','girar automático','aumentar','diminuir','mostrar comandos','esconder','adicionar comando','tirar comando','mudar comando','girar','parar','abrir asas','voar','ativar ia','confirmar','voltar','menu','ampliar','reduzir','fechar','abrir chat'];
 function ligarVoz(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return false;
  var r=new SR();r.lang='pt-BR';r.continuous=true;r.interimResults=false;
  r.onresult=function(ev){for(var i=ev.resultIndex;i<ev.results.length;i++){var txt=ev.results[i][0].transcript.trim().toLowerCase();
@@ -99,6 +100,35 @@ async function ligar(){ligarVoz(); // voz junto, sem esperar câmera
  pose.setOptions({modelComplexity:1});pose.onResults(function(r){classificarPose(r.poseLandmarks)});
  (async function loop(){await hands.send({image:video});await face.send({image:video});await pose.send({image:video});requestAnimationFrame(loop)})();
  mostrar('CG ligado: mãos (1 ou 2), rosto, corpo, movimento e voz juntos');}
+// ---- Ações padrão na página (cada página só usa o configurado dela) ----
+// Alvo: elemento [data-korvil-alvo], senão o canvas 3D/tela principal, senão <main>.
+// Página com ação própria escuta 'korvil-cg'/'korvil-cg-giro' e pode desligar
+// o padrão com data-acoes="off" no script do CG.
+var vis={zoom:1,rot:0,manualTimer:null};
+function alvo(){return document.querySelector('[data-korvil-alvo]')||document.querySelector('canvas')||document.querySelector('main')||document.body;}
+function aplicar(){var el=alvo();if(!el||el===document.body)return;
+ el.style.transformOrigin='center center';
+ el.style.transform='perspective(1200px) rotateY('+vis.rot+'deg) scale('+vis.zoom+')';}
+function acaoPadrao(det){if(script&&script.getAttribute('data-acoes')==='off')return;
+ var n=det.nome;
+ if(/Aumentar com duas mãos|Duas mãos afastando/.test(n)||n==='aumentar'||n==='ampliar'){vis.zoom=Math.min(3,vis.zoom*1.15);aplicar();}
+ else if(/Diminuir com duas mãos|Duas mãos aproximando/.test(n)||n==='diminuir'||n==='reduzir'){vis.zoom=Math.max(.4,vis.zoom/1.15);aplicar();}
+ else if(n==='Girar manual mãos fechadas'||n==='girar'){clearInterval(vis.manualTimer);
+  vis.manualTimer=setInterval(function(){if(n==='girar'||estado.girarManual){vis.rot=(vis.rot+2)%360;aplicar();}else clearInterval(vis.manualTimer);},50);}
+ else if(n==='parar'||n==='Parar girar automático'){estado.girarAuto=false;estado.velGiro=0;clearInterval(vis.manualTimer);}
+ else if(n==='abrir chat'||n==='ativar ia'){var i=document.getElementById('korvil-voz-icone');if(i)i.click();}
+ else if(n==='fechar'){var c=document.getElementById('korvil-chat');if(c)c.style.display='none';}
+ else if(n==='voltar'){history.back();}
+ else if(n==='menu'||n==='mostrar comandos'){revelar();}
+ else if(n==='esconder'){var b=document.getElementById('korvil-cg-btn');if(b)b.style.opacity='0';
+  var s=document.getElementById('korvil-cg-status');if(s)s.style.opacity='0';}
+ else if(/Deslizar mão direita/.test(n)){vis.rot=(vis.rot+15)%360;aplicar();}
+ else if(/Deslizar mão esquerda/.test(n)){vis.rot=(vis.rot-15)%360;aplicar();}
+ else if(/Deslizar mão para cima/.test(n)){scrollBy({top:-innerHeight*.6,behavior:'smooth'});}
+ else if(/Deslizar mão para baixo/.test(n)){scrollBy({top:innerHeight*.6,behavior:'smooth'});}}
+// Girar automático 360: velocidade vem do gesto (acelera e desacelera sozinho).
+addEventListener('korvil-cg-giro',function(e){if(script&&script.getAttribute('data-acoes')==='off')return;
+ vis.rot=(vis.rot+(e.detail.velocidade||.5))%360;aplicar();});
 // ---- Botão + editor de comandos (qualquer lugar, sem abrir página da dona) ----
 function montar(){if(document.getElementById('korvil-cg-btn'))return;
  var b=document.createElement('button');b.id='korvil-cg-btn';b.textContent='✋ CG';
