@@ -18,20 +18,39 @@ function salvarEdicao(assinatura){var escopo=confirm('Salvar para TODAS as pági
  var chave='korvil-cg-edit-'+(escopo==='global'?'global':pagina);var dados={};try{dados=JSON.parse(localStorage.getItem(chave)||'{}')}catch(e){}
  dados[editando]={assinatura:assinatura,atualizado:new Date().toISOString()};localStorage.setItem(chave,JSON.stringify(dados));
  mostrar('Comando '+editando+' salvo ('+escopo+'): '+assinatura);editando=null;}
-function mostrar(t){var el=document.getElementById('korvil-cg-status');if(el)el.textContent=t;}
+var mostrarTimer=null;function mostrar(t){var el=document.getElementById('korvil-cg-status');if(!el)return;el.textContent=t;el.style.opacity='1';clearTimeout(mostrarTimer);mostrarTimer=setTimeout(function(){el.style.opacity='0'},3500);}
+function revelar(){var b=document.getElementById('korvil-cg-btn');if(b){b.style.opacity='1';clearTimeout(b._t);b._t=setTimeout(function(){b.style.opacity='0.15'},4000);}}
 // ---- Voz (CV) ao mesmo tempo que gestos: reconhecimento contínuo paralelo ----
-var CV=['transformar','girar','parar','abrir asas','voar','ativar ia','confirmar','voltar','menu','ampliar','reduzir','fechar','abrir chat'];
+var ativos=null;try{ativos=JSON.parse(localStorage.getItem('korvil-cg-ativos-'+pagina)||'null')}catch(e){}
+var PRON={'calma':'kalma','para calma':'kalma','afortunado':'kafortunado','ca te pe':'ktp','sistema cá':'sistemak','ca ele':'kloja','kaede':'kloja','com fome':'komfome','konfome':'komfome','cai':'kai','ca be de':'kbd','soc':'sok','omega':'omega','conversa':'konversa','koponversa':'konversa','caitor':'keditor','clone':'klone','alfa':'alfa','forja':'forja'};
+var CV=['transformar','girar automático','aumentar','diminuir','mostrar comandos','esconder','adicionar comando','tirar comando','mudar comando',,'girar','parar','abrir asas','voar','ativar ia','confirmar','voltar','menu','ampliar','reduzir','fechar','abrir chat'];
 function ligarVoz(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return false;
  var r=new SR();r.lang='pt-BR';r.continuous=true;r.interimResults=false;
  r.onresult=function(ev){for(var i=ev.resultIndex;i<ev.results.length;i++){var txt=ev.results[i][0].transcript.trim().toLowerCase();
   window.dispatchEvent(new CustomEvent('korvil-cv',{detail:{texto:txt,pagina:pagina}}));
-  CV.forEach(function(c){if(txt.indexOf(c)>-1)emitir('CV',c,{texto:txt})});}};
+  CV.forEach(function(c){if(txt.indexOf(c)>-1){emitir('CV',c,{texto:txt});if(c==='mostrar comandos')revelar();}});
+  Object.keys(PRON).forEach(function(k){if(txt.indexOf(k)>-1)emitir('CV','chamar '+PRON[k],{ia:PRON[k],texto:txt})});}};
  r.onend=function(){try{r.start()}catch(e){}};try{r.start()}catch(e){return false}return true;}
 // ---- Classificação mão (1 ou 2 mãos) ----
 function dedos(lm){var tips=[8,12,16,20],pips=[6,10,14,18],n=0;for(var i=0;i<4;i++)if(lm[tips[i]].y<lm[pips[i]].y)n++;
  if(Math.abs(lm[4].x-lm[17].x)>Math.abs(lm[3].x-lm[17].x))n++;return n;}
 function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
-function classificarMaos(maos){if(!maos||!maos.length)return;
+var estado={punhosDesde:0,distPunhos:0,girarManual:false,seqFechar:[],girarAuto:false,velGiro:0,abertas:0};
+function ponteiros(maos){var cv=document.getElementById('korvil-cg-ponteiros');if(!cv)return;var ctx=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;ctx.clearRect(0,0,cv.width,cv.height);cv.style.opacity='1';clearTimeout(cv._t);cv._t=setTimeout(function(){cv.style.opacity='0'},2500);
+ (maos||[]).forEach(function(lm){ctx.strokeStyle='#22d3ee';ctx.fillStyle='#e879f9';lm.forEach(function(pt){ctx.beginPath();ctx.arc((1-pt.x)*cv.width,pt.y*cv.height,4,0,7);ctx.fill();});});}
+function classificarMaos(maos){ponteiros(maos);if(!maos||!maos.length){estado.girarManual=false;return;}
+ var fechadas=maos.filter(function(lm){return dedos(lm)===0}).length,abertas=maos.filter(function(lm){return dedos(lm)>=4}).length;
+ if(maos.length>=2&&fechadas===2){var d=dist(maos[0][0],maos[1][0]);
+  if(estado.distPunhos&&d-estado.distPunhos>0.12)emitir('CGM','Aumentar com duas mãos fechadas',{maos:2});
+  if(estado.distPunhos&&estado.distPunhos-d>0.12)emitir('CGM','Diminuir com duas mãos fechadas',{maos:2});
+  estado.distPunhos=d;
+  if(!estado.girarManual){estado.girarManual=true;emitir('CGM','Girar manual mãos fechadas',{maos:2});}}
+ else{estado.distPunhos=0;if(fechadas<2)estado.girarManual=false;}
+ if(maos.length>=2&&abertas===2&&estado.abertas<2){estado.seqFechar.push(Date.now());estado.seqFechar=estado.seqFechar.filter(function(t){return Date.now()-t<2500});
+  if(estado.seqFechar.length>=2){estado.girarAuto=!estado.girarAuto;estado.velGiro=estado.girarAuto?0.5:0;emitir('CGM',estado.girarAuto?'Girar automático 360':'Parar girar automático',{maos:2});estado.seqFechar=[];}}
+ estado.abertas=abertas;
+ if(estado.girarAuto){estado.velGiro*=0.98;if(estado.velGiro<0.5)estado.velGiro=0.5;
+  window.dispatchEvent(new CustomEvent('korvil-cg-giro',{detail:{velocidade:estado.velGiro,pagina:pagina}}));}
  if(maos.length>=2){var a=maos[0][0],b=maos[1][0];
   if(dist(a,b)<0.16)emitir('CGM','Bater palmas',{maos:2});
   if(dedos(maos[0])>=4&&dedos(maos[1])>=4)emitir('CGM','Duas palmas abertas',{maos:2});
@@ -48,7 +67,7 @@ function classificarMaos(maos){if(!maos||!maos.length)return;
   historico.push({x:lm[0].x,y:lm[0].y,t:Date.now()});}
  historico=historico.filter(function(h){return Date.now()-h.t<700});
  if(historico.length>4){var p=historico[0],u=historico[historico.length-1],dx=u.x-p.x,dy=u.y-p.y;
-  if(dx>0.22)emitir('CGMov','Deslizar mão direita');else if(dx<-0.22)emitir('CGMov','Deslizar mão esquerda');
+  if(dx>0.22){emitir('CGMov','Deslizar mão direita');if(estado.girarAuto){estado.velGiro=Math.min(6,estado.velGiro+2);emitir('CGM','Acelerar giro apontando');}}else if(dx<-0.22)emitir('CGMov','Deslizar mão esquerda');
   else if(dy<-0.22)emitir('CGMov','Deslizar mão para cima');else if(dy>0.22)emitir('CGMov','Deslizar mão para baixo');
   if(p.d&&u.d){if(u.d-p.d>0.18)emitir('CGMov','Duas mãos afastando');else if(p.d-u.d>0.18)emitir('CGMov','Duas mãos aproximando');}}}
 // ---- Facial (CGF) e corporal (CGC): aproximações por landmarks ----
@@ -88,7 +107,9 @@ function montar(){if(document.getElementById('korvil-cg-btn'))return;
  st.style.cssText='position:fixed;left:14px;top:118px;z-index:99999;color:#a5f3fc;font:12px system-ui;text-shadow:0 1px 4px #000;max-width:240px';
  b.onclick=function(){ligar().catch(function(e){mostrar('Câmera não liberada: '+e.message)})};
  b.oncontextmenu=function(ev){ev.preventDefault();var c=prompt('Editar comando (CGM/CGF/CGC/CGMov/CV + nome). Depois segure o gesto/fale por 3s:');if(c){editando=c;mostrar('Segure o gesto 3s para salvar: '+c)}};
- document.body.appendChild(b);document.body.appendChild(st);}
+ document.body.appendChild(b);document.body.appendChild(st);
+ var cv=document.createElement('canvas');cv.id='korvil-cg-ponteiros';cv.style.cssText='position:fixed;inset:0;z-index:99996;pointer-events:none;opacity:0;transition:opacity .6s';document.body.appendChild(cv);
+ revelar();addEventListener('pointerdown',revelar);addEventListener('mousemove',revelar);}
 window.KORVIL_CG={ligar:ligar,ligarVoz:ligarVoz,editar:function(c){editando=c;mostrar('Segure o gesto 3s: '+c)},emitir:emitir,pagina:pagina};
 if(document.body)montar();else document.addEventListener('DOMContentLoaded',montar);
 })();

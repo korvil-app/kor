@@ -183,6 +183,60 @@
    "acao": "editar comando",
    "maos": 1,
    "segurarSegundos": 3
+  },
+  {
+   "id": "cgm-extra-01",
+   "tipo": "CGM",
+   "nome": "Aumentar com duas mãos fechadas",
+   "gesto": "2 punhos afastando",
+   "acao": "aumentar objeto/tela",
+   "maos": 2,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgm-extra-02",
+   "tipo": "CGM",
+   "nome": "Diminuir com duas mãos fechadas",
+   "gesto": "2 punhos aproximando",
+   "acao": "diminuir objeto/tela",
+   "maos": 2,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgm-extra-03",
+   "tipo": "CGM",
+   "nome": "Girar manual mãos fechadas",
+   "gesto": "fechar uma mão, depois a outra, manter fechadas",
+   "acao": "girar objeto/tela enquanto fechadas; soltar exige refazer",
+   "maos": 2,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgm-extra-04",
+   "tipo": "CGM",
+   "nome": "Girar automático 360",
+   "gesto": "abrir e fechar 2 mãos 2x seguidas",
+   "acao": "girar automático devagar 360 objeto/tela",
+   "maos": 2,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgm-extra-05",
+   "tipo": "CGM",
+   "nome": "Acelerar giro apontando",
+   "gesto": "apontar e passar rápido para lado",
+   "acao": "girar mais rápido e desacelerar sozinho",
+   "maos": 1,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgm-extra-06",
+   "tipo": "CGM",
+   "nome": "Ponteiros das mãos",
+   "gesto": "overlay landmarks temporário",
+   "acao": "mostrar onde mãos estão, some sozinho",
+   "maos": 2,
+   "segurarSegundos": 0
   }
  ]
 }
