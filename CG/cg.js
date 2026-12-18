@@ -132,9 +132,9 @@ addEventListener('korvil-cg-giro',function(e){if(script&&script.getAttribute('da
 // ---- Botão + editor de comandos (qualquer lugar, sem abrir página da dona) ----
 function montar(){if(document.getElementById('korvil-cg-btn'))return;
  var b=document.createElement('button');b.id='korvil-cg-btn';b.textContent='✋ CG';
- b.style.cssText='position:fixed;left:14px;top:76px;z-index:99999;background:#120a2a;color:#fff;border:1px solid #22d3ee;border-radius:999px;padding:9px 13px;cursor:pointer;font:600 13px system-ui';
+ b.style.cssText='position:fixed;right:14px;bottom:84px;z-index:99999;background:#120a2a;color:#fff;border:1px solid #22d3ee;border-radius:999px;padding:9px 13px;cursor:pointer;font:600 13px system-ui';
  var st=document.createElement('div');st.id='korvil-cg-status';
- st.style.cssText='position:fixed;left:14px;top:118px;z-index:99999;color:#a5f3fc;font:12px system-ui;text-shadow:0 1px 4px #000;max-width:240px';
+ st.style.cssText='position:fixed;right:14px;bottom:128px;text-align:right;z-index:99999;color:#a5f3fc;font:12px system-ui;text-shadow:0 1px 4px #000;max-width:240px';
  b.onclick=function(){ligar().catch(function(e){mostrar('Câmera não liberada: '+e.message)})};
  b.oncontextmenu=function(ev){ev.preventDefault();var c=prompt('Editar comando (CGM/CGF/CGC/CGMov/CV + nome). Depois segure o gesto/fale por 3s:');if(c){editando=c;mostrar('Segure o gesto 3s para salvar: '+c)}};
  document.body.appendChild(b);document.body.appendChild(st);
