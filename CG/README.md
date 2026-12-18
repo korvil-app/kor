@@ -1,6 +1,28 @@
 # CG — Comando de Gestos (dono: K-O.R)
 
-Central única de gestos/câmera do KORVIL. Não duplicar motor em outro repo; cada página só chama `CG/cg.js` com `data-pagina` dela e ativa os comandos dela.
+Central única de gestos/câmera do KORVIL. Não duplicar motor em outro repo; cada página só puxa o carregador leve `CG/cg.js` com `data-pagina` dela e os módulos que ela usa:
+
+```html
+<script src="https://korvil-app.github.io/kor/CG/cg.js" data-pagina="nome" data-modulos="mao,rosto,corpo,movimento,voz"></script>
+```
+
+Sem `data-modulos` = todos (como antes). Só mão + voz: `data-modulos="mao,voz"`. Desligar ações padrão: `data-acoes="off"`. Desligar voz: `data-voz="off"`.
+
+## Arquivos leves (`CG/modulos/`, carregamento sob demanda)
+
+- `cg.js` — carregador leve (singleton: incluir 2x ou em iframe não duplica botão/prévia/status).
+- `modulos/nucleo.js` — estado único, emissão de comandos, liga/desliga, baixa só o pedido.
+- `modulos/ui.js` — UM botão CG, UMA prévia pequena, UM status (vendo/ouvindo + último comando), ponteiros.
+- `modulos/camera.js` — um stream único reaproveitado, prévia espelhada, resolução adaptativa, erros em pt-BR.
+- `modulos/modelos.js` — MediaPipe sob demanda: baixa só o modelo pedido (mão/rosto/corpo), loop com ritmo adaptativo, pausa com aba escondida, falha isolada por modelo.
+- `modulos/desempenho.js` — qualidade/ritmo adaptativos (aparelho fraco começa leve), pausa fora da tela.
+- `modulos/espelho.js` — espelho sincronizado: landmarks entram com `x=1-x` antes de classificar.
+- `modulos/mao.js` — CGM mão, 1 ou 2 mãos. `modulos/rosto.js` — CGF facial. `modulos/corpo.js` — CGC corporal. `modulos/movimento.js` — CGMov movimento.
+- `modulos/voz.js` — escuta CV junto com os gestos (comandos da K-ONVERSA: `konversa/vozes/cv/`).
+- `modulos/comandos.js` — ações padrão na página (zoom, girar, deslizar, chat, voltar).
+- `cg-original-v1.js` — versão antiga completa, preservada (não apagar).
+
+Na abertura da página entram só carregador + núcleo + UI. Câmera, modelos, voz e classificadores só ao ligar o CG, e só os módulos pedidos — modelo não pedido não é baixado nem roda.
 
 - `CGM/` mão, 1 ou 2 mãos — 20 comandos
 - `CGF/` facial — 20 comandos

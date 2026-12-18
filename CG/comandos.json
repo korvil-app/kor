@@ -1,15 +1,1 @@
-{
- "dono": "K-O.R",
- "tipos": [
-  "CGM",
-  "CGF",
-  "CGC",
-  "CGMov"
- ],
- "cv": {
-  "dono": "K-ONVERSA",
-  "repo": "korvil-app/konversa",
-  "pasta": "vozes/cv"
- },
- "uso": "<script src=https://korvil-app.github.io/kor/CG/cg.js data-pagina=estrutuario-alfa></script>"
-}
+{"cv":{"dono":"K-ONVERSA","pasta":"vozes/cv","repo":"korvil-app/konversa"},"dono":"K-O.R","modulos":{"arquivos":["nucleo.js","ui.js","camera.js","modelos.js","desempenho.js","espelho.js","mao.js","rosto.js","corpo.js","movimento.js","voz.js","comandos.js"],"carregador":"CG/cg.js","pasta":"CG/modulos/","singleton":"um botão, uma prévia, um status, mesmo incluindo 2x ou em iframe","sob_demanda":"na abertura só carregador+nucleo+ui; camera/modelos/voz/classificadores só ao ligar e só os pedidos em data-modulos","versao_antiga_preservada":"CG/cg-original-v1.js"},"tipos":["CGM","CGF","CGC","CGMov"],"uso":"<script src=https://korvil-app.github.io/kor/CG/cg.js data-pagina=estrutuario-alfa data-modulos=mao,rosto,corpo,movimento,voz></script>"}
