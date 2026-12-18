@@ -1,0 +1,188 @@
+{
+ "tipo": "CGM",
+ "dono": "K-O.R",
+ "repo": "korvil-app/kor",
+ "pasta": "CG/CGM",
+ "comandos": [
+  {
+   "id": "cgm-01",
+   "tipo": "CGM",
+   "nome": "Mão aberta",
+   "gesto": "palma aberta 5 dedos",
+   "acao": "ativar/parar",
+   "maos": 1,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgm-02",
+   "tipo": "CGM",
+   "nome": "Punho fechado",
+   "gesto": "punho",
+   "acao": "confirmar",
+   "maos": 1,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgm-03",
+   "tipo": "CGM",
+   "nome": "Pinça",
+   "gesto": "polegar+indicador juntos",
+   "acao": "pegar/ampliar",
+   "maos": 1,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgm-04",
+   "tipo": "CGM",
+   "nome": "Apontar",
+   "gesto": "indicador estendido",
+   "acao": "selecionar",
+   "maos": 1,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgm-05",
+   "tipo": "CGM",
+   "nome": "Dois dedos",
+   "gesto": "indicador+médio",
+   "acao": "voltar",
+   "maos": 1,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgm-06",
+   "tipo": "CGM",
+   "nome": "Três dedos",
+   "gesto": "3 dedos",
+   "acao": "menu",
+   "maos": 1,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgm-07",
+   "tipo": "CGM",
+   "nome": "Quatro dedos",
+   "gesto": "4 dedos",
+   "acao": "tela cheia",
+   "maos": 1,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgm-08",
+   "tipo": "CGM",
+   "nome": "Polegar para cima",
+   "gesto": "joinha",
+   "acao": "aprovar",
+   "maos": 1,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgm-09",
+   "tipo": "CGM",
+   "nome": "Polegar para baixo",
+   "gesto": "joinha invertido",
+   "acao": "recusar",
+   "maos": 1,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgm-10",
+   "tipo": "CGM",
+   "nome": "OK",
+   "gesto": "círculo polegar-indicador",
+   "acao": "confirmar",
+   "maos": 1,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgm-11",
+   "tipo": "CGM",
+   "nome": "X com braços",
+   "gesto": "antebraços cruzados",
+   "acao": "transformar",
+   "maos": 2,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgm-12",
+   "tipo": "CGM",
+   "nome": "X abrindo para baixo",
+   "gesto": "X abre descendo",
+   "acao": "abrir asas",
+   "maos": 2,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgm-13",
+   "tipo": "CGM",
+   "nome": "Duas palmas abertas",
+   "gesto": "2 palmas",
+   "acao": "pausar tudo",
+   "maos": 2,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgm-14",
+   "tipo": "CGM",
+   "nome": "Dois punhos",
+   "gesto": "2 punhos",
+   "acao": "segurar",
+   "maos": 2,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgm-15",
+   "tipo": "CGM",
+   "nome": "Pinça nas duas mãos",
+   "gesto": "2 pinças afastando",
+   "acao": "ampliar holograma",
+   "maos": 2,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgm-16",
+   "tipo": "CGM",
+   "nome": "Palma para câmera",
+   "gesto": "palma empurrando",
+   "acao": "disparar/parar",
+   "maos": 1,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgm-17",
+   "tipo": "CGM",
+   "nome": "Mão na têmpora 2x",
+   "gesto": "toque têmpora duas vezes",
+   "acao": "capacete retrátil",
+   "maos": 1,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgm-18",
+   "tipo": "CGM",
+   "nome": "Bater palmas",
+   "gesto": "palmas se tocam",
+   "acao": "chamar IA",
+   "maos": 2,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgm-19",
+   "tipo": "CGM",
+   "nome": "Mão girando",
+   "gesto": "círculo com indicador",
+   "acao": "girar 360",
+   "maos": 1,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgm-20",
+   "tipo": "CGM",
+   "nome": "Segurar gesto 3s",
+   "gesto": "qualquer gesto mantido",
+   "acao": "editar comando",
+   "maos": 1,
+   "segurarSegundos": 3
+  }
+ ]
+}

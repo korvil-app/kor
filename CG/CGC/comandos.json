@@ -1,0 +1,188 @@
+{
+ "tipo": "CGC",
+ "dono": "K-O.R",
+ "repo": "korvil-app/kor",
+ "pasta": "CG/CGC",
+ "comandos": [
+  {
+   "id": "cgc-01",
+   "tipo": "CGC",
+   "nome": "Braços para cima",
+   "gesto": "2 braços altos",
+   "acao": "ativar",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgc-02",
+   "tipo": "CGC",
+   "nome": "Braço direito para cima",
+   "gesto": "braço dir. alto",
+   "acao": "subir",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgc-03",
+   "tipo": "CGC",
+   "nome": "Braço esquerdo para cima",
+   "gesto": "braço esq. alto",
+   "acao": "descer",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgc-04",
+   "tipo": "CGC",
+   "nome": "Pose T",
+   "gesto": "braços abertos laterais",
+   "acao": "pausar",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgc-05",
+   "tipo": "CGC",
+   "nome": "X corporal",
+   "gesto": "braços cruzados no peito",
+   "acao": "transformar",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgc-06",
+   "tipo": "CGC",
+   "nome": "Mãos na cintura",
+   "gesto": "mãos na cintura",
+   "acao": "menu",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgc-07",
+   "tipo": "CGC",
+   "nome": "Agachar",
+   "gesto": "joelhos dobrados",
+   "acao": "abaixar",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgc-08",
+   "tipo": "CGC",
+   "nome": "Pular",
+   "gesto": "salto",
+   "acao": "confirmar",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgc-09",
+   "tipo": "CGC",
+   "nome": "Passo para direita",
+   "gesto": "deslocar direita",
+   "acao": "direita",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgc-10",
+   "tipo": "CGC",
+   "nome": "Passo para esquerda",
+   "gesto": "deslocar esquerda",
+   "acao": "esquerda",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgc-11",
+   "tipo": "CGC",
+   "nome": "Inclinar tronco direita",
+   "gesto": "tronco direita",
+   "acao": "inclinar direita",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgc-12",
+   "tipo": "CGC",
+   "nome": "Inclinar tronco esquerda",
+   "gesto": "tronco esquerda",
+   "acao": "inclinar esquerda",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgc-13",
+   "tipo": "CGC",
+   "nome": "Inclinar para frente",
+   "gesto": "tronco frente",
+   "acao": "aproximar",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgc-14",
+   "tipo": "CGC",
+   "nome": "Inclinar para trás",
+   "gesto": "tronco trás",
+   "acao": "afastar",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgc-15",
+   "tipo": "CGC",
+   "nome": "Joelho direito levantado",
+   "gesto": "joelho dir. alto",
+   "acao": "chute/disparo",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgc-16",
+   "tipo": "CGC",
+   "nome": "Joelho esquerdo levantado",
+   "gesto": "joelho esq. alto",
+   "acao": "chute/disparo",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgc-17",
+   "tipo": "CGC",
+   "nome": "Pé apontando câmera",
+   "gesto": "sola para câmera",
+   "acao": "repulsor do pé",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgc-18",
+   "tipo": "CGC",
+   "nome": "Bater braços",
+   "gesto": "braços batendo",
+   "acao": "voar",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgc-19",
+   "tipo": "CGC",
+   "nome": "Girar corpo 360",
+   "gesto": "volta completa",
+   "acao": "girar",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgc-20",
+   "tipo": "CGC",
+   "nome": "Parado de frente 3s",
+   "gesto": "corpo parado frente",
+   "acao": "editar comando",
+   "maos": 0,
+   "segurarSegundos": 3
+  }
+ ]
+}

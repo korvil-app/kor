@@ -1,0 +1,15 @@
+{
+ "dono": "K-O.R",
+ "tipos": [
+  "CGM",
+  "CGF",
+  "CGC",
+  "CGMov"
+ ],
+ "cv": {
+  "dono": "K-ONVERSA",
+  "repo": "korvil-app/konversa",
+  "pasta": "vozes/cv"
+ },
+ "uso": "<script src=https://korvil-app.github.io/kor/CG/cg.js data-pagina=estrutuario-alfa></script>"
+}

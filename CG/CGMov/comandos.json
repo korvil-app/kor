@@ -1,0 +1,188 @@
+{
+ "tipo": "CGMov",
+ "dono": "K-O.R",
+ "repo": "korvil-app/kor",
+ "pasta": "CG/CGMov",
+ "comandos": [
+  {
+   "id": "cgmov-01",
+   "tipo": "CGMov",
+   "nome": "Deslizar mão direita",
+   "gesto": "swipe direita",
+   "acao": "próximo",
+   "maos": 1,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgmov-02",
+   "tipo": "CGMov",
+   "nome": "Deslizar mão esquerda",
+   "gesto": "swipe esquerda",
+   "acao": "anterior",
+   "maos": 1,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgmov-03",
+   "tipo": "CGMov",
+   "nome": "Deslizar mão para cima",
+   "gesto": "swipe cima",
+   "acao": "subir",
+   "maos": 1,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgmov-04",
+   "tipo": "CGMov",
+   "nome": "Deslizar mão para baixo",
+   "gesto": "swipe baixo",
+   "acao": "descer",
+   "maos": 1,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgmov-05",
+   "tipo": "CGMov",
+   "nome": "Empurrar para câmera",
+   "gesto": "mão aproxima",
+   "acao": "confirmar/disparar",
+   "maos": 1,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgmov-06",
+   "tipo": "CGMov",
+   "nome": "Puxar da câmera",
+   "gesto": "mão afasta",
+   "acao": "voltar",
+   "maos": 1,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgmov-07",
+   "tipo": "CGMov",
+   "nome": "Círculo horário",
+   "gesto": "círculo horário",
+   "acao": "girar direita",
+   "maos": 1,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgmov-08",
+   "tipo": "CGMov",
+   "nome": "Círculo anti-horário",
+   "gesto": "círculo anti-horário",
+   "acao": "girar esquerda",
+   "maos": 1,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgmov-09",
+   "tipo": "CGMov",
+   "nome": "Zigue-zague",
+   "gesto": "zigue-zague",
+   "acao": "cancelar",
+   "maos": 1,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgmov-10",
+   "tipo": "CGMov",
+   "nome": "Desenhar X no ar",
+   "gesto": "X desenhado",
+   "acao": "fechar",
+   "maos": 1,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgmov-11",
+   "tipo": "CGMov",
+   "nome": "Desenhar V no ar",
+   "gesto": "V desenhado",
+   "acao": "confirmar",
+   "maos": 1,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgmov-12",
+   "tipo": "CGMov",
+   "nome": "Duas mãos afastando",
+   "gesto": "mãos se afastam",
+   "acao": "ampliar",
+   "maos": 2,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgmov-13",
+   "tipo": "CGMov",
+   "nome": "Duas mãos aproximando",
+   "gesto": "mãos se aproximam",
+   "acao": "reduzir",
+   "maos": 2,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgmov-14",
+   "tipo": "CGMov",
+   "nome": "Duas mãos girando",
+   "gesto": "rotação duas mãos",
+   "acao": "girar holograma",
+   "maos": 2,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgmov-15",
+   "tipo": "CGMov",
+   "nome": "Mão rápida para baixo e cima",
+   "gesto": "abaixa e sobe rápido",
+   "acao": "disparar feixe",
+   "maos": 1,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgmov-16",
+   "tipo": "CGMov",
+   "nome": "Pé abaixa e sobe rápido",
+   "gesto": "pé rápido",
+   "acao": "rajada do pé",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgmov-17",
+   "tipo": "CGMov",
+   "nome": "Cabeça balança sim",
+   "gesto": "aceno vertical",
+   "acao": "sim",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgmov-18",
+   "tipo": "CGMov",
+   "nome": "Cabeça balança não",
+   "gesto": "aceno horizontal",
+   "acao": "não",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgmov-19",
+   "tipo": "CGMov",
+   "nome": "Andar no lugar",
+   "gesto": "passos alternados",
+   "acao": "mover",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgmov-20",
+   "tipo": "CGMov",
+   "nome": "Movimento mantido 3s",
+   "gesto": "movimento parado no fim",
+   "acao": "editar comando",
+   "maos": 1,
+   "segurarSegundos": 3
+  }
+ ]
+}

@@ -1,0 +1,188 @@
+{
+ "tipo": "CGF",
+ "dono": "K-O.R",
+ "repo": "korvil-app/kor",
+ "pasta": "CG/CGF",
+ "comandos": [
+  {
+   "id": "cgf-01",
+   "tipo": "CGF",
+   "nome": "Piscar olho esquerdo 1x",
+   "gesto": "piscar esquerdo",
+   "acao": "selecionar",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgf-02",
+   "tipo": "CGF",
+   "nome": "Piscar olho direito 1x",
+   "gesto": "piscar direito",
+   "acao": "voltar",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgf-03",
+   "tipo": "CGF",
+   "nome": "Piscar dois olhos 1x",
+   "gesto": "piscar ambos",
+   "acao": "confirmar",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgf-04",
+   "tipo": "CGF",
+   "nome": "Piscar dois olhos 2x",
+   "gesto": "piscar ambos 2x",
+   "acao": "menu",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgf-05",
+   "tipo": "CGF",
+   "nome": "Piscar esquerdo 2x",
+   "gesto": "piscar esquerdo 2x",
+   "acao": "anterior",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgf-06",
+   "tipo": "CGF",
+   "nome": "Piscar direito 2x",
+   "gesto": "piscar direito 2x",
+   "acao": "próximo",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgf-07",
+   "tipo": "CGF",
+   "nome": "Subir sobrancelha esquerda",
+   "gesto": "sobrancelha esq. 1x",
+   "acao": "subir",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgf-08",
+   "tipo": "CGF",
+   "nome": "Subir sobrancelha direita",
+   "gesto": "sobrancelha dir. 1x",
+   "acao": "descer",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgf-09",
+   "tipo": "CGF",
+   "nome": "Subir duas sobrancelhas 1x",
+   "gesto": "ambas 1x",
+   "acao": "surpresa/ativar",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgf-10",
+   "tipo": "CGF",
+   "nome": "Subir duas sobrancelhas 2x",
+   "gesto": "ambas 2x",
+   "acao": "configurações",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgf-11",
+   "tipo": "CGF",
+   "nome": "Abrir boca 1x",
+   "gesto": "boca abre e fecha",
+   "acao": "falar",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgf-12",
+   "tipo": "CGF",
+   "nome": "Boca aberta 3s",
+   "gesto": "manter boca aberta",
+   "acao": "gravar voz",
+   "maos": 0,
+   "segurarSegundos": 3
+  },
+  {
+   "id": "cgf-13",
+   "tipo": "CGF",
+   "nome": "Mostrar língua 3s",
+   "gesto": "língua para fora",
+   "acao": "comando personalizado",
+   "maos": 0,
+   "segurarSegundos": 3
+  },
+  {
+   "id": "cgf-14",
+   "tipo": "CGF",
+   "nome": "Virar cabeça direita e manter 3s",
+   "gesto": "cabeça direita",
+   "acao": "olhar direita",
+   "maos": 0,
+   "segurarSegundos": 3
+  },
+  {
+   "id": "cgf-15",
+   "tipo": "CGF",
+   "nome": "Virar cabeça esquerda e manter 3s",
+   "gesto": "cabeça esquerda",
+   "acao": "olhar esquerda",
+   "maos": 0,
+   "segurarSegundos": 3
+  },
+  {
+   "id": "cgf-16",
+   "tipo": "CGF",
+   "nome": "Olhar para cima e manter 3s",
+   "gesto": "cabeça cima",
+   "acao": "olhar cima",
+   "maos": 0,
+   "segurarSegundos": 3
+  },
+  {
+   "id": "cgf-17",
+   "tipo": "CGF",
+   "nome": "Olhar para baixo e manter 3s",
+   "gesto": "cabeça baixo",
+   "acao": "olhar baixo",
+   "maos": 0,
+   "segurarSegundos": 3
+  },
+  {
+   "id": "cgf-18",
+   "tipo": "CGF",
+   "nome": "Virar direita e voltar de frente",
+   "gesto": "direita→frente",
+   "acao": "próximo",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgf-19",
+   "tipo": "CGF",
+   "nome": "Virar esquerda e voltar de frente",
+   "gesto": "esquerda→frente",
+   "acao": "anterior",
+   "maos": 0,
+   "segurarSegundos": 0
+  },
+  {
+   "id": "cgf-20",
+   "tipo": "CGF",
+   "nome": "Combinação cima+direita",
+   "gesto": "diagonal cima-direita",
+   "acao": "atalho combinado",
+   "maos": 0,
+   "segurarSegundos": 0
+  }
+ ]
+}
