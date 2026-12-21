@@ -66,3 +66,16 @@ function tela(){plugin();if(document.getElementById("kor-gesto"))return;
 window.KOR_GESTO={registrar:registrar,estado:estado,modo:modo,comandoKod:"K- Kor konector K-LONE K-ONVERSA K-B.D Kai K-EDITOR K-"};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",tela);else tela();
 })();
+
+// Correção: ícone de cada IA padrão no canto direito inferior, nas duas
+// versões interna e externa, tocando alterna interna/externa.
+(function(){"use strict";if(typeof window==="undefined"||typeof document==="undefined")return;
+ function mostrar(){if(document.getElementById("korvil-icone-kor-gesto"))return;
+  var m=new URLSearchParams(location.search).has("externo")?"externa":(localStorage.getItem("kor-gesto-modo")||"interna");
+  var b=document.createElement("button");b.id="korvil-icone-kor-gesto";
+  b.title="Kor — versão "+m+(m==="interna"?" (só para você)":" (clientes)");
+  b.style.cssText="position:fixed;right:14px;bottom:14px;z-index:2147483647;width:46px;height:46px;border-radius:50%;border:2px solid #19b7ff;background:#050b14;padding:2px;cursor:pointer";
+  b.innerHTML='<img src="https://korvil-app.github.io/kor/icon.svg" alt="Kor" style="width:100%;height:100%;border-radius:50%" onerror="this.outerHTML=\'<span style=&quot;color:#19b7ff;font-weight:bold&quot;>K</span>\'">';
+  b.onclick=function(){localStorage.setItem("kor-gesto-modo",m==="interna"?"externa":"interna");location.reload();};
+  document.body.appendChild(b);}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mostrar);else mostrar();})();
