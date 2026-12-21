@@ -92,3 +92,96 @@
     window.KOR_VISAO.aoVer(function(tipo,d){ if(tipo==="erro") saida.textContent="Erro: "+d.mensagem; });
   }
 })();
+//
+// ROTEAMENTO COMO CHAMADA — AÇÃO, EXECUÇÃO E ENTENDIMENTO:
+// Não é só a voz. É várias coisas, como uma chamada: voz, comunicação
+// e tudo mais, como forma de ação, execução e entendimento. O
+// roteamento vale para ação/execução/entendimento em geral, não só
+// comandos de voz: falado, escrito, tocado ou vindo de outra IA, tudo
+// entra na mesma chamada pelo konector, todas interligadas usando
+// todas as coisas quando for preciso, já com os konectores e os
+// códigos KOD. Exemplos: ele fala "Kai, mostre tela monitor, mostre
+// câmera, abra minha câmera" e o Kai diz para o Kor ativar a câmera;
+// o Kor já está sabendo ao mesmo tempo e já ativa a câmera, o monitor
+// e tudo mais. Ele fala "Kor, fala pro K-EDITOR criar uma imagem pra
+// mim" e o Kor fala internamente, sem precisar falar em voz alta,
+// usando a função de voz/comunicação da K-ONVERSA, para o K-EDITOR
+// criar tal coisa; o K-EDITOR já está sabendo ao mesmo tempo. Cada IA
+// dona da função executa sua parte e responde pelo mesmo canal, e a
+// K-ONVERSA fala e mostra o resultado para ele.
+// K- Kor konector Kai Kor K-LONE K-ONVERSA K-EDITOR K-
+
+(function(){
+  "use strict";
+  if (typeof window === "undefined" || window.KonectorChamada) return;
+  var CANAL = "korvil-konector-chamada";
+  var bc = null; try { bc = new BroadcastChannel(CANAL); } catch(e) {}
+  var vistos = {}, ouvintes = [];
+  var NOMES = {"genesis":"Gênesis","sok":"S.O.K.","alfa":"ALFA","kor":"Kor","core":"Kor","kbd":"K-B.D","klone":"K-LONE","clone":"K-LONE","conversa":"K-ONVERSA","konversa":"K-ONVERSA","kod":"KOD","armagedom":"Armagedom","forja":"Forja","omfome":"K-OMFOME","kai":"Kai","editor":"K-EDITOR","escrituario":"Escrituário","estrutuario":"Estrutuário","apocalipse":"Apocalipse","omega":"Ômega","loja":"K.L","kuantus":"K-UANTUS","quantus":"K-UANTUS","korvil":"KORVIL","afortunado":"K-AFORTUNADO","alma":"K-ALMA"};
+  function norm(x){return String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();}
+  function nomes(texto){var t=" "+norm(texto)+" ",achados=[];Object.keys(NOMES).forEach(function(n){var i=t.indexOf(" "+n+" ");if(i>=0)achados.push({i:i,nome:NOMES[n]});});achados.sort(function(a,b){return a.i-b.i;});var out=[];achados.forEach(function(a){if(out.indexOf(a.nome)<0)out.push(a.nome);});return out;}
+  function interpretarChamada(texto, origem){
+    var t=norm(texto), ns=nomes(texto), chamado=ns[0]||origem||"Kai";
+    var relay=t.match(/\b(?:fala|diz|pede|manda|avisa)\s+(?:pro|pra|para o|para a|para)\s+([a-z0-9 ]+?)\s+(criar|fazer|abrir|mostrar|editar|gerar|ativar|ligar)\b/);
+    var destino=null, acao="entender", intencao="entendimento";
+    if(relay){ var dn=nomes(relay[1]); destino=dn[0]||null; }
+    if(/\b(camera|monitor|tela|visao|scanner|enxergar|ver)\b/.test(t)&&/\b(mostra|mostre|mostrar|abre|abra|abrir|liga|ligar|ativa|ativar)\b/.test(t)){destino=destino||"Kor";acao="camera.abrir";intencao="acao";}
+    else if(/\b(imagem|foto|desenho|arte)\b/.test(t)&&/\b(cria|criar|crie|faz|fazer|gera|gerar|edita|editar)\b/.test(t)){destino=destino||"K-EDITOR";acao="imagem.criar";intencao="execucao";}
+    else if(/\b(ouve|ouvir|escuta|escutar|audicao)\b/.test(t)){destino=destino||"K-LONE";acao="ouvido.ouvir";intencao="acao";}
+    else if(/\b(fala|falar|diz|dizer|responde|responder|comunica|comunicar)\b/.test(t)){destino=destino||"K-ONVERSA";acao="voz.falar";intencao="comunicacao";}
+    else if(/\b(logica|calcula|calcular|dados|algoritmo)\b/.test(t)){destino=destino||"K-B.D";acao="logica.fazer";intencao="execucao";}
+    else if(/\b(edita|editar|monta|montar|corta|cortar)\b/.test(t)){destino=destino||"K-EDITOR";acao="edicao.fazer";intencao="execucao";}
+    else if(/\b(gera|gerar|instala|instalar|constroi|construir)\b/.test(t)){destino=destino||"Forja";acao="geracao.fazer";intencao="execucao";}
+    if(!destino) destino=chamado;
+    return {texto:String(texto||""),origem:chamado,chamados:ns,destino:destino,acao:acao,intencao:intencao,
+      linhaKod:"K- "+chamado+" konector "+destino+" K-"};
+  }
+  function enviar(m){
+    m=m||{}; m.id=m.id||("chamada-"+Date.now()+"-"+Math.random().toString(16).slice(2));
+    m.quando=m.quando||new Date().toISOString(); m.canal=CANAL;
+    vistos[m.id]=1;
+    window.dispatchEvent(new CustomEvent("konector:chamada",{detail:m}));
+    if(typeof document!=="undefined")document.dispatchEvent(new CustomEvent("konector:chamada",{detail:m}));
+    if(bc){try{bc.postMessage(m);}catch(e){}}
+    ouvintes.forEach(function(f){try{f(m);}catch(e){}});
+    return m;
+  }
+  function receber(m){
+    if(!m||!m.id||vistos[m.id])return; vistos[m.id]=1;
+    ouvintes.forEach(function(f){try{f(m);}catch(e){}});
+  }
+  window.addEventListener("konector:chamada",function(e){receber(e.detail);});
+  if(bc)bc.onmessage=function(e){receber(e.data);};
+  function rotear(texto,origem){
+    var r=interpretarChamada(texto,origem);
+    return enviar({tipo:"chamada",origem:r.origem,destino:r.destino,acao:r.acao,
+      intencao:r.intencao,texto:r.texto,linhaKod:r.linhaKod,chamados:r.chamados});
+  }
+  function responder(chamada,origem,texto,detalhe){
+    return enviar({tipo:"resultado",origem:origem,destino:"K-ONVERSA",
+      acao:(chamada&&chamada.acao)||"resultado",intencao:"comunicacao",
+      texto:texto,detalhe:detalhe||{},respostaPara:chamada&&chamada.id,
+      linhaKod:"K- "+origem+" konector K-ONVERSA K-"});
+  }
+  window.KonectorChamada={interpretar:interpretarChamada,rotear:rotear,enviar:enviar,
+      responder:responder,aoReceber:function(f){ouvintes.push(f);},canal:CANAL};
+})();
+
+(function(){
+  "use strict"; if(typeof window==="undefined"||!window.KonectorChamada)return;
+  window.KonectorChamada.aoReceber(function(m){
+    if(m.tipo!=="chamada"||m.destino!=="Kor")return;
+    if(m.acao==="camera.abrir"||/camera|monitor|tela|visao/.test(m.texto||"")){
+      var box=document.getElementById("kor-visao-chamada");
+      if(!box){box=document.createElement("div");box.id="kor-visao-chamada";
+        box.style.cssText="position:fixed;right:12px;bottom:12px;z-index:99998;width:min(420px,92vw);background:#000;color:#fff;border:2px solid #19b7ff;border-radius:16px;padding:10px";
+        box.innerHTML="<strong>Kor — visão</strong><video autoplay playsinline muted style='width:100%;background:#111;border-radius:10px;margin-top:8px'></video>";
+        document.body.appendChild(box);}
+      var v=box.querySelector("video");
+      var abrir=window.KOR_VISAO?window.KOR_VISAO.abrirCamera:function(){return Promise.resolve(false);};
+      abrir(v,true).then(function(ok){
+        window.KonectorChamada.responder(m,"Kor",ok?"Visão aberta, chefe. Estou vendo pela câmera.":"Visão pronta, chefe, mas a câmera precisa da sua permissão no navegador.",{visao:!!ok});
+      });
+    }
+  });
+})();
