@@ -1,0 +1,1031 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#12071f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="K-PRINT">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
+<title>K-PRINT — Captura KORVIL</title>
+<style>
+:root{--bg:#050208;--panel:#12071f;--panel2:#1a0b2e;--line:#4c1d95;--txt:#f3efff;--mut:#b9a8d9;--pur:#8b2eff;--pur2:#c026ff;--cyan:#00e5ff;--ok:#2dff8f;--warn:#ffd166;--err:#ff5470}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 85% -10%,#3b0764 0,transparent 60%),radial-gradient(700px 420px at -10% 30%,#082f49 0,transparent 55%),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,select,input,textarea{font:inherit;color:var(--txt)}
+button{cursor:pointer;min-height:42px;border:1px solid var(--line);background:linear-gradient(180deg,#241040,#160826);border-radius:12px;padding:8px 13px;font-weight:600}
+button:hover{border-color:var(--cyan);box-shadow:0 0 12px #00e5ff33}
+button.on{background:linear-gradient(90deg,var(--pur),#5b21b6);border-color:var(--cyan);box-shadow:0 0 14px #8b2eff66}
+button.big{background:linear-gradient(90deg,var(--pur),var(--pur2));border-color:var(--cyan);font-size:1.05rem;padding:13px 18px;width:100%}
+button.rec{background:linear-gradient(90deg,#be123c,#e11d48);border-color:#fda4af}
+button:disabled{opacity:.45;cursor:not-allowed}
+select,input[type=text],textarea{background:#0b0316;border:1px solid var(--line);border-radius:10px;padding:9px;min-height:42px}
+input[type=color]{width:52px;height:42px;border:1px solid var(--line);border-radius:10px;background:#0b0316;padding:3px}
+input[type=range]{accent-color:var(--pur2);min-height:32px}
+.topbar{position:sticky;top:0;z-index:60;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:9px 12px;background:#07020fd9;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-weight:900;letter-spacing:.5px;font-size:1.15rem;margin-right:auto}
+.logo b{color:var(--cyan);text-shadow:0 0 12px var(--cyan)}
+.logo span{display:block;font-size:.68rem;color:var(--mut);font-weight:600;letter-spacing:1.5px}
+.capturebar{position:sticky;top:var(--topbarH,61px);z-index:59;display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;margin:10px auto 0;max-width:760px;padding:7px;background:#160826e8;border:1px solid var(--pur);border-radius:18px;box-shadow:0 0 24px #8b2eff55}
+.capturebar button{border-radius:12px;padding:8px 12px}
+.capturebar .sep{width:1px;height:28px;background:var(--line)}
+main{max-width:1280px;margin:0 auto;padding:14px 12px 40px}
+.grid{display:grid;grid-template-columns:390px 1fr;gap:14px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:14px;box-shadow:0 10px 30px #0008}
+.card h2{margin:0 0 10px;font-size:1rem}
+.card h3{margin:16px 0 8px;font-size:.85rem;color:var(--cyan);text-transform:uppercase;letter-spacing:1px}
+.choices{display:flex;flex-wrap:wrap;gap:7px}
+.choices button{flex:1 1 auto}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+label.tog{display:flex;gap:9px;align-items:center;background:#0b0316;border:1px solid #2e1065;border-radius:12px;padding:9px 11px;min-height:44px;cursor:pointer;font-size:.92rem}
+label.tog input{width:20px;height:20px;accent-color:var(--pur2);flex:none}
+.togs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:480px){.togs{grid-template-columns:1fr}}
+.selgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.selgrid label{font-size:.8rem;color:var(--mut);display:grid;gap:4px}
+.selgrid select{width:100%}
+#status{background:#0b0316;border:1px solid #2e1065;border-left:4px solid var(--cyan);border-radius:12px;padding:11px 13px;min-height:46px;line-height:1.45}
+#status.err{border-left-color:var(--err)}#status.ok{border-left-color:var(--ok)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:.75rem;border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--mut)}
+.chip.yes{color:var(--ok);border-color:#14532d}.chip.no{color:var(--warn);border-color:#713f12}
+.note{color:var(--mut);font-size:.88rem;line-height:1.55}
+.note b{color:var(--txt)}
+#recBar{display:none;align-items:center;gap:8px;flex-wrap:wrap;background:#2a0614;border:1px solid #be123c;border-radius:14px;padding:10px;margin-top:12px}
+#recBar.show{display:flex}
+.dot{width:13px;height:13px;border-radius:50%;background:#ff2244;box-shadow:0 0 12px #ff2244;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.3}}
+#recTime{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.1rem}
+video.preview{width:100%;max-height:62vh;background:#000;border-radius:14px;border:1px solid var(--line)}
+#videoBox,#editorBox{display:none;margin-top:12px}
+#videoBox.show,#editorBox.show{display:block}
+.toolbar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.toolbar button{padding:7px 10px;font-size:.88rem;min-height:40px}
+#stageWrap{position:relative;background:repeating-conic-gradient(#1c1030 0 25%,#12071f 0 50%) 0 0/22px 22px;border:1px solid var(--line);border-radius:14px;overflow:hidden;touch-action:none}
+#stageWrap canvas{display:block;width:100%;height:auto}
+#annoCanvas{position:absolute;inset:0;height:100%}
+#colorOut{display:none;background:#0b0316;border:1px solid var(--line);border-radius:12px;padding:11px;margin-top:10px;line-height:1.7}
+#colorOut.show{display:block}
+.swatch{display:inline-block;width:26px;height:26px;border-radius:7px;border:2px solid #fff6;vertical-align:-7px;margin-right:8px}
+#ocrText{width:100%;min-height:110px;margin-top:10px;display:none}
+#ocrText.show{display:block}
+progress{width:100%;height:14px;accent-color:var(--cyan);display:none;margin-top:8px}
+.gallery>p{grid-column:1/-1}.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.gitem{background:#0b0316;border:1px solid #2e1065;border-radius:14px;overflow:hidden}
+.gitem img{width:100%;height:96px;object-fit:cover;display:block;background:#000}
+.gitem .meta{padding:8px;font-size:.74rem;color:var(--mut);line-height:1.5}
+.gitem .acts{display:flex;gap:5px;padding:0 8px 9px}
+.gitem .acts button{flex:1;padding:5px;font-size:.78rem;min-height:38px}
+#overlay{position:fixed;inset:0;z-index:100;background:#000d;display:none;flex-direction:column}
+#overlay.show{display:flex}
+#overlay .obar{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px;background:#160826;border-bottom:1px solid var(--pur)}
+#selWrap{flex:1;position:relative;overflow:hidden;touch-action:none}
+#selCanvas{position:absolute;inset:0;width:100%;height:100%}
+#count{position:fixed;inset:0;z-index:110;display:none;place-items:center;background:#000a;text-align:center}
+#count.show{display:grid}
+#countNum{font-size:6rem;font-weight:900;color:var(--cyan);text-shadow:0 0 40px var(--cyan)}
+table{width:100%;border-collapse:collapse;font-size:.9rem;table-layout:fixed}td,th{overflow-wrap:anywhere}
+td,th{border-bottom:1px solid #2e1065;padding:8px;text-align:left;vertical-align:top}
+th{color:var(--cyan)}
+a{color:var(--cyan)}
+kbd{background:#241040;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 7px;font-family:inherit}
+.hidden{display:none!important}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">⚡ K-<b>PRINT</b><span>CAPTURA KORVIL · K-O.R + K-EDITOR</span></div>
+  <button id="btnDlFile" title="Baixar este arquivo completo">⬇ Baixar arquivo completo</button>
+  <button id="btnCopyCode" title="Copiar o código completo">⧉ Copiar código completo</button>
+  <button id="btnVoice" title="Comando de voz">🎙 Voz</button>
+  <button id="btnInstall" title="Instalar o K-PRINT como app neste aparelho">📲 Instalar app</button>
+  <span id="installedBadge" class="chip yes hidden">App instalado ✔</span>
+  <a href="#instalar" style="padding:10px 6px">Instalar/APK</a>
+  <a href="#ajuda" style="padding:10px 6px">Ajuda</a>
+</header>
+
+<nav class="capturebar" aria-label="Barra de captura">
+  <button id="barPhoto" title="Foto da tela (Alt+S)">📷 Foto</button>
+  <button id="barVideo" title="Gravar vídeo (Alt+R)">🎥 Gravar</button>
+  <span class="sep"></span>
+  <select id="barMode" aria-label="Modo de captura" style="min-height:42px"></select>
+  <button id="barMarkup" title="Marcação rápida">✏️ Marcar</button>
+  <button id="barDrop" title="Conta-gotas: pegar cor">💧 Cor</button>
+  <button id="barOcr" title="Extrair texto (OCR)">🔤 Texto</button>
+  <button id="barCancel" title="Cancelar / parar (Esc)">✖</button>
+</nav>
+
+<main>
+<div class="grid">
+<section class="card" aria-label="Escolhas da captura">
+  <h2>1 · O que você quer fazer?</h2>
+  <div class="choices" id="typeChoices">
+    <button data-type="foto">📷 Foto da tela</button>
+    <button data-type="video">🎥 Gravar vídeo</button>
+    <button data-type="ocr">🔤 Extrair texto</button>
+    <button data-type="cor">💧 Pegar cor</button>
+  </div>
+  <h3>2 · De onde?</h3>
+  <div class="choices" id="sourceChoices">
+    <button data-source="tela">🖥 Tela / janela / aba</button>
+    <button data-source="camera">📸 Câmera</button>
+    <button data-source="arquivo">🖼 Arquivo imagem/vídeo</button>
+  </div>
+  <h3>3 · Qual área?</h3>
+  <div class="choices" id="modeChoices">
+    <button data-mode="retangulo">⬛ Retângulo</button>
+    <button data-mode="janela">🪟 Janela / aba</button>
+    <button data-mode="tela">🖥 Tela inteira</button>
+    <button data-mode="livre">✒ Forma livre</button>
+    <button data-mode="circulo">⭕ Círculo</button>
+    <button data-mode="perfeito">⚡ Recorte perfeito K</button>
+  </div>
+  <p class="note" id="modeHint"></p>
+  <h3>4 · Ajustes</h3>
+  <div class="selgrid">
+    <label>Atraso (dá tempo de trocar de programa)
+      <select id="selDelay"><option value="0">Sem atraso</option><option value="3">3 segundos</option><option value="5">5 segundos</option><option value="10">10 segundos</option><option value="15">15 segundos</option></select></label>
+    <label>Qualidade / resolução
+      <select id="selQuality"><option value="0">Automática (máxima)</option><option value="1280">HD 720p</option><option value="1920">Full HD 1080p</option><option value="2560">QHD 1440p</option><option value="3840">4K</option></select></label>
+    <label>Vídeo: quadros por segundo
+      <select id="selFps"><option>15</option><option>24</option><option selected>30</option><option>60</option></select></label>
+    <label>Formato da imagem
+      <select id="selImgFmt"><option value="png">PNG</option><option value="jpeg">JPG</option><option value="webp">WebP</option></select></label>
+    <label>Formato do vídeo
+      <select id="selVidFmt"><option value="auto">Automático</option><option value="mp4">MP4</option><option value="webm">WebM</option></select></label>
+  </div>
+  <div class="togs" style="margin-top:10px">
+    <label class="tog"><input type="checkbox" id="togMic"> 🎙 Microfone no vídeo</label>
+    <label class="tog"><input type="checkbox" id="togSound"> 🔊 Som da tela / aba</label>
+    <label class="tog"><input type="checkbox" id="togBubble"> 🫧 Minha câmera em bolha no vídeo</label>
+    <label class="tog"><input type="checkbox" id="togMarkup" checked> ✏️ Marcação rápida depois do print</label>
+  </div>
+  <div style="height:14px"></div>
+  <button class="big" id="btnStart">⚡ Começar</button>
+  <p class="note">Ao começar, o navegador mostra a janela oficial de permissão para você escolher a tela, janela ou aba. Nada é capturado sem você permitir. Suas escolhas e capturas salvam sozinhas neste aparelho — sem botão salvar.</p>
+  <input type="file" id="fileInput" accept="image/*,video/*" class="hidden">
+</section>
+
+<section>
+  <div class="card">
+    <div id="status" role="status">Escolha o tipo, a fonte e a área — depois toque no botão grande roxo. No PC, a gravação continua em segundo plano enquanto esta aba estiver aberta, mesmo trocando de programa.</div>
+    <div class="chips" id="supportChips"></div>
+    <p class="note" id="deviceNote"></p>
+    <div id="recBar">
+      <span class="dot"></span><span id="recTime">00:00</span>
+      <button id="btnPause">⏸ Pausar</button>
+      <button id="btnSnapRec">📷 Foto agora</button>
+      <button id="btnPip">🪟 Janela flutuante</button>
+      <button id="btnStopRec" class="rec">⏹ Parar e guardar</button>
+    </div>
+    <div id="videoBox">
+      <h2 style="font-size:1rem">🎥 Seu vídeo</h2>
+      <video class="preview" id="videoPreview" controls playsinline></video>
+      <div class="toolbar">
+        <button id="btnDlVideo">⬇ Baixar vídeo</button>
+        <button id="btnShareVideo">↗ Compartilhar</button>
+        <button id="btnPhotoFromVideo">📷 Pegar foto deste momento</button>
+        <button id="btnGif">🎞 Virar GIF (até 10s)</button>
+      </div>
+      <progress id="gifProg" max="100" value="0"></progress>
+    </div>
+    <div id="editorBox">
+      <h2 style="font-size:1rem">✏️ Editor K — desenhe, esconda, recorte</h2>
+      <div class="toolbar" id="toolBar">
+        <button data-tool="caneta">✏️ Caneta</button>
+        <button data-tool="marca">🖍 Marca-texto</button>
+        <button data-tool="borracha">🧽 Borracha</button>
+        <button data-tool="linha">／ Linha</button>
+        <button data-tool="seta">➜ Seta</button>
+        <button data-tool="retangulo">⬛ Retângulo</button>
+        <button data-tool="circulo">⭕ Círculo</button>
+        <button data-tool="texto">🔤 Texto</button>
+        <button data-tool="emoji">😀 Emoji</button>
+        <button data-tool="esconder">🫥 Esconder / pixelizar</button>
+        <button data-tool="recortar">✂ Recortar</button>
+        <button data-tool="contagotas">💧 Conta-gotas</button>
+      </div>
+      <div class="row">
+        <input type="color" id="toolColor" value="#c026ff" aria-label="Cor do traço">
+        <label class="note" style="flex:2">Tamanho <input type="range" id="toolSize" min="1" max="60" value="6" style="width:100%"></label>
+        <input type="text" id="toolText" placeholder="Texto para carimbar" style="flex:2">
+        <select id="toolEmoji" aria-label="Emoji"><option>⚡</option><option>😀</option><option>❤️</option><option>⭐</option><option>✅</option><option>❌</option><option>👉</option><option>🔥</option><option>👑</option><option>🐦‍⬛</option></select>
+      </div>
+      <div style="height:10px"></div>
+      <div id="stageWrap"><canvas id="baseCanvas"></canvas><canvas id="annoCanvas"></canvas></div>
+      <div id="colorOut"></div>
+      <progress id="ocrProg" max="100" value="0"></progress>
+      <textarea id="ocrText" placeholder="O texto extraído aparece aqui"></textarea>
+      <div class="toolbar">
+        <button id="btnUndo">↩ Desfazer</button>
+        <button id="btnRedo">↪ Refazer</button>
+        <button id="btnTrim">⚡ Recorte perfeito K</button>
+        <button id="btnOcr">🔤 Extrair texto (OCR)</button>
+        <button id="btnCopyOcr">⧉ Copiar texto</button>
+        <button id="btnHidePrivate">🫥 Esconder e-mail/telefone</button>
+      </div>
+      <div class="toolbar">
+        <button id="btnDlImg" class="on">⬇ Baixar imagem</button>
+        <button id="btnCopyImg">⧉ Copiar imagem</button>
+        <button id="btnShareImg">↗ Compartilhar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🗂 Galeria deste aparelho <span class="note">(salva sozinha)</span></h2>
+    <div class="gallery" id="gallery"><p class="note">Nenhuma captura ainda. A primeira aparece aqui sozinha.</p></div>
+  </div>
+</section>
+</div>
+
+<section class="card" id="instalar">
+  <h2>📲 Instalar como app e registrar a tela nativa em qualquer aparelho</h2>
+  <p class="note">Instale o K-PRINT como app igual aos apps das IAs: ele abre em tela própria, com ícone e atalhos (Foto, Vídeo, Texto, Cor), e funciona offline depois da primeira abertura. <b>Nada é capturado sem a sua permissão</b> — sempre aparece a janela oficial do sistema para você escolher a tela, janela ou aba.</p>
+  <div class="toolbar">
+    <button id="btnInstall2" class="on">📲 Instalar app (PC e celular)</button>
+    <a href="https://github.com/korvil-app/kor/tree/main/kprint/apk" target="_blank" rel="noopener" style="padding:10px 6px">🤖 APK Android (bolha sobre qualquer app)</a>
+    <a href="https://github.com/korvil-app/kor/releases/download/kprint-apk/K-PRINT.apk" target="_blank" rel="noopener" style="padding:10px 6px">⬇ Baixar APK compilado</a>
+  </div>
+  <table>
+    <tr><th>Aparelho</th><th>Como registra a tela nativa</th></tr>
+    <tr><td>🖥 PC (Windows/Mac/Linux)</td><td>Com o app instalado (ou na aba), toque em Começar e escolha <b>tela inteira, janela ou aba</b> na janela oficial. A gravação <b>continua em segundo plano</b> enquanto o app/aba estiver aberto, mesmo trocando de programa. Durante a gravação a tela não apaga (Wake Lock) e aparece a notificação “K-PRINT gravando”, se você permitir notificações.</td></tr>
+    <tr><td>🤖 Celular Android</td><td>Instale o app aqui para editor, câmera, OCR e galeria. Para print/gravação de <b>qualquer app</b> em 1º/2º plano, baixe o <b>APK Android</b> na pasta <a href="https://github.com/korvil-app/kor/tree/main/kprint/apk" target="_blank" rel="noopener">apk/</a> ou o <a href="https://github.com/korvil-app/kor/releases/download/kprint-apk/K-PRINT.apk">APK já compilado</a>: ele põe a bolha ⚡ flutuante sobre qualquer app (toque = print, segurar = gravar/parar), pedindo a permissão oficial do Android.</td></tr>
+    <tr><td>🍎 iPhone / iPad</td><td>O iOS não libera captura de tela para apps web. Grave com o <b>gravador nativo do sistema</b> (Central de Controle → Gravação de Tela) e abra o vídeo aqui em Arquivo para pegar foto, virar GIF e editar. Instalar: Compartilhar → Adicionar à Tela de Início.</td></tr>
+  </table>
+  <p class="note" id="installHint">Se o botão “Instalar app” não abrir a janela de instalação, use o menu do navegador: <b>Chrome/Edge no PC</b> → ícone de instalar na barra de endereço ou ⋮ → “Instalar K-PRINT”; <b>Android</b> → ⋮ → “Instalar app / Adicionar à tela inicial”; <b>iPhone</b> → Compartilhar → “Adicionar à Tela de Início”.</p>
+</section>
+
+<section class="card" id="ajuda">
+  <h2>📖 A ferramenta original do computador — e o que o K-PRINT faz igual e além</h2>
+  <p class="note">Sua imagem é a <b>Ferramenta de Captura do Windows 11</b> (Snipping Tool): a barra flutuante no topo da tela escurecida, com câmera, filmadora, seletor de modo, marcação rápida, conta-gotas, extrator de texto e ✖ para cancelar. Pesquisa feita na página oficial da Microsoft e guias atuais; o K-PRINT recria isso personalizado KORVIL, sem marca da Microsoft.</p>
+  <table>
+    <tr><th>Função da original</th><th>Como é lá</th><th>No K-PRINT</th></tr>
+    <tr><td>Retângulo</td><td>Arrastar ao redor do objeto</td><td>✅ Arrastar sobre o quadro congelado</td></tr>
+    <tr><td>Janela</td><td>Clicar numa janela</td><td>✅ Escolher janela/aba na janela oficial do navegador</td></tr>
+    <tr><td>Tela inteira</td><td>Captura tudo de uma vez</td><td>✅ Direto</td></tr>
+    <tr><td>Forma livre</td><td>Desenhar o contorno</td><td>✅ Contorno com fundo transparente fora do desenho</td></tr>
+    <tr><td>Recorte perfeito</td><td>Só em PC Windows 11 AI+; ajusta o recorte ao objeto</td><td>⚡ Versão K: corta bordas vazias/uniformes automaticamente, em qualquer aparelho</td></tr>
+    <tr><td>Gravar vídeo</td><td>Recorte retangular em vídeo, com pausa, microfone e som</td><td>✅ Área, janela ou tela inteira; pausa, microfone + som da aba, câmera em bolha, print durante a gravação, janela flutuante de controle e GIF</td></tr>
+    <tr><td>Atraso</td><td>Esperar alguns segundos antes de capturar</td><td>✅ 0/3/5/10/15s com contagem cancelável — dá tempo de abrir menu e trocar de programa</td></tr>
+    <tr><td>Marcação</td><td>Caneta, marca-texto, borracha, recorte, desfazer/refazer</td><td>✅ Tudo isso + linha, seta, formas, texto, emoji e pixelizar</td></tr>
+    <tr><td>Ações de texto (OCR)</td><td>Extrair e copiar texto; esconder e-mail/telefone</td><td>✅ OCR português+inglês e esconder e-mail/telefone</td></tr>
+    <tr><td>Conta-gotas</td><td>Pegar a cor de um ponto</td><td>✅ HEX, RGB e HSL com copiar</td></tr>
+    <tr><td>Salvar / copiar / compartilhar</td><td>Arquivo, área de transferência, compartilhamento</td><td>✅ + galeria automática neste aparelho e baixar/copiar este arquivo inteiro no topo</td></tr>
+  </table>
+  <h3>Atalhos aqui</h3>
+  <p class="note"><kbd>Alt</kbd>+<kbd>S</kbd> print · <kbd>Alt</kbd>+<kbd>R</kbd> gravar vídeo · <kbd>Alt</kbd>+<kbd>M</kbd> trocar modo · <kbd>Esc</kbd> cancelar/parar seleção · no editor <kbd>Ctrl</kbd>+<kbd>S</kbd> baixar · <kbd>Ctrl</kbd>+<kbd>C</kbd> copiar imagem · <kbd>Ctrl</kbd>+<kbd>Z</kbd>/<kbd>Y</kbd> desfazer/refazer. Na original: <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> print e <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> vídeo. Voz (🎙): diga “print”, “gravar”, “pausar”, “continuar” ou “parar”.</p>
+  <h3>Limites honestos — o que uma página pode e não pode</h3>
+  <p class="note">• <b>PC (Chrome/Edge):</b> captura tela, janela ou aba e grava em segundo plano enquanto esta aba estiver aberta — pode trocar de programa à vontade. Com a aba fechada, nenhuma página captura: isso é proteção do navegador.<br>
+  • <b>Celular Android:</b> o Chrome não libera uma página capturar outros apps. Aqui no celular você usa câmera, arquivo, editor, OCR e galeria; para print/gravação de qualquer app em 1º/2º plano com bolha flutuante, é o <b>pacote Android nativo K-PRINT</b> separado (MediaProjection), que pede a permissão oficial do Android uma vez por sessão.<br>
+  • <b>iPhone/iPad:</b> o Safari não libera captura de tela para páginas; câmera, arquivo e editor funcionam.<br>
+  • Som da tela/aba: o navegador só entrega som de <b>aba</b> (e às vezes da tela no Windows); janela de programa geralmente vem sem som — o microfone cobre sua voz.<br>
+  • OCR: na primeira vez precisa de internet para baixar o leitor de texto; depois o navegador guarda em cache.</p>
+  <p class="note">Fonte da pesquisa: <a href="https://support.microsoft.com/pt-br/windows/apps/use-snipping-tool-to-capture-screenshots" target="_blank" rel="noopener">Microsoft — Usar a Ferramenta de Captura para obter capturas de tela</a></p>
+</section>
+</main>
+
+<div id="overlay" role="dialog" aria-label="Selecionar área">
+  <div class="obar">
+    <b id="selTitle">Arraste para selecionar a área</b>
+    <button id="btnSelOk" class="on">✅ Confirmar área</button>
+    <button id="btnSelCancel">✖ Cancelar</button>
+  </div>
+  <div id="selWrap"><canvas id="selCanvas"></canvas></div>
+</div>
+<div id="count"><div><div id="countNum">3</div><p>Prepare a tela…</p><button id="btnCountCancel">✖ Cancelar</button></div></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const MODES={retangulo:"Arraste um retângulo sobre a parte que você quer.",janela:"Você escolhe a janela ou aba na janela oficial do navegador.",tela:"Captura a tela inteira de uma vez.",livre:"Desenhe o contorno com o dedo/mouse; fora do desenho fica transparente.",circulo:"Arraste um círculo; fora dele fica transparente.",perfeito:"Captura tudo e corta sozinho as bordas vazias/uniformes."};
+const S={type:"foto",source:"tela",mode:"retangulo",delay:0,quality:0,fps:30,imgFmt:"png",vidFmt:"auto",mic:false,sound:false,bubble:false,markup:true};
+try{Object.assign(S,JSON.parse(localStorage.getItem("kprint-settings")||"{}"))}catch(e){}
+function saveSettings(){try{localStorage.setItem("kprint-settings",JSON.stringify(S))}catch(e){}}
+function status(msg,kind){const el=$("status");el.innerHTML=msg;el.className=kind||""}
+function stamp(){const d=new Date(),p=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"_"+p(d.getHours())+"-"+p(d.getMinutes())+"-"+p(d.getSeconds())}
+function downloadBlob(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+async function shareBlob(blob,name,title){const f=new File([blob],name,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:title||name});return true}catch(e){if(e.name==="AbortError")return true}}downloadBlob(blob,name);status("Compartilhar não liberado neste aparelho — baixei o arquivo para você enviar.","ok");return false}
+function canvasBlob(c,type,q){return new Promise(r=>c.toBlob(r,type,q))}
+function stopStream(st){if(st)st.getTracks().forEach(t=>{try{t.stop()}catch(e){}})}
+
+/* ---------- escolhas da página inicial ---------- */
+function paintChoices(){
+  document.querySelectorAll("#typeChoices button").forEach(b=>b.classList.toggle("on",b.dataset.type===S.type));
+  document.querySelectorAll("#sourceChoices button").forEach(b=>b.classList.toggle("on",b.dataset.source===S.source));
+  document.querySelectorAll("#modeChoices button").forEach(b=>b.classList.toggle("on",b.dataset.mode===S.mode));
+  $("barMode").value=S.mode;$("modeHint").textContent=MODES[S.mode];
+  $("selDelay").value=String(S.delay);$("selQuality").value=String(S.quality);$("selFps").value=String(S.fps);
+  $("selImgFmt").value=S.imgFmt;$("selVidFmt").value=S.vidFmt;
+  $("togMic").checked=S.mic;$("togSound").checked=S.sound;$("togBubble").checked=S.bubble;$("togMarkup").checked=S.markup;
+  $("barMarkup").classList.toggle("on",S.markup);
+  $("btnStart").textContent=S.type==="video"?"🎥 Começar a gravar":S.type==="ocr"?"🔤 Capturar e extrair texto":S.type==="cor"?"💧 Capturar e pegar cor":"📷 Tirar foto da tela";
+}
+Object.keys(MODES).forEach(m=>{const o=document.createElement("option");o.value=m;o.textContent={retangulo:"⬛ Retângulo",janela:"🪟 Janela/aba",tela:"🖥 Tela inteira",livre:"✒ Forma livre",circulo:"⭕ Círculo",perfeito:"⚡ Perfeito K"}[m];$("barMode").appendChild(o)});
+$("typeChoices").addEventListener("click",e=>{const b=e.target.closest("button");if(b){S.type=b.dataset.type;saveSettings();paintChoices()}});
+$("sourceChoices").addEventListener("click",e=>{const b=e.target.closest("button");if(b){S.source=b.dataset.source;saveSettings();paintChoices()}});
+$("modeChoices").addEventListener("click",e=>{const b=e.target.closest("button");if(b){S.mode=b.dataset.mode;saveSettings();paintChoices()}});
+$("barMode").addEventListener("change",e=>{S.mode=e.target.value;saveSettings();paintChoices()});
+[["selDelay","delay",Number],["selQuality","quality",Number],["selFps","fps",Number],["selImgFmt","imgFmt",String],["selVidFmt","vidFmt",String]].forEach(([id,k,f])=>$(id).addEventListener("change",e=>{S[k]=f(e.target.value);saveSettings()}));
+[["togMic","mic"],["togSound","sound"],["togBubble","bubble"],["togMarkup","markup"]].forEach(([id,k])=>$(id).addEventListener("change",e=>{S[k]=e.target.checked;saveSettings();paintChoices()}));
+
+/* ---------- suporte do aparelho ---------- */
+(function support(){
+  const items=[
+    ["Capturar tela/janela/aba",!!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia)],
+    ["Câmera",!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)],
+    ["Gravar vídeo",typeof MediaRecorder!=="undefined"],
+    ["Janela flutuante",!!window.documentPictureInPicture],
+    ["Compartilhar arquivo",!!navigator.share],
+    ["Copiar imagem",!!(navigator.clipboard&&window.ClipboardItem)],
+    ["Comando de voz",!!(window.SpeechRecognition||window.webkitSpeechRecognition)],
+    ["Galeria automática",!!window.indexedDB],
+    ["Instalar como app",true],
+    ["Tela acesa na gravação",!!navigator.wakeLock]
+  ];
+  $("supportChips").innerHTML=items.map(([n,ok])=>'<span class="chip '+(ok?"yes":"no")+'">'+(ok?"✅":"⚠️")+" "+n+"</span>").join("");
+  const ua=navigator.userAgent;
+  $("deviceNote").innerHTML=/Android/i.test(ua)
+    ?"<b>Este é um Android:</b> o Chrome não deixa uma página capturar outros apps. Aqui você usa câmera, arquivo, editor, OCR e galeria. Print/gravação de qualquer app em 1º/2º plano é pelo pacote Android nativo K-PRINT (bolha flutuante)."
+    :/iPhone|iPad/i.test(ua)
+    ?"<b>Este é iPhone/iPad:</b> o Safari não libera captura de tela para páginas. Câmera, arquivo, editor, OCR e galeria funcionam aqui."
+    :"<b>Este aparelho libera captura de tela/janela/aba.</b> Ao gravar tela inteira ou janela, pode trocar de programa: a gravação continua em segundo plano enquanto esta aba estiver aberta.";
+})();
+
+/* ---------- galeria automática (IndexedDB neste aparelho) ---------- */
+let dbP=null;
+function db(){if(!dbP)dbP=new Promise((res,rej)=>{const r=indexedDB.open("kprint-korvil",1);r.onupgradeneeded=()=>r.result.createObjectStore("items",{keyPath:"id"});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});return dbP}
+async function galleryAdd(kind,blob,name,thumb){
+  try{const d=await db();await new Promise((res,rej)=>{const tx=d.transaction("items","readwrite");tx.objectStore("items").put({id:Date.now()+"-"+Math.random().toString(36).slice(2,7),date:Date.now(),kind,blob,name,thumb});tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});renderGallery()}catch(e){}
+}
+async function galleryAll(){try{const d=await db();return await new Promise((res,rej)=>{const q=d.transaction("items").objectStore("items").getAll();q.onsuccess=()=>res(q.result.sort((a,b)=>b.date-a.date));q.onerror=()=>rej(q.error)})}catch(e){return[]}}
+async function galleryDel(id){try{const d=await db();await new Promise(res=>{const tx=d.transaction("items","readwrite");tx.objectStore("items").delete(id);tx.oncomplete=res});renderGallery()}catch(e){}}
+async function renderGallery(){
+  const items=await galleryAll(),box=$("gallery");
+  if(!items.length){box.innerHTML='<p class="note">Nenhuma captura ainda. A primeira aparece aqui sozinha.</p>';return}
+  box.innerHTML="";
+  items.slice(0,60).forEach(it=>{
+    const div=document.createElement("div");div.className="gitem";
+    div.innerHTML='<img alt="Miniatura"><div class="meta"></div><div class="acts"><button data-a="open">Abrir</button><button data-a="dl">Baixar</button><button data-a="del">Apagar</button></div>';
+    div.querySelector("img").src=it.thumb||"";
+    div.querySelector(".meta").textContent=(it.kind==="video"?"🎥 Vídeo":"📷 Imagem")+" · "+new Date(it.date).toLocaleString("pt-BR")+" · "+(it.blob.size/1048576).toFixed(2)+" MB";
+    div.querySelector('[data-a="dl"]').onclick=()=>downloadBlob(it.blob,it.name);
+    div.querySelector('[data-a="del"]').onclick=()=>galleryDel(it.id);
+    div.querySelector('[data-a="open"]').onclick=async()=>{
+      if(it.kind==="video")showVideo(it.blob,it.name);
+      else{const img=await blobToImage(it.blob);loadEditor(imageToCanvas(img));status("Imagem da galeria aberta no editor.","ok")}
+      window.scrollTo({top:0,behavior:"smooth"});
+    };
+    box.appendChild(div);
+  });
+}
+function blobToImage(blob){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>res(img);img.onerror=rej;img.src=URL.createObjectURL(blob)})}
+function imageToCanvas(img){const c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext("2d").drawImage(img,0,0);return c}
+function thumbOf(canvas){const t=document.createElement("canvas");const s=Math.min(1,320/canvas.width);t.width=Math.max(1,canvas.width*s);t.height=Math.max(1,canvas.height*s);t.getContext("2d").drawImage(canvas,0,0,t.width,t.height);return t.toDataURL("image/jpeg",.7)}
+
+/* ---------- pegar a fonte ---------- */
+let pendingFile=null;
+$("fileInput").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(pendingFile){pendingFile(f);pendingFile=null}});
+function pickFile(){return new Promise(res=>{pendingFile=res;$("fileInput").click()})}
+async function getStream(){
+  const q=S.quality;
+  if(S.source==="camera"){
+    return navigator.mediaDevices.getUserMedia({video:{facingMode:"environment",width:q?{ideal:q}:undefined,frameRate:{ideal:S.fps}},audio:false});
+  }
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia)throw new Error("sem-captura");
+  const hint=S.mode==="janela"?"window":S.mode==="tela"||S.mode==="perfeito"?"monitor":undefined;
+  const video={frameRate:{ideal:S.fps,max:60}};
+  if(q){video.width={ideal:q};video.height={ideal:Math.round(q*9/16)}}
+  if(hint)video.displaySurface=hint;
+  try{return await navigator.mediaDevices.getDisplayMedia({video,audio:S.sound?{echoCancellation:false,noiseSuppression:false}:false})}
+  catch(e){if(e.name==="NotAllowedError")throw e;return navigator.mediaDevices.getDisplayMedia({video:true,audio:S.sound})}
+}
+function videoOf(stream){return new Promise((res,rej)=>{const v=document.createElement("video");v.muted=true;v.playsInline=true;v.srcObject=stream;v.onloadedmetadata=()=>{v.play().then(()=>res(v)).catch(()=>res(v))};v.onerror=rej;setTimeout(()=>res(v),3000)})}
+function frameCanvas(v){const c=document.createElement("canvas");c.width=v.videoWidth||1280;c.height=v.videoHeight||720;c.getContext("2d").drawImage(v,0,0);return c}
+let countCancel=null;
+function countdown(sec){
+  if(!sec)return Promise.resolve(true);
+  return new Promise(res=>{
+    $("count").classList.add("show");let n=sec;$("countNum").textContent=n;
+    const iv=setInterval(()=>{n--;if(n<=0){clearInterval(iv);$("count").classList.remove("show");res(true)}else $("countNum").textContent=n},1000);
+    countCancel=()=>{clearInterval(iv);$("count").classList.remove("show");res(false)};
+  });
+}
+$("btnCountCancel").onclick=()=>{if(countCancel)countCancel()};
+function friendlyError(e){
+  if(e&&e.message==="sem-captura")return "Este navegador não libera captura de tela para páginas. Use Câmera ou Arquivo aqui — no Android, qualquer app é pelo pacote nativo K-PRINT.";
+  if(e&&(e.name==="NotAllowedError"||e.name==="SecurityError"))return "Permissão negada ou janela fechada. Toque em Começar e escolha a tela/janela/aba e permita — nada é capturado sem sua permissão.";
+  if(e&&e.name==="NotFoundError")return "Não encontrei câmera/microfone neste aparelho.";
+  return "Não deu certo: "+(e&&e.message?e.message:e)+". Tente de novo.";
+}
+
+/* ---------- seleção de área sobre o quadro congelado ---------- */
+let selState=null;
+function selectArea(srcCanvas,mode,title){
+  return new Promise(res=>{
+    const wrap=$("selWrap"),cv=$("selCanvas");
+    $("overlay").classList.add("show");$("selTitle").textContent=title||"Arraste para selecionar a área";
+    requestAnimationFrame(()=>{
+      const W=wrap.clientWidth,H=wrap.clientHeight;cv.width=W;cv.height=H;
+      const scale=Math.min(W/srcCanvas.width,H/srcCanvas.height);
+      const dw=srcCanvas.width*scale,dh=srcCanvas.height*scale,ox=(W-dw)/2,oy=(H-dh)/2;
+      selState={src:srcCanvas,mode,scale,ox,oy,dw,dh,points:[],start:null,end:null,drawing:false,res};
+      drawSel();
+    });
+  });
+}
+function selPoint(e){const r=$("selCanvas").getBoundingClientRect(),s=selState;return{x:Math.min(Math.max((e.clientX-r.left-s.ox)/s.scale,0),s.src.width),y:Math.min(Math.max((e.clientY-r.top-s.oy)/s.scale,0),s.src.height)}}
+function drawSel(){
+  const s=selState;if(!s)return;const cv=$("selCanvas"),ctx=cv.getContext("2d");
+  ctx.clearRect(0,0,cv.width,cv.height);
+  ctx.drawImage(s.src,s.ox,s.oy,s.dw,s.dh);
+  const has=s.mode==="livre"?s.points.length>2:(s.start&&s.end);
+  ctx.beginPath();ctx.rect(s.ox,s.oy,s.dw,s.dh);
+  if(has){
+    if(s.mode==="livre"){s.points.forEach((p,i)=>{const x=s.ox+p.x*s.scale,y=s.oy+p.y*s.scale;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath()}
+    else if(s.mode==="circulo"){const cx=s.ox+(s.start.x+s.end.x)/2*s.scale,cy=s.oy+(s.start.y+s.end.y)/2*s.scale;ctx.ellipse(cx,cy,Math.abs(s.end.x-s.start.x)/2*s.scale,Math.abs(s.end.y-s.start.y)/2*s.scale,0,0,7)}
+    else ctx.rect(s.ox+Math.min(s.start.x,s.end.x)*s.scale,s.oy+Math.min(s.start.y,s.end.y)*s.scale,Math.abs(s.end.x-s.start.x)*s.scale,Math.abs(s.end.y-s.start.y)*s.scale);
+  }
+  ctx.fillStyle="rgba(3,0,12,.68)";ctx.fill("evenodd");
+  if(has){ctx.strokeStyle="#00e5ff";ctx.lineWidth=2;ctx.stroke()}
+}
+$("selWrap").addEventListener("pointerdown",e=>{if(!selState)return;e.preventDefault();$("selWrap").setPointerCapture(e.pointerId);const p=selPoint(e);selState.drawing=true;selState.start=p;selState.end=p;selState.points=[p];drawSel()});
+$("selWrap").addEventListener("pointermove",e=>{if(!selState||!selState.drawing)return;const p=selPoint(e);selState.end=p;if(selState.mode==="livre")selState.points.push(p);drawSel()});
+$("selWrap").addEventListener("pointerup",()=>{if(selState)selState.drawing=false});
+function finishSel(ok){
+  const s=selState;if(!s)return;selState=null;$("overlay").classList.remove("show");
+  if(!ok){s.res(null);return}
+  let box,path=null;
+  if(s.mode==="livre"){
+    if(s.points.length<3){s.res(null);return}
+    const xs=s.points.map(p=>p.x),ys=s.points.map(p=>p.y);
+    box={x:Math.floor(Math.min(...xs)),y:Math.floor(Math.min(...ys)),w:Math.ceil(Math.max(...xs)-Math.min(...xs)),h:Math.ceil(Math.max(...ys)-Math.min(...ys))};
+    path=ctx=>{s.points.forEach((p,i)=>i?ctx.lineTo(p.x-box.x,p.y-box.y):ctx.moveTo(p.x-box.x,p.y-box.y));ctx.closePath()};
+  }else{
+    if(!s.start||!s.end||Math.abs(s.end.x-s.start.x)<8||Math.abs(s.end.y-s.start.y)<8){s.res(null);return}
+    box={x:Math.floor(Math.min(s.start.x,s.end.x)),y:Math.floor(Math.min(s.start.y,s.end.y)),w:Math.ceil(Math.abs(s.end.x-s.start.x)),h:Math.ceil(Math.abs(s.end.y-s.start.y))};
+    if(s.mode==="circulo")path=ctx=>ctx.ellipse(box.w/2,box.h/2,box.w/2,box.h/2,0,0,7);
+  }
+  box.w=Math.max(1,Math.min(box.w,s.src.width-box.x));box.h=Math.max(1,Math.min(box.h,s.src.height-box.y));
+  const out=document.createElement("canvas");out.width=box.w;out.height=box.h;const ctx=out.getContext("2d");
+  if(path){ctx.beginPath();path(ctx);ctx.clip()}
+  ctx.drawImage(s.src,box.x,box.y,box.w,box.h,0,0,box.w,box.h);
+  out._box=box;s.res(out);
+}
+$("btnSelOk").onclick=()=>finishSel(true);
+$("btnSelCancel").onclick=()=>finishSel(false);
+
+/* ---------- recorte perfeito K: corta bordas uniformes/vazias ---------- */
+function trimCanvas(src,tol){
+  tol=tol==null?14:tol;
+  const w=src.width,h=src.height,ctx=src.getContext("2d");
+  let data;try{data=ctx.getImageData(0,0,w,h).data}catch(e){return src}
+  const px=(x,y)=>{const i=(y*w+x)*4;return[data[i],data[i+1],data[i+2],data[i+3]]};
+  const corners=[px(0,0),px(w-1,0),px(0,h-1),px(w-1,h-1)];
+  const bg=corners[0];
+  const isBg=(x,y)=>{const p=px(x,y);if(p[3]<8)return true;return corners.some(c=>Math.abs(p[0]-c[0])<=tol&&Math.abs(p[1]-c[1])<=tol&&Math.abs(p[2]-c[2])<=tol)};
+  let top=0,bottom=h-1,left=0,right=w-1;
+  const rowBg=y=>{for(let x=0;x<w;x+=2)if(!isBg(x,y))return false;return true};
+  const colBg=x=>{for(let y=0;y<h;y+=2)if(!isBg(x,y))return false;return true};
+  while(top<bottom&&rowBg(top))top++;
+  while(bottom>top&&rowBg(bottom))bottom--;
+  while(left<right&&colBg(left))left++;
+  while(right>left&&colBg(right))right--;
+  if(top===0&&left===0&&bottom===h-1&&right===w-1)return src;
+  const out=document.createElement("canvas");out.width=right-left+1;out.height=bottom-top+1;
+  out.getContext("2d").drawImage(src,left,top,out.width,out.height,0,0,out.width,out.height);
+  return out;
+}
+
+/* ---------- fluxo de foto / OCR / cor ---------- */
+async function deliverPhoto(canvas,after){
+  if(S.mode==="perfeito")canvas=trimCanvas(canvas);
+  loadEditor(canvas);
+  const blob=await canvasBlob(canvas,"image/png");
+  if(blob)galleryAdd("imagem",blob,"k-print-"+stamp()+".png",thumbOf(canvas));
+  if(after==="ocr"){status("Print pronto. Extraindo o texto…");runOcr()}
+  else if(after==="cor"){setTool("contagotas");status("Print pronto. Toque no ponto da cor que você quer pegar. 💧","ok")}
+  else status("✅ Print pronto no editor — desenhe, esconda, recorte e baixe. Já salvou sozinho na galeria.","ok");
+  $("editorBox").scrollIntoView({behavior:"smooth",block:"start"});
+}
+async function photoFlow(){
+  const after=S.type;
+  if(S.source==="arquivo"){
+    const f=await pickFile();if(!f)return;
+    if(f.type.startsWith("video/")){showVideo(f,f.name);status("Vídeo aberto. Use “Pegar foto deste momento” no instante certo.","ok");return}
+    const img=await blobToImage(f);let c=imageToCanvas(img);
+    if(["retangulo","livre","circulo"].includes(S.mode)){const sel=await selectArea(c,S.mode);if(!sel){status("Seleção cancelada.");return}c=sel}
+    deliverPhoto(c,after);return;
+  }
+  status("Abrindo a janela oficial de permissão… escolha a "+(S.source==="camera"?"câmera":"tela, janela ou aba")+".");
+  const stream=await getStream();
+  try{
+    const v=await videoOf(stream);
+    if(!(await countdown(S.delay))){status("Cancelado.");return}
+    await new Promise(r=>setTimeout(r,120));
+    let c=frameCanvas(v);
+    if(["retangulo","livre","circulo"].includes(S.mode)){
+      status("Quadro congelado. Arraste para selecionar a área e confirme.");
+      const sel=await selectArea(c,S.mode);if(!sel){status("Seleção cancelada.");return}c=sel;
+    }
+    deliverPhoto(c,after);
+  }finally{stopStream(stream)}
+}
+
+/* ---------- editor em camadas ---------- */
+const baseC=$("baseCanvas"),annoC=$("annoCanvas");
+let tool=S.markup?"caneta":"nenhuma",undoStack=[],redoStack=[],ocrWords=null,hasImage=false;
+function loadEditor(canvas){
+  baseC.width=annoC.width=canvas.width;baseC.height=annoC.height=canvas.height;
+  baseC.getContext("2d").drawImage(canvas,0,0);
+  annoC.getContext("2d").clearRect(0,0,annoC.width,annoC.height);
+  undoStack=[];redoStack=[];ocrWords=null;hasImage=true;
+  $("editorBox").classList.add("show");setTool(S.markup?"caneta":"nenhuma");
+}
+function setTool(t){tool=t;document.querySelectorAll("#toolBar button").forEach(b=>b.classList.toggle("on",b.dataset.tool===t))}
+$("toolBar").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setTool(b.dataset.tool)});
+function snapshot(){return{base:baseC.toDataURL(),anno:annoC.toDataURL(),w:baseC.width,h:baseC.height}}
+function pushUndo(){undoStack.push(snapshot());if(undoStack.length>30)undoStack.shift();redoStack=[]}
+async function restore(snap){
+  const[bi,ai]=await Promise.all([blobToImage(await(await fetch(snap.base)).blob()),blobToImage(await(await fetch(snap.anno)).blob())]);
+  baseC.width=annoC.width=snap.w;baseC.height=annoC.height=snap.h;
+  baseC.getContext("2d").drawImage(bi,0,0);annoC.getContext("2d").drawImage(ai,0,0);
+}
+$("btnUndo").onclick=async()=>{if(!undoStack.length)return status("Nada para desfazer.");redoStack.push(snapshot());await restore(undoStack.pop())};
+$("btnRedo").onclick=async()=>{if(!redoStack.length)return status("Nada para refazer.");undoStack.push(snapshot());await restore(redoStack.pop())};
+function composite(){
+  const c=document.createElement("canvas");c.width=baseC.width;c.height=baseC.height;const x=c.getContext("2d");
+  if(S.imgFmt==="jpeg"){x.fillStyle="#ffffff";x.fillRect(0,0,c.width,c.height)}
+  x.drawImage(baseC,0,0);x.drawImage(annoC,0,0);return c;
+}
+function stagePoint(e){const r=annoC.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*annoC.width,y:(e.clientY-r.top)/r.height*annoC.height}}
+let draw=null;
+annoC.addEventListener("pointerdown",e=>{
+  if(!hasImage||tool==="nenhuma")return;e.preventDefault();annoC.setPointerCapture(e.pointerId);
+  const p=stagePoint(e),ctx=annoC.getContext("2d"),size=Number($("toolSize").value),color=$("toolColor").value;
+  if(tool==="contagotas"){pickColor(p);return}
+  pushUndo();
+  if(tool==="texto"||tool==="emoji"){
+    ctx.fillStyle=color;ctx.font="700 "+Math.max(18,size*5)+"px system-ui";ctx.textBaseline="middle";
+    ctx.fillText(tool==="emoji"?$("toolEmoji").value:($("toolText").value||"KORVIL"),p.x,p.y);return;
+  }
+  draw={start:p,last:p,before:snapshot()};
+  ctx.lineCap=ctx.lineJoin="round";
+  if(tool==="caneta"||tool==="marca"||tool==="borracha"){
+    ctx.globalCompositeOperation=tool==="borracha"?"destination-out":"source-over";
+    ctx.globalAlpha=tool==="marca"?.38:1;ctx.strokeStyle=color;ctx.lineWidth=tool==="marca"?size*3:size;
+    ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+.1,p.y+.1);ctx.stroke();
+  }
+});
+annoC.addEventListener("pointermove",e=>{
+  if(!draw)return;const p=stagePoint(e),ctx=annoC.getContext("2d"),size=Number($("toolSize").value),color=$("toolColor").value;
+  if(["caneta","marca","borracha"].includes(tool)){ctx.lineTo(p.x,p.y);ctx.stroke();draw.last=p;return}
+  // formas: redesenha a partir do antes
+  const img=new Image();img.onload=()=>{
+    ctx.globalCompositeOperation="source-over";ctx.globalAlpha=1;ctx.clearRect(0,0,annoC.width,annoC.height);ctx.drawImage(img,0,0);
+    ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=size;ctx.lineCap="round";
+    const a=draw.start;
+    if(tool==="linha"){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(p.x,p.y);ctx.stroke()}
+    else if(tool==="seta"){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(p.x,p.y);ctx.stroke();const ang=Math.atan2(p.y-a.y,p.x-a.x),L=size*4+12;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-L*Math.cos(ang-.45),p.y-L*Math.sin(ang-.45));ctx.lineTo(p.x-L*Math.cos(ang+.45),p.y-L*Math.sin(ang+.45));ctx.closePath();ctx.fill()}
+    else if(tool==="retangulo"||tool==="recortar"||tool==="esconder"){ctx.setLineDash(tool==="caneta"?[]:[10,7]);ctx.strokeRect(Math.min(a.x,p.x),Math.min(a.y,p.y),Math.abs(p.x-a.x),Math.abs(p.y-a.y));ctx.setLineDash([])}
+    else if(tool==="circulo"){ctx.beginPath();ctx.ellipse((a.x+p.x)/2,(a.y+p.y)/2,Math.abs(p.x-a.x)/2,Math.abs(p.y-a.y)/2,0,0,7);ctx.stroke()}
+    draw.last=p;
+  };img.src=draw.before.anno;
+});
+annoC.addEventListener("pointerup",async()=>{
+  if(!draw)return;const a=draw.start,b=draw.last,before=draw.before,ctx=annoC.getContext("2d");draw=null;
+  ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";
+  const x=Math.min(a.x,b.x),y=Math.min(a.y,b.y),w=Math.abs(b.x-a.x),h=Math.abs(b.y-a.y);
+  if(w<6||h<6)return;
+  if(tool==="esconder"){
+    const comp=composite(),small=document.createElement("canvas");
+    small.width=Math.max(1,Math.round(w/14));small.height=Math.max(1,Math.round(h/14));
+    small.getContext("2d").drawImage(comp,x,y,w,h,0,0,small.width,small.height);
+    ctx.imageSmoothingEnabled=false;ctx.drawImage(small,0,0,small.width,small.height,x,y,w,h);ctx.imageSmoothingEnabled=true;
+    status("Área escondida (pixelizada).","ok");
+  }else if(tool==="recortar"){
+    const nb=document.createElement("canvas");nb.width=w;nb.height=h;nb.getContext("2d").drawImage(baseC,x,y,w,h,0,0,w,h);
+    const na=document.createElement("canvas");na.width=w;na.height=h;
+    const prev=await blobToImage(await(await fetch(before.anno)).blob());
+    na.getContext("2d").drawImage(prev,x,y,w,h,0,0,w,h);
+    loadEditorKeepAnno(nb,na);status("Recortado.","ok");
+  }
+});
+function loadEditorKeepAnno(nb,na){
+  baseC.width=annoC.width=nb.width;baseC.height=annoC.height=nb.height;
+  baseC.getContext("2d").drawImage(nb,0,0);annoC.getContext("2d").drawImage(na,0,0);
+}
+function pickColor(p){
+  const c=composite(),d=c.getContext("2d").getImageData(Math.min(c.width-1,Math.max(0,Math.floor(p.x))),Math.min(c.height-1,Math.max(0,Math.floor(p.y))),1,1).data;
+  const[r,g,b]=d,hex="#"+[r,g,b].map(v=>v.toString(16).padStart(2,"0")).join("").toUpperCase();
+  const mx=Math.max(r,g,b)/255,mn=Math.min(r,g,b)/255,l=(mx+mn)/2;let h=0,s=0;
+  if(mx!==mn){const df=mx-mn;s=l>.5?df/(2-mx-mn):df/(mx+mn);const R=r/255,G=g/255,B=b/255;h=mx===R?(G-B)/df+(G<B?6:0):mx===G?(B-R)/df+2:(R-G)/df+4;h*=60}
+  const hsl="hsl("+Math.round(h)+", "+Math.round(s*100)+"%, "+Math.round(l*100)+"%)",rgb="rgb("+r+", "+g+", "+b+")";
+  $("toolColor").value=hex.toLowerCase();
+  const out=$("colorOut");out.classList.add("show");
+  out.innerHTML='<span class="swatch" style="background:'+hex+'"></span><b>'+hex+"</b> · "+rgb+" · "+hsl+' <button id="btnCopyColor">⧉ Copiar HEX</button>';
+  $("btnCopyColor").onclick=async()=>{try{await navigator.clipboard.writeText(hex);status("Cor "+hex+" copiada.","ok")}catch(e){status("Cor: "+hex)}};
+  status("Cor pegada: <b>"+hex+"</b>","ok");
+}
+$("btnTrim").onclick=()=>{if(!hasImage)return;pushUndo();const t=trimCanvas(composite());loadEditorKeepSize(t);status("⚡ Recorte perfeito K: bordas vazias cortadas.","ok")};
+function loadEditorKeepSize(canvas){baseC.width=annoC.width=canvas.width;baseC.height=annoC.height=canvas.height;baseC.getContext("2d").drawImage(canvas,0,0);annoC.getContext("2d").clearRect(0,0,canvas.width,canvas.height)}
+async function exportImage(){
+  const fmt=S.imgFmt,mime="image/"+fmt,blob=await canvasBlob(composite(),mime,.92);
+  return{blob,name:"k-print-"+stamp()+"."+(fmt==="jpeg"?"jpg":fmt)};
+}
+$("btnDlImg").onclick=async()=>{if(!hasImage)return status("Tire um print primeiro.","err");const{blob,name}=await exportImage();downloadBlob(blob,name);galleryAdd("imagem",blob,name,thumbOf(composite()));status("⬇ Imagem baixada: "+name,"ok")};
+$("btnCopyImg").onclick=async()=>{
+  if(!hasImage)return status("Tire um print primeiro.","err");
+  try{const blob=await canvasBlob(composite(),"image/png");await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);status("⧉ Imagem copiada — cole onde quiser (Ctrl+V).","ok")}
+  catch(e){status("Este navegador não liberou copiar imagem. Use Baixar.","err")}
+};
+$("btnShareImg").onclick=async()=>{if(!hasImage)return;const{blob,name}=await exportImage();shareBlob(blob,name,"K-PRINT")};
+
+/* ---------- OCR português + inglês (carrega só ao usar) ---------- */
+let tessLoading=null;
+function loadTesseract(){
+  if(window.Tesseract)return Promise.resolve();
+  if(!tessLoading)tessLoading=new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";s.onload=res;s.onerror=()=>rej(new Error("sem internet para baixar o leitor de texto"));document.head.appendChild(s)});
+  return tessLoading;
+}
+async function runOcr(){
+  if(!hasImage)return status("Tire um print ou abra uma imagem primeiro.","err");
+  const prog=$("ocrProg");prog.style.display="block";prog.value=5;
+  status("🔤 Lendo o texto da imagem… na 1ª vez precisa de internet para baixar o leitor.");
+  try{
+    await loadTesseract();
+    const{data}=await Tesseract.recognize(composite().toDataURL("image/png"),"por+eng",{logger:m=>{if(m.progress)prog.value=Math.round(m.progress*100)}});
+    prog.style.display="none";
+    ocrWords=data.words||null;
+    const txt=(data.text||"").trim();
+    $("ocrText").value=txt;$("ocrText").classList.add("show");
+    status(txt?"✅ Texto extraído. Copie ou use “Esconder e-mail/telefone”.":"Não achei texto legível nesta imagem. Tente um print maior e mais nítido.",txt?"ok":"err");
+  }catch(e){prog.style.display="none";status("OCR não conseguiu: "+e.message+". Confira a internet na primeira vez.","err")}
+}
+$("btnOcr").onclick=runOcr;
+$("btnCopyOcr").onclick=async()=>{const t=$("ocrText").value;if(!t)return status("Extraia o texto primeiro.","err");try{await navigator.clipboard.writeText(t);status("⧉ Texto copiado.","ok")}catch(e){$("ocrText").select();status("Texto selecionado — copie com Ctrl+C.")}};
+$("btnHidePrivate").onclick=()=>{
+  if(!hasImage)return;
+  if(!ocrWords||!ocrWords.length)return status("Primeiro toque em “Extrair texto (OCR)” para eu achar e-mails/telefones. Sem OCR, use a ferramenta 🫥 Esconder arrastando sobre o dado.","err");
+  pushUndo();const ctx=annoC.getContext("2d");ctx.fillStyle="#000";
+  let n=0;
+  const isPrivate=w=>{
+    const t=w.text||"";
+    if(/[^\s@]+@[^\s@]+\.[^\s@]+/.test(t)||t.includes("@"))return true;
+    const digits=t.replace(/\D/g,"");
+    return digits.length>=8&&/^[\d\s()+\-.]+$/.test(t);
+  };
+  // palavras vizinhas de um e-mail quebrado em pedaços também escondem
+  ocrWords.forEach((w,i)=>{
+    const near=ocrWords.slice(Math.max(0,i-1),i+2).map(x=>x.text).join("");
+    if(isPrivate(w)||/@/.test(near)&&/[\w.+-]/.test(w.text)&&near.includes("@")&&Math.abs((ocrWords[i-1]||w).bbox.y0-w.bbox.y0)<w.bbox.y1-w.bbox.y0){
+      const b=w.bbox;ctx.fillRect(b.x0-3,b.y0-3,(b.x1-b.x0)+6,(b.y1-b.y0)+6);n++;
+    }
+  });
+  status(n?"🫥 Escondi "+n+" trecho(s) de e-mail/telefone. Confira antes de enviar.":"Não achei e-mail/telefone no texto lido. Use 🫥 Esconder manual se precisar.",n?"ok":"err");
+};
+
+/* ---------- gravação de vídeo ---------- */
+let rec=null;
+function pickMime(){
+  const want=S.vidFmt;
+  const cands=want==="mp4"?["video/mp4;codecs=avc1,mp4a","video/mp4"]:want==="webm"?["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"]:["video/mp4;codecs=avc1,mp4a","video/mp4","video/webm;codecs=vp9,opus","video/webm"];
+  for(const m of cands)if(window.MediaRecorder&&MediaRecorder.isTypeSupported(m))return m;
+  return "";
+}
+async function videoFlow(){
+  if(S.source==="arquivo"){
+    const f=await pickFile();if(!f)return;
+    if(f.type.startsWith("video/")){showVideo(f,f.name);galleryAdd("video",f,f.name,"");status("Vídeo aberto: baixe, pegue foto ou vire GIF.","ok")}
+    else{const img=await blobToImage(f);deliverPhoto(imageToCanvas(img),"foto")}
+    return;
+  }
+  status("Abrindo a janela oficial de permissão… escolha a "+(S.source==="camera"?"câmera":"tela, janela ou aba")+" que vai gravar.");
+  const stream=await getStream();
+  const v=await videoOf(stream);
+  let region=null;
+  if(["retangulo","livre","circulo"].includes(S.mode)){
+    const frozen=frameCanvas(v);
+    status("Arraste a área que vai gravar e confirme.");
+    const sel=await selectArea(frozen,"retangulo","Arraste a área que vai gravar");
+    if(!sel){stopStream(stream);status("Gravação cancelada.");return}
+    region=sel._box;
+  }
+  if(!(await countdown(S.delay))){stopStream(stream);status("Cancelado.");return}
+  await startRecording(stream,v,region);
+}
+async function startRecording(stream,v,region){
+  let micStream=null,bubbleStream=null,bubbleVideo=null,audioCtx=null,raf=0;
+  try{
+    if(S.mic)micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
+    if(S.bubble){bubbleStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:480}},audio:false});bubbleVideo=await videoOf(bubbleStream)}
+  }catch(e){status("Microfone/câmera da bolha não liberados — gravando sem eles. "+friendlyError(e),"err")}
+  const needCanvas=!!region||!!bubbleVideo;
+  let outStream;
+  if(needCanvas){
+    const w=region?region.w:v.videoWidth,h=region?region.h:v.videoHeight;
+    const c=document.createElement("canvas");c.width=w;c.height=h;const ctx=c.getContext("2d");
+    const drawFrame=()=>{
+      ctx.drawImage(v,region?region.x:0,region?region.y:0,w,h,0,0,w,h);
+      if(bubbleVideo&&bubbleVideo.videoWidth){
+        const r=Math.min(w,h)*.16,cx=w-r-18,cy=h-r-18;
+        ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.clip();
+        const bs=Math.max(2*r/bubbleVideo.videoWidth,2*r/bubbleVideo.videoHeight);
+        ctx.drawImage(bubbleVideo,cx-bubbleVideo.videoWidth*bs/2,cy-bubbleVideo.videoHeight*bs/2,bubbleVideo.videoWidth*bs,bubbleVideo.videoHeight*bs);
+        ctx.restore();ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.strokeStyle="#c026ff";ctx.lineWidth=4;ctx.stroke();
+      }
+      raf=requestAnimationFrame(drawFrame);
+    };drawFrame();
+    outStream=c.captureStream(S.fps);
+  }else{
+    outStream=new MediaStream(stream.getVideoTracks());
+  }
+  const audioTracks=[...stream.getAudioTracks(),...(micStream?micStream.getAudioTracks():[])];
+  if(audioTracks.length>1||(audioTracks.length&&needCanvas)){
+    audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+    const dest=audioCtx.createMediaStreamDestination();
+    audioTracks.forEach(t=>{try{audioCtx.createMediaStreamSource(new MediaStream([t])).connect(dest)}catch(e){}});
+    dest.stream.getAudioTracks().forEach(t=>outStream.addTrack(t));
+  }else if(audioTracks.length===1)outStream.addTrack(audioTracks[0]);
+  const mime=pickMime();
+  const mr=new MediaRecorder(outStream,mime?{mimeType:mime,videoBitsPerSecond:8000000}:undefined);
+  const chunks=[];mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  rec={mr,stream,micStream,bubbleStream,audioCtx,raf,v,region,startedAt:Date.now(),pausedTotal:0,pauseStart:0,pipWin:null,timer:0};
+  mr.onstop=async()=>{
+    releaseWakeLock();
+    clearInterval(rec.timer);cancelAnimationFrame(rec.raf);
+    if(rec.pipWin)try{rec.pipWin.close()}catch(e){}
+    const type=mr.mimeType||mime||"video/webm";
+    const blob=new Blob(chunks,{type});
+    const ext=type.includes("mp4")?"mp4":"webm",name="k-print-video-"+stamp()+"."+ext;
+    stopStream(rec.stream);stopStream(rec.micStream);stopStream(rec.bubbleStream);
+    if(rec.audioCtx)rec.audioCtx.close().catch(()=>{});
+    rec=null;$("recBar").classList.remove("show");
+    showVideo(blob,name);
+    const thumb=await videoThumb(blob);
+    galleryAdd("video",blob,name,thumb);
+    status("✅ Vídeo guardado ("+(blob.size/1048576).toFixed(2)+" MB) e salvo na galeria. Baixe, compartilhe, pegue foto ou vire GIF.","ok");
+  };
+  stream.getVideoTracks().forEach(t=>t.addEventListener("ended",()=>{if(rec&&rec.mr.state!=="inactive")stopRecording()}));
+  mr.start(500);
+  acquireWakeLock();notifyRecording();
+  $("recBar").classList.add("show");$("btnPause").textContent="⏸ Pausar";
+  rec.timer=setInterval(tickRec,250);tickRec();
+  status("🔴 Gravando"+(region?" a área escolhida":"")+". Pode trocar de programa — continua em segundo plano enquanto esta aba estiver aberta. Use a janela flutuante para pausar/parar sem voltar aqui.","ok");
+}
+function recElapsed(){if(!rec)return 0;const now=rec.pauseStart||Date.now();return now-rec.startedAt-rec.pausedTotal}
+function fmtTime(ms){const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function tickRec(){const t=fmtTime(recElapsed());$("recTime").textContent=t;if(rec&&rec.pipWin){const el=rec.pipWin.document.getElementById("pipTime");if(el)el.textContent=t}}
+function togglePause(){
+  if(!rec)return;
+  if(rec.mr.state==="recording"){rec.mr.pause();rec.pauseStart=Date.now();$("btnPause").textContent="▶ Continuar";status("⏸ Gravação pausada (o cronômetro parou junto).")}
+  else if(rec.mr.state==="paused"){rec.mr.resume();rec.pausedTotal+=Date.now()-rec.pauseStart;rec.pauseStart=0;$("btnPause").textContent="⏸ Pausar";status("🔴 Gravando de novo.","ok")}
+}
+function stopRecording(){if(rec&&rec.mr.state!=="inactive")rec.mr.stop()}
+$("btnPause").onclick=togglePause;
+$("btnStopRec").onclick=stopRecording;
+$("btnSnapRec").onclick=()=>{
+  if(!rec)return;const full=frameCanvas(rec.v);let c=full;
+  if(rec.region){c=document.createElement("canvas");c.width=rec.region.w;c.height=rec.region.h;c.getContext("2d").drawImage(full,rec.region.x,rec.region.y,rec.region.w,rec.region.h,0,0,rec.region.w,rec.region.h)}
+  deliverPhoto(c,"foto");status("📷 Print tirado durante a gravação — ela continua gravando.","ok");
+};
+$("btnPip").onclick=async()=>{
+  if(!rec)return;
+  if(!window.documentPictureInPicture)return status("Este navegador não tem janela flutuante. Os controles ficam aqui na aba.","err");
+  try{
+    const win=await documentPictureInPicture.requestWindow({width:300,height:190});
+    rec.pipWin=win;
+    win.document.body.innerHTML='<div style="font-family:system-ui;background:#12071f;color:#fff;height:100vh;margin:0;display:grid;place-items:center;text-align:center"><div><div style="font-size:28px;font-weight:800" id="pipTime">00:00</div><div style="color:#fda4af">🔴 K-PRINT gravando</div><div style="margin-top:12px;display:flex;gap:8px;justify-content:center"><button id="pPause" style="padding:10px 14px;border-radius:10px">⏸/▶</button><button id="pSnap" style="padding:10px 14px;border-radius:10px">📷 Foto</button><button id="pStop" style="padding:10px 14px;border-radius:10px;background:#be123c;color:#fff">⏹ Parar</button></div></div></div>';
+    win.document.getElementById("pPause").onclick=togglePause;
+    win.document.getElementById("pSnap").onclick=()=>$("btnSnapRec").click();
+    win.document.getElementById("pStop").onclick=stopRecording;
+    tickRec();
+  }catch(e){status("Janela flutuante não abriu: "+e.message,"err")}
+};
+
+/* ---------- prévia do vídeo ---------- */
+let curVideo=null;
+function showVideo(blob,name){
+  curVideo={blob,name};
+  const v=$("videoPreview");if(v.src)URL.revokeObjectURL(v.src);
+  v.src=URL.createObjectURL(blob);$("videoBox").classList.add("show");
+  $("videoBox").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function videoThumb(blob){
+  return new Promise(res=>{
+    const v=document.createElement("video");v.muted=true;v.playsInline=true;v.src=URL.createObjectURL(blob);
+    v.onloadeddata=()=>{try{v.currentTime=Math.min(.3,(v.duration||1)/2)}catch(e){}};
+    v.onseeked=()=>{res(thumbOf(frameCanvas(v)));URL.revokeObjectURL(v.src)};
+    v.onerror=()=>res("");setTimeout(()=>res(""),4000);
+  });
+}
+$("btnDlVideo").onclick=()=>{if(curVideo)downloadBlob(curVideo.blob,curVideo.name)};
+$("btnShareVideo").onclick=()=>{if(curVideo)shareBlob(curVideo.blob,curVideo.name,"K-PRINT vídeo")};
+$("btnPhotoFromVideo").onclick=()=>{
+  const v=$("videoPreview");if(!v.videoWidth)return status("Espere o vídeo carregar.","err");
+  deliverPhoto(frameCanvas(v),"foto");
+};
+
+/* ---------- GIF real (encoder no próprio código) ---------- */
+function gifEncode(frames,w,h,delayCs){
+  const bytes=[];const push=s=>{for(let i=0;i<s.length;i++)bytes.push(s.charCodeAt(i))};
+  const push16=n=>{bytes.push(n&255,(n>>8)&255)};
+  push("GIF89a");push16(w);push16(h);bytes.push(0xF7,0,0);
+  for(let i=0;i<256;i++){bytes.push(Math.round((i>>5)*255/7),Math.round(((i>>2)&7)*255/7),Math.round((i&3)*255/3))}
+  push("!\xFF\x0BNETSCAPE2.0\x03\x01");push16(0);bytes.push(0);
+  for(const idx of frames){
+    bytes.push(0x21,0xF9,4,0);push16(delayCs);bytes.push(0,0);
+    bytes.push(0x2C);push16(0);push16(0);push16(w);push16(h);bytes.push(0);
+    bytes.push(8);
+    // LZW
+    const out=[];let cur=0,curBits=0;
+    const emit=(code,size)=>{cur|=code<<curBits;curBits+=size;while(curBits>=8){out.push(cur&255);cur>>=8;curBits-=8}};
+    let dict=new Map(),next=258,codeSize=9;
+    const reset=()=>{dict=new Map();next=258;codeSize=9};
+    emit(256,codeSize);
+    let prefix=idx[0];
+    for(let i=1;i<idx.length;i++){
+      const k=idx[i],key=(prefix<<8)|k;
+      if(dict.has(key)){prefix=dict.get(key)}
+      else{
+        emit(prefix,codeSize);
+        if(next<4096){dict.set(key,next++);if(next-1>=(1<<codeSize)&&codeSize<12)codeSize++}
+        else{emit(256,codeSize);reset()}
+        prefix=k;
+      }
+    }
+    emit(prefix,codeSize);emit(257,codeSize);
+    if(curBits>0)out.push(cur&255);
+    for(let i=0;i<out.length;i+=255){const chunk=out.slice(i,i+255);bytes.push(chunk.length,...chunk)}
+    bytes.push(0);
+  }
+  bytes.push(0x3B);
+  return new Blob([new Uint8Array(bytes)],{type:"image/gif"});
+}
+async function makeGif(){
+  if(!curVideo)return;
+  const v=document.createElement("video");v.muted=true;v.playsInline=true;v.src=URL.createObjectURL(curVideo.blob);
+  await new Promise((res,rej)=>{v.onloadedmetadata=res;v.onerror=rej});
+  let dur=v.duration;if(!isFinite(dur)||dur<=0){v.currentTime=1e7;await new Promise(r=>v.onseeked=r);dur=v.duration}
+  dur=Math.min(dur||5,10);
+  const fps=8,n=Math.max(2,Math.round(dur*fps));
+  const scale=Math.min(1,480/v.videoWidth),w=Math.round(v.videoWidth*scale),h=Math.round(v.videoHeight*scale);
+  const c=document.createElement("canvas");c.width=w;c.height=h;const ctx=c.getContext("2d",{willReadFrequently:true});
+  const prog=$("gifProg");prog.style.display="block";
+  const frames=[];
+  for(let i=0;i<n;i++){
+    v.currentTime=(i/fps)+.01;
+    await new Promise(r=>{v.onseeked=r;setTimeout(r,700)});
+    ctx.drawImage(v,0,0,w,h);
+    const d=ctx.getImageData(0,0,w,h).data,idx=new Uint8Array(w*h);
+    for(let p=0,j=0;p<d.length;p+=4,j++)idx[j]=((d[p]>>5)<<5)|((d[p+1]>>5)<<2)|(d[p+2]>>6);
+    frames.push(idx);prog.value=Math.round((i+1)/n*100);
+  }
+  prog.style.display="none";URL.revokeObjectURL(v.src);
+  const blob=gifEncode(frames,w,h,Math.round(100/fps));
+  const name="k-print-"+stamp()+".gif";
+  downloadBlob(blob,name);galleryAdd("imagem",blob,name,"");
+  status("🎞 GIF pronto ("+n+" quadros, "+(blob.size/1048576).toFixed(2)+" MB) e baixado.","ok");
+}
+$("btnGif").onclick=()=>makeGif().catch(e=>status("GIF não deu certo: "+e.message,"err"));
+
+/* ---------- começar / barra flutuante / atalhos / voz ---------- */
+let busy=false;
+async function start(){
+  if(busy)return;busy=true;$("btnStart").disabled=true;
+  try{if(S.type==="video")await videoFlow();else await photoFlow()}
+  catch(e){status(friendlyError(e),"err")}
+  busy=false;$("btnStart").disabled=false;
+}
+$("btnStart").onclick=start;
+$("barPhoto").onclick=()=>{S.type="foto";saveSettings();paintChoices();start()};
+$("barVideo").onclick=()=>{S.type="video";saveSettings();paintChoices();start()};
+$("barMarkup").onclick=()=>{S.markup=!S.markup;saveSettings();paintChoices();if(hasImage&&S.markup)setTool("caneta");status("Marcação rápida "+(S.markup?"ligada ✏️":"desligada")+".")};
+$("barDrop").onclick=()=>{if(hasImage){setTool("contagotas");$("editorBox").scrollIntoView({behavior:"smooth"});status("Toque no ponto da cor. 💧")}else{S.type="cor";saveSettings();paintChoices();start()}};
+$("barOcr").onclick=()=>{if(hasImage)runOcr();else{S.type="ocr";saveSettings();paintChoices();start()}};
+$("barCancel").onclick=cancelAll;
+function cancelAll(){
+  if(selState)finishSel(false);
+  if(countCancel)countCancel();
+  if(rec)stopRecording();
+  status("Cancelado / parado.");
+}
+document.addEventListener("keydown",e=>{
+  const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+  if(e.key==="Escape"){cancelAll();return}
+  if(e.altKey&&e.code==="KeyS"){e.preventDefault();$("barPhoto").click()}
+  else if(e.altKey&&e.code==="KeyR"){e.preventDefault();$("barVideo").click()}
+  else if(e.altKey&&e.code==="KeyM"){e.preventDefault();const keys=Object.keys(MODES);S.mode=keys[(keys.indexOf(S.mode)+1)%keys.length];saveSettings();paintChoices();status("Modo: "+MODES[S.mode])}
+  else if(!typing&&e.ctrlKey&&e.code==="KeyS"&&hasImage){e.preventDefault();$("btnDlImg").click()}
+  else if(!typing&&e.ctrlKey&&e.code==="KeyC"&&hasImage&&!window.getSelection().toString()){e.preventDefault();$("btnCopyImg").click()}
+  else if(!typing&&e.ctrlKey&&e.code==="KeyZ"){e.preventDefault();$("btnUndo").click()}
+  else if(!typing&&e.ctrlKey&&e.code==="KeyY"){e.preventDefault();$("btnRedo").click()}
+});
+let recog=null;
+$("btnVoice").onclick=()=>{
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)return status("Este navegador não tem comando de voz. Use os botões.","err");
+  if(recog){recog.stop();recog=null;$("btnVoice").classList.remove("on");status("Voz desligada.");return}
+  recog=new SR();recog.lang="pt-BR";recog.continuous=true;recog.interimResults=false;
+  recog.onresult=e=>{
+    const t=e.results[e.results.length-1][0].transcript.toLowerCase();
+    status("🎙 Ouvi: “"+t+"”");
+    if(/parar|para/.test(t))stopRecording();
+    else if(/pausar|pausa/.test(t))togglePause();
+    else if(/continuar|continua/.test(t))togglePause();
+    else if(/gravar|grava|vídeo|video/.test(t))$("barVideo").click();
+    else if(/print|foto|capturar/.test(t))$("barPhoto").click();
+  };
+  recog.onerror=e=>status("Voz: "+e.error+". Permita o microfone.","err");
+  recog.onend=()=>{if(recog)try{recog.start()}catch(e){}};
+  recog.start();$("btnVoice").classList.add("on");
+  status("🎙 Voz ligada. Diga: print, gravar, pausar, continuar ou parar. Toque em Voz de novo para desligar.","ok");
+};
+
+/* ---------- baixar / copiar este arquivo completo ---------- */
+function ownCode(){
+  const clone=document.documentElement.cloneNode(true);
+  const g=clone.querySelector("#gallery");if(g)g.innerHTML="";
+  clone.querySelectorAll("#overlay,#count").forEach(el=>el.classList.remove("show"));
+  return "<!doctype html>\n"+clone.outerHTML;
+}
+$("btnDlFile").onclick=()=>{downloadBlob(new Blob([ownCode()],{type:"text/html"}),"k-print-captura-korvil.html");status("⬇ Arquivo completo baixado. Abra em qualquer navegador, sem instalar.","ok")};
+$("btnCopyCode").onclick=async()=>{
+  const code=ownCode();
+  try{await navigator.clipboard.writeText(code);status("⧉ Código completo copiado ("+Math.round(code.length/1024)+" KB).","ok")}
+  catch(e){
+    const ta=document.createElement("textarea");ta.value=code;document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");status("⧉ Código completo copiado.","ok")}catch(e2){status("Não consegui copiar aqui — use Baixar arquivo completo.","err")}
+    ta.remove();
+  }
+};
+
+/* ---------- instalar como app (PWA) + tela nativa ---------- */
+let deferredInstall=null,swReg=null,wakeLock=null;
+function isStandalone(){return window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true}
+function paintInstall(){
+  const inst=isStandalone();
+  $("installedBadge").classList.toggle("hidden",!inst);
+  $("btnInstall").classList.toggle("hidden",inst);
+  const b2=$("btnInstall2");if(b2)b2.textContent=inst?"✔ App instalado — você já está nele":"📲 Instalar app (PC e celular)";
+}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;paintInstall()});
+window.addEventListener("appinstalled",()=>{deferredInstall=null;paintInstall();status("📲 K-PRINT instalado como app ✔ Abra pelo ícone na tela inicial/área de trabalho.","ok")});
+async function installApp(){
+  if(isStandalone()){status("✔ Você já está usando o K-PRINT instalado como app.","ok");return}
+  if(deferredInstall){
+    try{const showInstall=deferredInstall.prompt.bind(deferredInstall);await showInstall();const choice=await deferredInstall.userChoice;deferredInstall=null;
+      status(choice&&choice.outcome==="accepted"?"📲 Instalando o K-PRINT…":"Instalação cancelada. O botão continua aqui quando quiser.",choice&&choice.outcome==="accepted"?"ok":"");
+    }catch(e){status("Não abriu a instalação: "+e.message,"err")}
+    return;
+  }
+  $("instalar").scrollIntoView({behavior:"smooth",block:"start"});
+  status("📲 Para instalar: <b>PC Chrome/Edge</b> → ícone de instalar na barra de endereço ou menu ⋮ → “Instalar K-PRINT”. <b>Android</b> → ⋮ → “Instalar app”. <b>iPhone</b> → Compartilhar → “Adicionar à Tela de Início”. (Aberto como arquivo solto, o navegador não oferece instalação — abra pelo link publicado.)");
+}
+$("btnInstall").onclick=installApp;
+$("btnInstall2").onclick=installApp;
+try{
+  if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
+    navigator.serviceWorker.register("./sw.js").then(r=>{swReg=r}).catch(()=>{});
+  }
+}catch(e){}
+async function acquireWakeLock(){
+  try{if("wakeLock" in navigator&&!wakeLock){wakeLock=await navigator.wakeLock.request("screen");wakeLock.addEventListener("release",()=>{wakeLock=null})}}catch(e){wakeLock=null}
+}
+function releaseWakeLock(){try{if(wakeLock)wakeLock.release()}catch(e){}wakeLock=null}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&rec)acquireWakeLock()});
+async function notifyRecording(){
+  try{
+    if(!("Notification" in window)||Notification.permission!=="granted")return;
+    const opts={body:"Gravando a tela escolhida. Volte ao K-PRINT para pausar ou parar.",icon:"./icon.svg",badge:"./icon.svg",tag:"kprint-gravando"};
+    const reg=swReg||(navigator.serviceWorker?await navigator.serviceWorker.getRegistration().catch(()=>null):null);
+    if(reg&&reg.showNotification)await reg.showNotification("🔴 K-PRINT gravando",opts);
+    else new Notification("🔴 K-PRINT gravando",opts);
+  }catch(e){}
+}
+/* atalhos do app instalado: ?tipo=video|foto|texto|cor & ?fonte=tela|camera|arquivo */
+try{
+  const q=new URLSearchParams(location.search);
+  const tipo={foto:"foto",video:"video",texto:"ocr",ocr:"ocr",cor:"cor"}[(q.get("tipo")||"").toLowerCase()];
+  const fonte={tela:"tela",camera:"camera","câmera":"camera",arquivo:"arquivo"}[(q.get("fonte")||"").toLowerCase()];
+  if(tipo)S.type=tipo;
+  if(fonte)S.source=fonte;
+  if(tipo||fonte)saveSettings();
+}catch(e){}
+
+function fitTopbar(){try{document.documentElement.style.setProperty("--topbarH",document.querySelector(".topbar").offsetHeight+"px")}catch(e){}}
+window.addEventListener("resize",fitTopbar);fitTopbar();setTimeout(fitTopbar,300);
+paintChoices();paintInstall();renderGallery();
+window.KPRINT={gifEncode,trimCanvas,selectArea,loadEditor,composite,installApp,isStandalone,version:"1.1"};
+</script>
+</body>
+</html>
