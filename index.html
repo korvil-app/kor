@@ -1004,5 +1004,10 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();p=e;b.styl
 if(location.search.indexOf('instalar')>=0){b.textContent='Toque para instalar o app';b.style.fontSize='17px';}});
 b.onclick=function(){if(p){p.prompt();p.userChoice.then(function(){b.style.display='none';});}};
 addEventListener('appinstalled',function(){b.style.display='none';});})();</script>
-<script src="sistema/commit-tempo-real.js"></script><script src="https://korvil-app.github.io/konversa/anuncios/anuncios-korvil.js" data-ia="kor"></script><script src="https://korvil-app.github.io/konversa/vozes/vozes.js" data-ia="kor"></script></body>
+<script src="sistema/commit-tempo-real.js"></script><script src="https://korvil-app.github.io/konversa/anuncios/anuncios-korvil.js" data-ia="kor"></script><script src="https://korvil-app.github.io/konversa/vozes/vozes.js" data-ia="kor"></script>
+<!-- KORVIL: icone/menu IAs API dentro da pagina original (konector) -->
+<script>window.KORVIL_IA="kor";</script>
+<script src="https://korvil-app.github.io/kod/konector/cloudflare/k-command.js"></script>
+<script src="https://korvil-app.github.io/kod/konector/menu-ias-api.js"></script>
+</body>
 </html>
