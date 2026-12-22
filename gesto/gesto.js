@@ -79,3 +79,93 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   b.onclick=function(){localStorage.setItem("kor-gesto-modo",m==="interna"?"externa":"interna");location.reload();};
   document.body.appendChild(b);}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mostrar);else mostrar();})();
+
+// Voz + mão juntas: falar "ativa" liga câmera/gesto e já pode mover;
+// falar "desativa" desliga. Cursor segue a mão; aproximar = clicar,
+// segurar parado = segurar/arrastar, deslizar = mover/rolar.
+// K- kor konector klone konversa kai keditor K-
+(function () { "use strict";
+  if (typeof window === "undefined" || typeof document === "undefined") return;
+  var cursor = null, ouvindo = false, reconhecimento = null;
+  function status(t) { var el = document.getElementById("kor-gesto-status");
+    if (el) el.textContent = t; }
+  function garantirCursor() {
+    if (cursor) return cursor;
+    cursor = document.createElement("div"); cursor.id = "kor-gesto-cursor";
+    cursor.style.cssText = "position:fixed;left:50%;top:50%;width:26px;height:26px;" +
+      "margin:-13px;border:3px solid #19b7ff;border-radius:50%;z-index:2147483646;" +
+      "pointer-events:none;box-shadow:0 0 14px #19b7ff;display:none";
+    document.body.appendChild(cursor); return cursor;
+  }
+  function ligar() {
+    var b = document.getElementById("kor-gesto-ligar");
+    if (b) b.click();
+    garantirCursor().style.display = "block";
+    status("Gesto ativado, chefe. Mova a mão: aproximar clica, segurar arrasta. Fale desativa para desligar.");
+  }
+  function desligar() {
+    var b = document.getElementById("kor-gesto-parar");
+    if (b) b.click();
+    if (cursor) cursor.style.display = "none";
+    status("Gesto desativado, chefe. Fale ativa para ligar de novo.");
+  }
+  var ultimoGesto = "", segurado = null;
+  document.addEventListener("konector:chamada", function (ev) {
+    var acao = ev.detail && ev.detail.acao || "";
+    if (acao.indexOf("gesto.") !== 0) return;
+    var g = acao.slice(6), c = garantirCursor();
+    var x = parseFloat(c.style.left) || innerWidth / 2;
+    var y = parseFloat(c.style.top) || innerHeight / 2;
+    var passo = 90;
+    if (g === "deslizar-direita") x += passo;
+    if (g === "deslizar-esquerda") x -= passo;
+    if (g === "deslizar-baixo") { y += passo; scrollBy(0, 240); }
+    if (g === "deslizar-cima") { y -= passo; scrollBy(0, -240); }
+    x = Math.max(16, Math.min(innerWidth - 16, x));
+    y = Math.max(16, Math.min(innerHeight - 16, y));
+    c.style.left = x + "px"; c.style.top = y + "px";
+    var alvo = document.elementFromPoint(x, y);
+    if (g === "aproximar" && alvo && ultimoGesto !== "aproximar") {
+      alvo.dispatchEvent(new MouseEvent("click", { bubbles: true, clientX: x, clientY: y }));
+      status("Cliquei onde sua mão apontou, chefe.");
+    }
+    if (g === "segurar-parado" && alvo) {
+      if (!segurado) { segurado = alvo;
+        alvo.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, clientX: x, clientY: y }));
+        status("Segurando, chefe. Deslize para arrastar, afaste para soltar.");
+      } else {
+        segurado.dispatchEvent(new MouseEvent("mousemove", { bubbles: true, clientX: x, clientY: y }));
+      }
+    }
+    if (g === "afastar" && segurado) {
+      segurado.dispatchEvent(new MouseEvent("mouseup", { bubbles: true, clientX: x, clientY: y }));
+      segurado = null; status("Soltei, chefe.");
+    }
+    ultimoGesto = g;
+  });
+  function ouvirAtiva() {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR || ouvindo) return;
+    reconhecimento = new SR();
+    reconhecimento.lang = "pt-BR"; reconhecimento.continuous = true;
+    reconhecimento.interimResults = false;
+    reconhecimento.onresult = function (ev) {
+      var texto = "";
+      for (var i = ev.resultIndex; i < ev.results.length; i++)
+        texto += ev.results[i][0].transcript;
+      texto = texto.toLowerCase();
+      if (/\bdesativa|desativar|desliga|para gesto\b/.test(texto)) desligar();
+      else if (/\bativa|ativar|liga gesto|kor ativa\b/.test(texto)) ligar();
+    };
+    reconhecimento.onend = function () { ouvindo = false;
+      setTimeout(ouvirAtiva, 800); };
+    reconhecimento.onerror = function () { ouvindo = false; };
+    try { reconhecimento.start(); ouvindo = true; } catch (e) {}
+  }
+  // Navegador exige 1 toque para microfone/câmera: no primeiro toque já
+  // fica ouvindo "ativa" sozinho, sem ele configurar nada.
+  document.addEventListener("pointerdown", function uma() {
+    document.removeEventListener("pointerdown", uma); ouvirAtiva();
+  });
+  window.KOR_GESTO_VOZ = { ligar: ligar, desligar: desligar, ouvirAtiva: ouvirAtiva };
+})();
