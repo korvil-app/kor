@@ -10,8 +10,18 @@
 // ao conectar qualquer rede/Wi-Fi envia direto para os
 // repositorios e de la atualiza arquivos/aplicativos,
 // online+offline combinando.
-// Permissao GitHub uma vez so: token salvo no cofre do aparelho,
-// nunca neste arquivo, nunca em chat/codigo/repositorio publico.
+// SEM TOKEN (ordem do dono): nao pede nem usa token. Leitura
+// publica + fila pronta somada no aparelho. Honesto: escrever
+// direto no GitHub sem nenhuma credencial nao existe; a fila
+// sai sozinha quando houver caminho autorizado de escrita.
+// Separado, sem misturar: esta IA so cuida da funcao dela,
+// linkada com todas as outras pelo K-ONECTOR (kod/konector).
+// Executou/funcionou -> volta para o Genesis: loop infinito
+// automatico voluntario, camadas, tudo ao mesmo tempo.
+// Ordem do menu lateral do index, do Genesis para baixo:
+// GENESIS > ESCRITUARIO > K-O.D > K-ONECTOR > ESTRUTUARIO > K-UANTUS > S.O.K > ALFA > K-LONE > K-O.R > K-B.D > K-ONVERSA > ARMAGEDOM > FORJA > K-OMFOME > K-A.I > K-EDITOR > APOCALIPSE > OMEGA > K.L > K-ARA
+// Internamente tudo funciona em todos os repositorios;
+// externamente no CoreView o dono escolhe o que mostra.
 
 connector {
   ia: "kor"
@@ -39,5 +49,11 @@ connector {
   regra: "uma coisa so de cada, sem duplicar"
   regra: "offline continua executando internamente; online linka junto"
   regra: "fila so apaga depois do envio confirmado, sem perder nada"
-  regra: "chaves e tokens so no cofre do aparelho, nunca expor"
+  funcao_desta_ia: "olhos: video, imagem, foto, monitores e cameras"
+  separado_sem_misturar: true
+  sem_token: true
+  volta_para_o_genesis_loop_infinito: true
+  ordem_genesis: "GENESIS > ESCRITUARIO > K-O.D > K-ONECTOR > ESTRUTUARIO > K-UANTUS > S.O.K > ALFA > K-LONE > K-O.R > K-B.D > K-ONVERSA > ARMAGEDOM > FORJA > K-OMFOME > K-A.I > K-EDITOR > APOCALIPSE > OMEGA > K.L > K-ARA"
+  regra: "sem token: fila pronta somada, nunca inventa envio"
+  regra: "chaves so no cofre do aparelho, nunca expor"
 }
