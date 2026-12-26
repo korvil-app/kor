@@ -34,3 +34,12 @@ Na abertura da página entram só carregador + núcleo + UI. Câmera, modelos, v
 - Ponteiros/landmarks das mãos: overlay temporário, some sozinho; nada de CG/CV fica fixo atrapalhando a visão. Mostrar de novo: tocar na tela ou falar "mostrar comandos".
 - Aumentar/diminuir: 2 mãos fechadas afastando/aproximando. Girar manual: fechar uma mão depois a outra e manter fechadas (soltou, refaz). Girar automático: abrir/fechar 2 mãos 2x, gira devagar 360; apontar e passar rápido acelera e desacelera sozinho.
 - Tudo em todos, só usa o configurado para cada página; por voz dá para mudar/tirar/adicionar comando.
+
+## V160 — um arquivo por comando + ativação por voz
+
+- Cada comando tem seu arquivo de funcionamento dentro da pasta do grupo (`CGM/`, `CGMov/`, `CGC/`, `CGF/`): o que faz, como ativa e qual IA executa.
+- Colisão resolvida sem confundir sigla: **CGM = gestos de mãos** e **CGMov = gestos de movimento** (as duas ficam, nome claro).
+- Falar "K-O.R ativa CG" ativa todos os gestos + voz do K-ONVERSA (CV), K-LONE ouvindo; "K-O.R ativa CGM/CGMov/CGC/CGF" ativa só aquele grupo. No painel/app vale pelo chat e por fala, sem botão novo.
+- Combinações: K-O.R visão + K-ONVERSA voz + K-LONE ouvindo ao mesmo tempo, cada um no seu lugar; abrir câmera mostra só a interface do K-O.R.
+- Standby honesto: pronto para ativar ao chamar; câmera/microfone só ligam ao ativar, permissão na hora e indicador do Android visível.
+- Câmera ativa no celular: pasta `camera-ativa-celular/` neste repositório.
