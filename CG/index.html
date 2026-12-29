@@ -3,16 +3,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KOR — CG Comando de Gesto</title>
 <style>body{margin:0;background:#02060f;color:#eaf4ff;font-family:system-ui,sans-serif;padding:20px}
-a{color:#35e0ff}li{margin:10px 0;font-size:18px}.sub{color:#9fd8ff;font-size:14px}</style></head>
+a{color:#35e0ff}li{margin:10px 0;font-size:18px}.sub{color:#9fd8ff;font-size:14px}
+.menu{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.menu a{background:#06203a;border:1px solid #35e0ff;border-radius:14px;padding:12px 16px;text-decoration:none;font-weight:700}</style></head>
 <body><h1>CG — Comando de Gesto (K-O.R)</h1>
 <p class="sub">Funções de câmera do KOR, organizadas para escolher e adicionar quando precisar. Comando de voz é da K-ONVERSA e não fica aqui.</p>
+<nav class="menu">
+<a href="CGF/index.html">CGF · Facial</a>
+<a href="CGF/comando-dos-olhos/index.html">Olhos Ponteiro</a>
+<a href="CLL/index.html">CLL · Leitura Labial (boca)</a>
+<a href="CGM/index.html">CGM · Mãos</a>
+<a href="CGC/index.html">CGC · Corpo</a>
+<a href="CGMov/index.html">CGMov · Movimento</a>
+<a href="README.md">CG · Estrutura</a>
+</nav>
 <ul>
 <li><a href="CGF/comando-dos-olhos/index.html">CGF · Comando dos Olhos — Olhos Ponteiro</a> <span class="sub">(facial/olhos)</span></li>
-<li><a href="CGF/README.md">CGF · Comandos faciais</a></li>
-<li><a href="CRL/index.html">CRL · Comando de Leitura Labial (boca)</a> <span class="sub">(câmera lê a boca; voz é da K-ONVERSA)</span></li>
-<li><a href="CGM/README.md">CGM · Comandos de mãos</a></li>
-<li><a href="CGC/README.md">CGC · Comandos de corpo</a></li>
-<li><a href="CGMov/README.md">CGMov · Comandos de movimento</a></li>
+<li><a href="CGF/index.html">CGF · Comandos faciais</a></li>
+<li><a href="CLL/index.html">CLL · Comando de Leitura Labial (boca)</a> <span class="sub">(câmera lê a boca; voz é da K-ONVERSA)</span></li>
+<li><a href="CGM/index.html">CGM · Comandos de mãos</a></li>
+<li><a href="CGC/index.html">CGC · Comandos de corpo</a></li>
+<li><a href="CGMov/index.html">CGMov · Comandos de movimento</a></li>
 <li><a href="README.md">CG · README e estrutura</a></li>
-<li><a href="modulos/camera.js">Módulo câmera</a> · <a href="modulos/visao-kor.js">Ponte visão KOR</a></li>
+<li><a href="modulos/camera.js">Módulo câmera</a> · <a href="modulos/mao.js">Módulo mão</a> · <a href="modulos/rosto.js">Módulo rosto</a> · <a href="modulos/corpo.js">Módulo corpo</a> · <a href="modulos/movimento.js">Módulo movimento</a> · <a href="modulos/visao-kor.js">Ponte visão KOR</a></li>
 </ul></body></html>
