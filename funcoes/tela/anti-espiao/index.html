@@ -137,7 +137,7 @@
   .secret-veil .veil-big{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:30px;letter-spacing:.18em}
   .secret-veil .veil-reason{font-size:16.5px;color:#cfeefb;max-width:30ch}
   .readouts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-  @media(min-width:760px){.readouts{grid-template-columns:repeat(5,1fr)}}
+  @media(min-width:760px){.readouts{grid-template-columns:repeat(3,1fr)}}
   .sync-box{margin-top:20px;background:var(--panel2);border:2px solid var(--accent);border-radius:20px;padding:18px}
   .sync-flex{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
   .sync-photo{width:104px;height:104px;object-fit:cover;border-radius:18px;border:3px solid var(--accent);display:none;flex:0 0 auto}
@@ -185,6 +185,14 @@
   .sim-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
   .sim-row button{flex:1 1 150px;max-width:none;font-size:15.5px;min-height:52px;padding:12px 10px}
   .face-note{margin-top:20px}
+  .state-pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+  .state-pill{font-weight:800;font-size:15px;padding:9px 14px;border-radius:999px;
+    border:2px solid var(--line);background:var(--panel2);color:var(--muted)}
+  .state-pill.good{border-color:var(--good);color:var(--good)}
+  .state-pill.warn{border-color:var(--warn);color:var(--warn)}
+  .enroll-overlay .e-count{font-family:"IBM Plex Mono",monospace;font-weight:700;
+    font-size:64px;line-height:1;color:#3ddc97;margin-top:6px}
+  .enroll-overlay .e-count-label{font-size:14px;font-weight:800;color:#cfeefb}
 
   /* ---------- como funciona ---------- */
   .steps{display:grid;gap:14px;margin-top:20px}
@@ -240,16 +248,18 @@
   <!-- EXEMPLO COM CÂMERA: SEGREDO PELO ROSTO -->
   <section class="face-section">
     <h2>Exemplo funcionando: segredo pelo seu rosto</h2>
-    <p class="sub">Sem película e <strong>sem virar o celular pra lado nenhum</strong>. O celular fica parado,
-    a câmera frontal fica <strong>sempre reconhecendo o rosto e a direção dele</strong> — e, depois de sincronizar o seu rosto,
-    o conteúdo secreto só aparece pra <strong>você, de frente e no centro</strong>.</p>
+    <p class="sub">Sem película. Na <strong>primeira vez</strong>, o cadastro do rosto é <strong>automático, igual criar conta</strong>:
+    3 segundos em cada direção e ele salva sozinho — depois <strong>não mostra o cadastro de novo</strong>.
+    O anti-espião ativa quando você <strong>deita o celular pra um lado ou pro outro</strong> (não ao virar o rosto):
+    celular reto mostra, deitado esconde pra quem está do lado. E, ao mesmo tempo, a câmera fica
+    <strong>sempre vendo seu rosto</strong>: só mostra quando reconhecer <strong>o seu rosto salvo</strong>.</p>
 
     <div class="face-panel">
       <ol class="face-steps">
         <li>Ao abrir, ela <strong>já pede a permissão sozinha: câmera e microfone juntos, uma vez só</strong>. Toca em <strong>Permitir</strong> uma vez — depois fica salvo e liga sozinho, sem pedir de novo. Se o navegador exigir um toque, é só tocar no botão grande <strong>“Permitir câmera e microfone”</strong>.</li>
-        <li>Toca em <strong>“Sincronizar meu rosto”</strong> aqui embaixo e segue o cadastro guiado: frente, esquerda, direita, cima, baixo e os olhos de perto. Fica salvo <strong>só neste aparelho</strong>, pra reconhecer você nas próximas vezes.</li>
-        <li>Deixa o <strong>celular parado</strong> e o rosto no centro, dentro do círculo.</li>
-        <li>Testa: <strong>sai do centro, vira o rosto, chama outra pessoa pra frente ou alguém aparece do lado</strong> — esconde na hora. Volta você, de frente, mostra de novo.</li>
+        <li><strong>Só na primeira vez:</strong> o cadastro começa <strong>sozinho</strong> quando a câmera liga. Segue a direção na tela — <strong>frente, cima, direita, esquerda, baixo e os olhos de perto</strong> — segurando <strong>3 segundos em cada uma</strong>. Ele captura e salva sozinho, sem você tocar em capturar. Depois de salvo, <strong>não mostra o cadastro de novo</strong> nas próximas aberturas; <strong>Refazer</strong> só se você quiser.</li>
+        <li><strong>Anti-espião pelo celular:</strong> celular <strong>reto</strong>, o conteúdo aparece pra você. <strong>Deitou o celular pra um lado ou pro outro</strong>, esconde pra quem está do seu lado. Virar o rosto <strong>não</strong> ativa o anti-espião.</li>
+        <li><strong>Ao mesmo tempo</strong>, a câmera fica vendo seu rosto o tempo todo: só mostra se reconhecer <strong>o seu rosto salvo</strong>. Outro rosto, um segundo rosto do lado ou nenhum rosto = escondido, mesmo com o celular reto.</li>
       </ol>
 
       <div class="cam-btn-row">
@@ -262,12 +272,20 @@
         <div class="small" id="faceStatusSmall">Liga a câmera e fica de frente, no centro, pra liberar o exemplo.</div>
       </div>
 
+      <div class="state-pills" aria-live="polite">
+        <span class="state-pill" id="pillEnroll">Cadastro: 1ª vez, automático (3s por direção)</span>
+        <span class="state-pill" id="pillPhone">Celular: reto</span>
+        <span class="state-pill" id="pillFace">Rosto reconhecido: não</span>
+      </div>
+
       <div class="face-grid">
         <div>
           <div class="enroll-overlay" id="enrollOverlay">
             <div class="e-step" id="enrollStepLabel">PASSO 1 DE 6 — FRENTE</div>
             <div class="e-inst" id="enrollInst">Olha de frente pra câmera</div>
             <div class="e-hint" id="enrollHint">Rosto no centro, dentro do círculo. Segura assim…</div>
+            <div class="e-count" id="enrollCount">3</div>
+            <div class="e-count-label">segundos nesta direção — captura e salva sozinho</div>
             <div class="hold-bar"><div id="holdFill"></div></div>
             <div class="e-quality" id="enrollQuality">Precisão da captura: —</div>
           </div>
@@ -319,6 +337,7 @@
         <div class="readout"><div class="r-label">Distância</div><div class="r-value" id="readDist">—</div></div>
         <div class="readout"><div class="r-label">Rostos na câmera</div><div class="r-value" id="readCount">—</div></div>
         <div class="readout"><div class="r-label">É o seu rosto?</div><div class="r-value" id="readId">—</div></div>
+        <div class="readout"><div class="r-label">Celular</div><div class="r-value" id="readPhone">Reto</div></div>
       </div>
 
       <div class="sync-box">
@@ -329,18 +348,20 @@
           </div>
           <div class="sync-text">
             <h3>Seu rosto sincronizado</h3>
-            <p>É um cadastro guiado, igual criar conta: ele captura seu rosto de <strong>todos os lados</strong> —
-            frente, esquerda, direita, cima e baixo — e depois <strong>escaneia os dois olhos de perto</strong>,
-            conferindo cada captura antes de aceitar. O conjunto fica salvo <strong>só neste aparelho</strong>,
-            pra identificar que é você nas próximas vezes. Foto e medidas <strong>não saem do aparelho</strong>.</p>
-            <p class="sync-status" id="syncStatus">Ainda não sincronizado: por enquanto, qualquer rosto de frente libera o exemplo.</p>
+            <p>Na <strong>primeira vez</strong> é automático, igual criar conta: ele guia seu rosto por
+            <strong>frente, cima, direita, esquerda e baixo</strong> — <strong>3 segundos em cada direção</strong> —
+            e depois <strong>escaneia os dois olhos de perto</strong>, capturando e salvando sozinho, sem você tocar em capturar.
+            Depois de salvo, <strong>não mostra o cadastro de novo</strong>: nas próximas vezes ele só reconhece você.
+            <strong>Refazer</strong> só se você quiser mudar. O conjunto fica salvo <strong>só neste aparelho</strong>;
+            foto e medidas <strong>não saem do aparelho</strong>.</p>
+            <p class="sync-status" id="syncStatus">Ainda não sincronizado. Na primeira vez, ao ligar a câmera, o cadastro começa sozinho: 3 segundos em cada direção, capturando e salvando automático.</p>
           </div>
         </div>
         <ol class="enroll-steps" id="enrollSteps">
           <li data-step="frente">1 · Frente</li>
-          <li data-step="esquerda">2 · Esquerda</li>
+          <li data-step="cima">2 · Cima</li>
           <li data-step="direita">3 · Direita</li>
-          <li data-step="cima">4 · Cima</li>
+          <li data-step="esquerda">4 · Esquerda</li>
           <li data-step="baixo">5 · Baixo</li>
           <li data-step="olhos">6 · Olhos de perto</li>
         </ol>
@@ -353,8 +374,8 @@
         </div>
         <div class="sync-gallery" id="syncGallery"></div>
         <div class="sync-btn-row">
-          <button type="button" id="btnSync">Sincronizar meu rosto</button>
-          <button type="button" id="btnCaptureNow">Capturar agora</button>
+          <button type="button" id="btnSync">Sincronizar meu rosto agora</button>
+          <button type="button" id="btnCaptureNow">Capturar agora (só se travar)</button>
           <button type="button" id="btnDeleteSync">Apagar foto salva</button>
         </div>
       </div>
@@ -363,9 +384,11 @@
       <div class="sim-row" role="group" aria-label="Teste simulado sem câmera">
         <button type="button" data-sim="center" aria-pressed="false">Seu rosto no centro</button>
         <button type="button" data-sim="other" aria-pressed="false">Outro rosto de frente</button>
-        <button type="button" data-sim="side" aria-pressed="false">Seu rosto virado / do lado</button>
+        <button type="button" data-sim="side" aria-pressed="false">Seu rosto virado (continua mostrando)</button>
         <button type="button" data-sim="second" aria-pressed="false">Segundo rosto do lado</button>
         <button type="button" data-sim="none" aria-pressed="false">Sem rosto</button>
+        <button type="button" data-tilt="tilted" aria-pressed="false">Deitar o celular (teste)</button>
+        <button type="button" data-tilt="straight" aria-pressed="false">Celular reto (teste)</button>
       </div>
 
       <div class="alert face-note">
@@ -373,7 +396,9 @@
         <p>Depois de sincronizar, ele compara o rosto da câmera com a <strong>medida do seu rosto</strong> e só libera se parecer você, de frente.
         Mas é um reconhecimento <strong>aproximado, feito na página</strong>: <strong>não é igual ao desbloqueio facial do celular</strong>.
         Uma pessoa parecida — ou uma foto sua na frente da câmera — pode enganar. Não usa isso pra guardar senha de verdade.
-        A câmera comum do celular lê rosto e olhos com boa precisão <strong>pra este teste</strong>, mas <strong>não é scanner de íris profissional com infravermelho</strong> — no escuro, ela não enxerga igual.</p>
+        A câmera comum do celular lê rosto e olhos com boa precisão <strong>pra este teste</strong>, mas <strong>não é scanner de íris profissional com infravermelho</strong> — no escuro, ela não enxerga igual.
+        O anti-espião pelo movimento usa o <strong>sensor de orientação do aparelho</strong>: deitou o celular pro lado, esconde; voltou reto e reconheceu seu rosto, mostra.
+        Se o navegador pedir permissão do sensor, é uma vez só, junto do toque em permitir.</p>
         <p style="margin-top:10px">Sua foto e a medida ficam salvas <strong>só neste aparelho, neste navegador</strong> e não são enviadas pra lugar nenhum.
         Se limpar os dados do navegador ou trocar de aparelho, apaga junto — aí é só sincronizar de novo. Quer trocar a foto? Toca em <strong>Refazer</strong>.</p>
       </div>
@@ -691,7 +716,9 @@
   var syncPhoto=$('syncPhoto'), syncPlaceholder=$('syncPlaceholder'), syncStatus=$('syncStatus'), syncGallery=$('syncGallery');
   var overlay=$('enrollOverlay'), eStep=$('enrollStepLabel'), eInst=$('enrollInst'), eHint=$('enrollHint'), holdFill=$('holdFill'), eQuality=$('enrollQuality');
   var enrollStepsEl=$('enrollSteps'), qualityBox=$('qualityBox');
-  var reads={pos:$('readPos'),turn:$('readTurn'),dist:$('readDist'),count:$('readCount'),id:$('readId')};
+  var reads={pos:$('readPos'),turn:$('readTurn'),dist:$('readDist'),count:$('readCount'),id:$('readId'),phone:$('readPhone')};
+  var pillEnroll=$('pillEnroll'), pillPhone=$('pillPhone'), pillFace=$('pillFace'), enrollCount=$('enrollCount');
+  var tiltBtns=[].slice.call(document.querySelectorAll('[data-tilt]'));
   var dirs={left:$('dirLeft'),center:$('dirCenter'),right:$('dirRight')};
   var simBtns=[].slice.call(document.querySelectorAll('[data-sim]'));
 
@@ -702,14 +729,17 @@
   var enrolled=null, storageOK=true, deleteArmed=false, deleteTimer=null;
 
   var STEPS=[
-    {key:'frente', label:'Frente', inst:'Olha de frente pra câmera', hint:'Rosto no centro, dentro do círculo. Segura assim…'},
-    {key:'esquerda', label:'Esquerda', inst:'Vira o rosto pra sua esquerda', hint:'Devagar, sem sair do centro. Segura virado…'},
-    {key:'direita', label:'Direita', inst:'Vira o rosto pra sua direita', hint:'Devagar, sem sair do centro. Segura virado…'},
-    {key:'cima', label:'Cima', inst:'Levanta o rosto, olha pra cima', hint:'Levanta o queixo devagar. Segura assim…'},
-    {key:'baixo', label:'Baixo', inst:'Abaixa o rosto, olha pra baixo', hint:'Abaixa o queixo devagar. Segura assim…'},
-    {key:'olhos', label:'Olhos de perto', inst:'Aproxima o rosto da câmera', hint:'Chega perto até os dois olhos ficarem grandes e nítidos. Segura…'}
+    {key:'frente', label:'Frente', inst:'Olha de frente pra câmera', hint:'Rosto no centro, dentro do círculo. Segura assim por 3 segundos…'},
+    {key:'cima', label:'Cima', inst:'Levanta o rosto, olha pra cima', hint:'Levanta o queixo devagar. Segura assim por 3 segundos…'},
+    {key:'direita', label:'Direita', inst:'Vira o rosto pra sua direita', hint:'Devagar, sem sair do centro. Segura virado por 3 segundos…'},
+    {key:'esquerda', label:'Esquerda', inst:'Vira o rosto pra sua esquerda', hint:'Devagar, sem sair do centro. Segura virado por 3 segundos…'},
+    {key:'baixo', label:'Baixo', inst:'Abaixa o rosto, olha pra baixo', hint:'Abaixa o queixo devagar. Segura assim por 3 segundos…'},
+    {key:'olhos', label:'Olhos de perto', inst:'Aproxima o rosto da câmera', hint:'Chega perto até os dois olhos ficarem grandes e nítidos. Segura por 3 segundos…'}
   ];
   var enrollActive=false, enrollStep=0, captures={}, baseline=null;
+  var HOLD_MS=3000; // 3 segundos em cada direção do cadastro
+  var userCancelledEnroll=false;
+  var sensorTilted=false, tiltKnown=false, tiltGamma=0, tiltOverride=null; // null = sensor real
   var holdMs=0, holdSamples=[], lastTickAt=0, enrollLockUntil=0, qualityCooldownUntil=0, lastQualityAt=0, lastQuality=null;
 
   var FEATURES=[[10,.55],[152,.7],[234,.55],[454,.55],[33,1.2],[133,1.2],[362,1.2],[263,1.2],
@@ -785,14 +815,75 @@
       identity:null, idDist:null
     };
   }
+  function enrolledDescriptors(){
+    if(!enrolled) return [];
+    var list=[enrolled.identity];
+    if(enrolled.poses) STEPS.forEach(function(step){
+      var cap=enrolled.poses[step.key];
+      if(cap && cap.descriptor && cap.descriptor.length===enrolled.identity.length)
+        list.push(cap.descriptor);
+    });
+    return list;
+  }
   function checkIdentity(face){
     if(!enrolled){ face.identity=null; return; }
-    var frontalish=Math.abs(face.yaw)<=0.2 && Math.abs(face.cx-0.5)<=0.22 && face.w>=0.16 && face.w<=0.72;
-    if(!frontalish){ face.identity=null; return; }
-    var dist=descDistance(descriptor(face.lm), enrolled.identity);
+    // Virar o rosto NÃO esconde: reconhece também virado, comparando com
+    // todas as direções salvas no cadastro (frente, cima, lados, baixo, olhos).
+    var readable=Math.abs(face.yaw)<=0.55 && Math.abs(face.cx-0.5)<=0.38 && face.w>=0.12 && face.w<=0.85;
+    if(!readable){ face.identity=null; return; }
+    var desc=descriptor(face.lm), dist=Infinity;
+    enrolledDescriptors().forEach(function(saved){
+      var d=descDistance(desc, saved);
+      if(d<dist) dist=d;
+    });
     smoothIdDist=(smoothIdDist===null)?dist:(smoothIdDist*0.6+dist*0.4);
     face.idDist=smoothIdDist;
-    face.identity=(smoothIdDist<=(stateShown?0.54:0.44))?'his':'other';
+    face.identity=(smoothIdDist<=(stateShown?0.6:0.5))?'his':'other';
+  }
+
+  /* ---------- celular reto ou deitado (sensor de orientação) ---------- */
+  function isPhoneTilted(){ return tiltOverride!==null ? tiltOverride : sensorTilted; }
+  function setPill(el,text,cls){
+    if(el.textContent!==text) el.textContent=text;
+    var c='state-pill'+(cls?' '+cls:'');
+    if(el.className!==c) el.className=c;
+  }
+  function updatePhoneUI(){
+    var tilted=isPhoneTilted(), deg=Math.round(Math.abs(tiltGamma));
+    if(tiltOverride!==null)
+      setPill(pillPhone, tilted?'Celular: deitado pro lado (teste)':'Celular: reto (teste)', tilted?'warn':'good');
+    else if(tiltKnown)
+      setPill(pillPhone, tilted?('Celular: deitado pro lado · '+deg+'°'):('Celular: reto · '+deg+'°'), tilted?'warn':'good');
+    else
+      setPill(pillPhone,'Celular: reto (sem sensor aqui)','good');
+    setRead(reads.phone, tilted?'Deitado':'Reto');
+    tiltBtns.forEach(function(b){
+      var on=(b.getAttribute('data-tilt')==='tilted')===tilted && tiltOverride!==null;
+      b.setAttribute('aria-pressed', on?'true':'false');
+    });
+  }
+  function onTiltChanged(){
+    updatePhoneUI();
+    if(!enrollActive && (mode==='camera' || mode==='sim'))
+      evaluate(lastFaces,{immediate:true,sim:mode==='sim'});
+  }
+  function onOrientation(e){
+    if(!e || e.gamma===null || e.gamma===undefined) return;
+    tiltKnown=true; tiltGamma=e.gamma;
+    var abs=Math.abs(e.gamma), was=isPhoneTilted();
+    // Deitou pro lado: passa de 32°. Volta a mostrar só abaixo de 22° (não pisca).
+    if(!sensorTilted && abs>=32) sensorTilted=true;
+    else if(sensorTilted && abs<=22) sensorTilted=false;
+    if(isPhoneTilted()!==was) onTiltChanged();
+    else updatePhoneUI();
+  }
+  function requestOrientationPermission(){
+    try{
+      if(window.DeviceOrientationEvent &&
+         typeof DeviceOrientationEvent.requestPermission==='function'){
+        DeviceOrientationEvent.requestPermission().catch(function(){});
+      }
+    }catch(e){}
   }
 
   /* ---------- tela: estado, leituras, direção ---------- */
@@ -834,31 +925,32 @@
   }
 
   var REASONS={
-    none:['Escondido — sem rosto na câmera','Volta pra frente da câmera, no centro, que mostra de novo.','Sem rosto na frente'],
+    tilt:['Escondido — celular deitado pro lado','Anti-espião ativo: quem está do seu lado não vê. Volta o celular reto que mostra de novo, se reconhecer seu rosto.','Celular deitado — anti-espião ativo'],
+    noenroll:['Escondido — sincroniza seu rosto primeiro','Na primeira vez o cadastro é automático: 3 segundos em cada direção e salva sozinho. Depois fica salvo e não mostra de novo.','Sincroniza seu rosto primeiro'],
+    none:['Escondido — sem rosto na câmera','Volta pra frente da câmera que mostra de novo.','Sem rosto na frente'],
     second:['Escondido — segundo rosto do lado','Apareceu outra pessoa. Só mostra com um rosto só: o seu.','Segundo rosto do lado'],
-    position:['Escondido — rosto fora do centro','Volta pro centro do círculo que mostra de novo.','Rosto fora do centro'],
-    turned:['Escondido — rosto virado','Olha de frente pra câmera que mostra de novo.','Rosto virado'],
-    far:['Escondido — rosto longe demais','Chega mais perto da câmera que mostra de novo.','Rosto longe demais'],
-    near:['Escondido — rosto perto demais','Afasta um pouquinho da câmera que mostra de novo.','Rosto perto demais'],
-    other:['Escondido — esse rosto não é o seu','O rosto na câmera é diferente do sincronizado. Só libera pro seu rosto, de frente.','Rosto diferente do seu'],
-    recognizing:['Escondido — reconhecendo seu rosto…','Fica de frente, no centro, um instante.','Reconhecendo seu rosto']
+    other:['Escondido — esse rosto não é o seu','O rosto na câmera é diferente do seu rosto salvo. Só libera pro seu rosto.','Rosto diferente do seu'],
+    recognizing:['Escondido — reconhecendo seu rosto…','Fica na frente da câmera um instante.','Reconhecendo seu rosto']
   };
   function evaluate(faces, opts){
     opts=opts||{};
     updateReadouts(faces);
+    updatePhoneUI();
     var suffix=opts.sim?' (teste simulado, sem câmera)':'';
+    var recognized=faces.length===1 && faces[0].identity==='his';
+    setPill(pillFace, recognized?'Rosto reconhecido: sim':'Rosto reconhecido: não',
+      recognized?'good':'warn');
+    // Regra: celular reto E rosto dele reconhecido = mostra.
+    // Deitou o celular pro lado = esconde (anti-espião), mesmo sendo ele.
+    // Outro rosto, segundo rosto ou nenhum rosto = esconde, mesmo reto.
+    // Virar o rosto NÃO esconde.
     var reason=null;
-    if(faces.length===0) reason='none';
+    if(isPhoneTilted()) reason='tilt';
+    else if(faces.length===0) reason='none';
     else if(faces.length>1) reason='second';
-    else{
-      var f=faces[0];
-      if(f.w<0.17) reason='far';
-      else if(f.w>0.66) reason='near';
-      else if(Math.abs(f.cx-0.5)>0.15 || Math.abs(f.cy-0.5)>0.22) reason='position';
-      else if(Math.abs(f.yaw)>0.15) reason='turned';
-      else if(f.identity==='other') reason='other';
-      else if(enrolled && f.identity!=='his') reason='recognizing';
-    }
+    else if(faces[0].identity==='other') reason='other';
+    else if(enrolled && faces[0].identity!=='his') reason='recognizing';
+    else if(!enrolled && !(opts.sim && faces[0].identity==='his')) reason='noenroll';
     if(reason){
       goodSince=0;
       setSecret(false, REASONS[reason][2]);
@@ -871,18 +963,15 @@
       if(!goodSince) goodSince=now;
       if(now-goodSince<250){
         setSecret(false,'Reconhecendo seu rosto');
-        setStatus('recognizing-wait','Reconhecendo…','Um instante, conferindo seu rosto de frente.','hidden-state');
+        setStatus('recognizing-wait','Reconhecendo…','Um instante, conferindo seu rosto.','hidden-state');
         return;
       }
     }
     setSecret(true);
-    if(enrolled || opts.sim){
-      setStatus('showing-his'+(opts.sim?'-sim':''),'Mostrando — é você, rosto reconhecido',
-        'Um rosto só, o seu, de frente e no centro. Sai do centro, vira o rosto ou chama alguém: esconde na hora.'+suffix,'showing');
-    }else{
-      setStatus('showing-any','Mostrando — só pra você',
-        'Sem rosto sincronizado, qualquer rosto de frente libera. Sincroniza o seu aqui embaixo pra travar só pra você.','showing');
-    }
+    setStatus('showing-his'+(opts.sim?'-sim':''),
+      'Mostrando — celular reto e rosto reconhecido',
+      'É você e o celular está reto. Deita o celular pro lado, ou aparece outro rosto: esconde na hora. Virar o rosto não esconde.'+suffix,
+      'showing');
   }
 
   /* ---------- desenho sobre a câmera ---------- */
@@ -1048,12 +1137,18 @@
     }
     return {ok:true,hint:STEPS[enrollStep].hint};
   }
+  function setCountdown(remainingMs){
+    var sec=Math.max(1, Math.ceil(remainingMs/1000));
+    if(enrollCount.textContent!==String(sec)) enrollCount.textContent=String(sec);
+  }
   function updateEnrollUI(){
     var step=STEPS[enrollStep];
-    eStep.textContent='PASSO '+(enrollStep+1)+' DE 6 — '+step.label.toUpperCase();
+    eStep.textContent='CADASTRO AUTOMÁTICO — '+(enrollStep+1)+' DE '+STEPS.length+' · '+step.label.toUpperCase();
     eInst.textContent=step.inst;
     eHint.textContent=step.hint;
     holdFill.style.width='0%';
+    setCountdown(HOLD_MS);
+    setPill(pillEnroll,'Cadastro: '+step.label.toLowerCase()+' · 3s','warn');
     var items=enrollStepsEl.children;
     for(var i=0;i<items.length;i++){
       items[i].className=captures[STEPS[i].key]?'done':(i===enrollStep?'current':'');
@@ -1065,8 +1160,8 @@
     var q=computeQuality(face, eyes);
     lastQuality=q; updateQualityUI(q);
     if(!qualityPass(q, eyes)){
-      eHint.textContent='Ainda não ficou boa. '+qualityHint(q, eyes)+' Ele repete até ficar boa.';
-      holdMs=0; holdSamples=[]; holdFill.style.width='0%';
+      eHint.textContent='Ainda não ficou boa. '+qualityHint(q, eyes)+' Ele repete os 3 segundos sozinho até ficar boa.';
+      holdMs=0; holdSamples=[]; holdFill.style.width='0%'; setCountdown(HOLD_MS);
       qualityCooldownUntil=Date.now()+1000;
       return false;
     }
@@ -1081,8 +1176,8 @@
     if(enrollStep>=STEPS.length-1){ finishEnroll(); return true; }
     enrollStep++;
     enrollLockUntil=Date.now()+750;
-    eStep.textContent='✓ '+step.label.toUpperCase()+' CAPTURADO';
-    eInst.textContent='Boa! Próximo: '+STEPS[enrollStep].label.toLowerCase();
+    eStep.textContent='✓ '+step.label.toUpperCase()+' SALVO SOZINHO';
+    eInst.textContent='Boa! Próximo: '+STEPS[enrollStep].label.toLowerCase()+' — 3 segundos';
     eHint.textContent=STEPS[enrollStep].inst+' — '+STEPS[enrollStep].hint;
     holdFill.style.width='100%';
     var items=enrollStepsEl.children;
@@ -1100,13 +1195,14 @@
     lastTickAt=now;
     if(now<enrollLockUntil) return;
     var step=STEPS[enrollStep], eyes=(step.key==='olhos');
+    setPill(pillFace,'Rosto reconhecido: cadastrando…','warn');
     if(faces.length===0){
-      holdMs=0; holdSamples=[]; holdFill.style.width='0%';
+      holdMs=0; holdSamples=[]; holdFill.style.width='0%'; setCountdown(HOLD_MS);
       eHint.textContent='Não estou vendo seu rosto. Fica na frente da câmera, no centro.';
       return;
     }
     if(faces.length>1){
-      holdMs=0; holdSamples=[]; holdFill.style.width='0%';
+      holdMs=0; holdSamples=[]; holdFill.style.width='0%'; setCountdown(HOLD_MS);
       eHint.textContent='Só você na câmera pra cadastrar. A outra pessoa sai do enquadramento.';
       return;
     }
@@ -1118,9 +1214,10 @@
     }
     var check=poseCheck(step.key, face);
     if(!check.ok){
-      holdMs=0; holdSamples=[]; holdFill.style.width='0%';
+      holdMs=0; holdSamples=[]; holdFill.style.width='0%'; setCountdown(HOLD_MS);
       guide.className='cam-guide bad';
-      eHint.textContent=check.hint;
+      eHint.textContent=check.hint+' A contagem de 3 segundos começa quando estiver na direção certa.';
+      setPill(pillEnroll,'Cadastro: '+step.label.toLowerCase()+' · 3s','warn');
       return;
     }
     guide.className='cam-guide good';
@@ -1128,31 +1225,37 @@
       eHint.textContent='Ajusta e segura de novo: '+qualityHint(lastQuality, eyes);
       return;
     }
-    eHint.textContent=eyes?'Segura aí, olhos bem abertos e nítidos…':'Segura assim, capturando…';
     holdMs+=dt;
-    if(holdSamples.length<30) holdSamples.push(descriptor(face.lm));
-    holdFill.style.width=clamp(holdMs/750*100,0,100)+'%';
-    if(holdMs>=750) tryCapture(face,false);
+    if(holdSamples.length<60) holdSamples.push(descriptor(face.lm));
+    holdFill.style.width=clamp(holdMs/HOLD_MS*100,0,100)+'%';
+    setCountdown(HOLD_MS-holdMs);
+    var secLeft=Math.max(1, Math.ceil((HOLD_MS-holdMs)/1000));
+    eHint.textContent=(eyes?'Segura aí, olhos bem abertos e nítidos… ':'Segura assim… ')+secLeft+'s';
+    setPill(pillEnroll,'Cadastro: '+step.label.toLowerCase()+' · '+secLeft+'s','warn');
+    if(holdMs>=HOLD_MS) tryCapture(face,false);
   }
   function finishEnroll(){
     var identity=avgDescriptors([captures.frente.descriptor, captures.olhos.descriptor]);
     enrolled={v:2, savedAt:new Date().toISOString(), identity:identity, poses:captures};
     var saved=saveEnrolled();
     enrollActive=false;
+    userCancelledEnroll=false;
     overlay.style.display='none';
     enrollStepsEl.style.display='none';
     qualityBox.style.display='none';
     btnCapture.style.display='none';
-    updateSyncUI();
+    updateSyncUI(true);
+    setPill(pillFace,'Rosto reconhecido: sim','good');
     lastStatusKey='';
-    setStatus('enrolled-done','Rosto sincronizado neste aparelho',
-      saved?'Cadastro completo: frente, lados, cima, baixo e olhos. Agora o segredo só abre pro seu rosto, de frente.'
+    setStatus('enrolled-done','Rosto sincronizado e salvo neste aparelho',
+      saved?'Cadastro completo: frente, cima, direita, esquerda, baixo e olhos. Nas próximas aberturas ele não mostra o cadastro de novo — só reconhece você. Celular reto mostra; deitou pro lado, esconde.'
            :'Cadastro completo, mas neste navegador não deu pra salvar pra sempre: fica só nesta sessão. Abre no Chrome pra salvar no aparelho.',
       'showing');
     syncStatus.scrollIntoView({behavior:'smooth',block:'center'});
   }
   function cancelEnroll(msg){
     enrollActive=false;
+    if(msg) userCancelledEnroll=true;
     overlay.style.display='none';
     enrollStepsEl.style.display='none';
     qualityBox.style.display='none';
@@ -1174,7 +1277,8 @@
       btnDelete.style.display='none';
       updateEnrollUI();
       lastStatusKey='';
-      setStatus('enrolling','Cadastrando seu rosto','Segue a instrução na câmera: frente, esquerda, direita, cima, baixo e olhos de perto.','hidden-state');
+      setStatus('enrolling','Cadastro automático do rosto — só na primeira vez',
+        'Segue a direção na tela e segura 3 segundos em cada uma: frente, cima, direita, esquerda, baixo e olhos de perto. Ele captura e salva sozinho.','hidden-state');
       overlay.scrollIntoView({behavior:'smooth',block:'start'});
     };
     if(running) begin();
@@ -1185,7 +1289,7 @@
   function fmtDate(iso){
     try{ return new Date(iso).toLocaleDateString('pt-BR'); }catch(e){ return ''; }
   }
-  function updateSyncUI(){
+  function updateSyncUI(showGallery){
     if(enrollActive) return;
     if(enrolled){
       syncPhoto.src=enrolled.poses.frente.photo;
@@ -1203,10 +1307,11 @@
         fig.appendChild(img); fig.appendChild(capEl);
         syncGallery.appendChild(fig);
       });
-      syncGallery.style.display='grid';
+      syncGallery.style.display=showGallery?'grid':'none';
       syncStatus.textContent='Sincronizado neste aparelho em '+fmtDate(enrolled.savedAt)+
-        ' — frente, esquerda, direita, cima, baixo e olhos. O segredo só abre pro seu rosto.'+
+        ' — frente, cima, direita, esquerda, baixo e olhos. Cadastro salvo: nas próximas aberturas ele não mostra de novo, só reconhece você. Refazer só se quiser mudar.'+
         (storageOK?'':' Atenção: neste navegador o salvamento não ficou permanente; abre no Chrome pra salvar pra sempre.');
+      setPill(pillEnroll,'Cadastro: salvo ✓','good');
       btnSync.textContent='Refazer cadastro do rosto';
       btnDelete.style.display='block';
       btnDelete.textContent='Apagar foto salva';
@@ -1217,9 +1322,10 @@
       syncPlaceholder.style.display='grid';
       syncGallery.innerHTML='';
       syncGallery.style.display='none';
-      syncStatus.textContent='Ainda não sincronizado: por enquanto, qualquer rosto de frente libera o exemplo.'+
+      syncStatus.textContent='Ainda não sincronizado. Na primeira vez, ao ligar a câmera, o cadastro começa sozinho: 3 segundos em cada direção, capturando e salvando automático. Sem seu rosto salvo, o conteúdo fica escondido.'+
         (storageOK?'':' Neste navegador o salvamento pode não ficar permanente; no Chrome ele salva no aparelho.');
-      btnSync.textContent='Sincronizar meu rosto';
+      setPill(pillEnroll,'Cadastro: 1ª vez, automático (3s por direção)','warn');
+      btnSync.textContent='Sincronizar meu rosto agora';
       btnDelete.style.display='none';
     }
     setRead(reads.id, enrolled?reads.id.textContent:'Sem sincronizar');
@@ -1332,8 +1438,12 @@
       btnStart.style.display='none'; btnStart.disabled=false; btnStart.textContent='Permitir câmera e microfone';
       btnStop.style.display='block';
       lastStatusKey='';
-      setStatus('cam-on','Reconhecendo seu rosto…','Celular parado, rosto no centro do círculo. Ele fica sempre lendo a direção do rosto.','hidden-state');
+      setStatus('cam-on','Reconhecendo seu rosto…',
+        enrolled?'Celular reto e seu rosto reconhecido: mostra. Deitou o celular pro lado: esconde pra quem está do lado.'
+                :'Primeira vez: o cadastro automático do rosto já vai começar, 3 segundos em cada direção.',
+        'hidden-state');
       loop();
+      if(!enrolled && !enrollActive && !userCancelledEnroll) startEnroll();
     }).catch(function(e){
       if(stream){ stream.getTracks().forEach(function(t){ t.stop(); }); stream=null; video.srcObject=null; }
       var name=e&&e.name?e.name:'';
@@ -1364,7 +1474,8 @@
     ctx.clearRect(0,0,canvas.width,canvas.height);
     setSecret(false,'Ligue a câmera pra liberar');
     lastStatusKey='';
-    setStatus('cam-off','Câmera desligada','Toca em Permitir câmera e microfone pra voltar ao modo segredo pelo rosto.','hidden-state');
+    setPill(pillFace,'Rosto reconhecido: não','warn');
+    setStatus('cam-off','Câmera desligada','Toca em Permitir câmera e microfone pra voltar: celular reto + seu rosto reconhecido mostra; deitado ou outro rosto esconde.','hidden-state');
     updateReadouts([]);
   }
 
@@ -1375,7 +1486,7 @@
     other:{faces:[{cx:.5,cy:.5,w:.38,yaw:0,identity:'other'}],left:'50%',second:false,filter:'hue-rotate(150deg)',
       caption:'Simulado: outro rosto de frente, no centro'},
     side:{faces:[{cx:.79,cy:.5,w:.36,yaw:.24,identity:'his'}],left:'79%',second:false,filter:'',
-      caption:'Simulado: seu rosto virado e fora do centro'},
+      caption:'Simulado: seu rosto virado — virar o rosto não esconde'},
     second:{faces:[{cx:.4,cy:.5,w:.36,yaw:0,identity:'his'},{cx:.76,cy:.5,w:.3,yaw:0,identity:'other'}],
       left:'40%',second:true,filter:'',caption:'Simulado: você e um segundo rosto do lado'},
     none:{faces:[],left:'50%',second:false,filter:'',caption:'Simulado: nenhum rosto na câmera'}
@@ -1399,9 +1510,28 @@
   }
 
   /* ---------- botões e início ---------- */
-  btnStart.addEventListener('click',function(){ startCamera(); });
+  btnStart.addEventListener('click',function(){ requestOrientationPermission(); startCamera(); });
   btnStop.addEventListener('click',function(){ stopCamera(); });
-  btnSync.addEventListener('click',function(){ startEnroll(); });
+  btnSync.addEventListener('click',function(){
+    requestOrientationPermission();
+    if(!enrollActive) userCancelledEnroll=false;
+    startEnroll();
+  });
+  tiltBtns.forEach(function(b){
+    b.addEventListener('click',function(){
+      tiltOverride=(b.getAttribute('data-tilt')==='tilted');
+      onTiltChanged();
+      if(mode==='idle'){
+        lastStatusKey='';
+        setStatus('tilt-test-'+(tiltOverride?'tilted':'straight'),
+          tiltOverride?'Celular deitado (teste) — anti-espião ativo':'Celular reto (teste)',
+          tiltOverride?'Assim, quem está do lado não vê. Liga a câmera ou testa simulado: mesmo reconhecendo seu rosto, fica escondido.'
+                      :'Celular reto: mostra quando reconhecer seu rosto. Liga a câmera ou testa simulado aqui embaixo.',
+          'hidden-state');
+        setSecret(false, tiltOverride?'Celular deitado — anti-espião ativo':'Ligue a câmera pra liberar');
+      }
+    });
+  });
   btnCapture.addEventListener('click',function(){
     if(!enrollActive) return;
     if(lastFaces.length!==1){
@@ -1421,11 +1551,12 @@
       return;
     }
     clearTimeout(deleteTimer);
-    enrolled=null; smoothIdDist=null;
+    enrolled=null; smoothIdDist=null; userCancelledEnroll=true;
     try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
     updateSyncUI();
     lastStatusKey='';
-    setStatus('deleted','Foto e medida apagadas','Apaguei seu rosto sincronizado deste aparelho. Sem sincronizar, qualquer rosto de frente libera o exemplo.','hidden-state');
+    setPill(pillFace,'Rosto reconhecido: não','warn');
+    setStatus('deleted','Foto e medida apagadas','Apaguei seu rosto sincronizado deste aparelho. O conteúdo fica escondido até sincronizar de novo — na próxima abertura, o cadastro automático de 3 segundos por direção começa sozinho.','hidden-state');
     if(mode==='camera' && lastFaces.length) evaluate(lastFaces,{immediate:true});
     else setSecret(false,'Ligue a câmera pra liberar');
   });
@@ -1436,11 +1567,14 @@
   loadEnrolled();
   updateSyncUI();
   updateReadouts([]);
+  updatePhoneUI();
+  setPill(pillFace,'Rosto reconhecido: não','warn');
+  window.addEventListener('deviceorientation', onOrientation);
   setSecret(false, enrolled?'Ligue a câmera pra liberar':'Ligue a câmera pra liberar');
   if(enrolled){
     lastStatusKey='';
     setStatus('welcome-enrolled','Seu rosto já está sincronizado',
-      'Liga a câmera: o segredo só abre pro seu rosto, de frente e no centro. Outro rosto ou alguém do lado esconde na hora.','hidden-state');
+      'Não precisa cadastrar de novo. Liga a câmera: celular reto + seu rosto reconhecido mostra; deitou o celular pro lado, ou apareceu outro rosto, esconde na hora.','hidden-state');
   }
   var autoPermissionTried=false;
   (function autoAskPermission(){
