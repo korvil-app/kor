@@ -1,0 +1,1472 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Tela de Privacidade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#e9f2f7; --panel:#ffffff; --panel2:#dcebf3; --ink:#071824; --muted:#3d5a6b;
+    --line:#b9d2df; --accent:#0077a8; --accent-ink:#ffffff; --good:#087a4d; --warn:#9a5a00;
+    --warn-bg:#fff3d6; --phone:#0a1a26; --screen:#f4fbff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#020b12; --panel:#06202f; --panel2:#0a2a3d; --ink:#e8fbff; --muted:#9fc6d8;
+      --line:#16455e; --accent:#00c2f0; --accent-ink:#02131c; --good:#3ddc97; --warn:#ffc24d;
+      --warn-bg:#2a2007; --phone:#000000; --screen:#eaf7ff;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none !important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Archivo",system-ui,sans-serif; font-size:18px; line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  main{max-width:980px;margin:0 auto;padding:28px 18px 64px}
+  h1{font-size:clamp(34px,8vw,58px);line-height:1.05;margin:10px 0 14px;font-weight:900;letter-spacing:-.02em}
+  h1 .hl{color:var(--accent)}
+  h2{font-size:clamp(26px,6vw,36px);line-height:1.15;margin:0 0 12px;font-weight:900;letter-spacing:-.01em}
+  h3{font-size:21px;margin:0 0 6px;font-weight:800}
+  p{margin:0 0 12px}
+  .lead{font-size:clamp(19px,4.6vw,23px);color:var(--muted);max-width:42ch}
+  .lead strong{color:var(--ink)}
+  .tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:700;
+    border:2px solid var(--accent);color:var(--accent);border-radius:999px;padding:6px 14px}
+  section{margin-top:52px}
+  .sub{color:var(--muted);max-width:62ch}
+
+  /* ---------- demonstração ---------- */
+  .demo{background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:22px 18px 26px;margin-top:28px}
+  .stage{perspective:900px;display:flex;justify-content:center;padding:18px 0 8px;overflow:hidden}
+  .phone{
+    width:min(270px,74vw); aspect-ratio:9/18.5; background:var(--phone);
+    border-radius:38px; padding:12px; position:relative;
+    border:3px solid var(--line);
+    transition:transform .35s ease;
+    transform-style:preserve-3d; will-change:transform;
+  }
+  .screen{background:var(--screen);border-radius:28px;height:100%;overflow:hidden;position:relative;color:#0a2436}
+  .notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:84px;height:20px;background:var(--phone);border-radius:999px;z-index:3}
+  .chat{padding:44px 16px 16px;display:flex;flex-direction:column;gap:10px;height:100%}
+  .chat .who{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px}
+  .avatar{width:36px;height:36px;border-radius:50%;background:#0077a8;color:#fff;display:grid;place-items:center;flex:0 0 auto}
+  .avatar svg{width:18px;height:18px}
+  .bubble{max-width:86%;padding:10px 13px;border-radius:16px;font-size:15.5px;line-height:1.4}
+  .bubble.them{background:#dcebf3;border-bottom-left-radius:4px;align-self:flex-start}
+  .bubble.me{background:#00a8d8;color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+  .secret{margin-top:auto;background:#071824;color:#aee9ff;border-radius:16px;padding:13px 15px;font-size:15px}
+  .secret b{display:block;color:#fff;font-family:"IBM Plex Mono",monospace;font-size:19px;letter-spacing:.14em;margin-top:2px}
+  .veil{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:2;
+    background-image:repeating-linear-gradient(90deg, rgba(0,0,0,1) 0 3px, rgba(10,30,45,1) 3px 5px)}
+  .verdict{text-align:center;min-height:64px;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:6px 4px 2px}
+  .verdict .big{font-size:clamp(21px,5.4vw,27px);font-weight:900;line-height:1.2}
+  .verdict .small{color:var(--muted);font-size:16px}
+  .angle-read{font-family:"IBM Plex Mono",monospace;font-weight:700;color:var(--accent);font-size:15px;text-align:center}
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+  button{
+    font:inherit;font-weight:800;font-size:17px;cursor:pointer;border-radius:16px;
+    min-height:56px;padding:14px 20px;border:2px solid var(--accent);
+    background:var(--panel2);color:var(--ink);flex:1 1 140px;max-width:280px;
+  }
+  button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+  button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  .slider-wrap{margin:20px 4px 0}
+  .slider-labels{display:flex;justify-content:space-between;font-size:14.5px;font-weight:700;color:var(--muted);margin-bottom:4px}
+  input[type="range"]{width:100%;height:48px;margin:0;accent-color:var(--accent);cursor:pointer;background:transparent}
+  input[type="range"]::-webkit-slider-runnable-track{height:10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
+  input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;border-radius:50%;background:var(--accent);border:3px solid var(--panel);margin-top:-15px}
+  input[type="range"]::-moz-range-track{height:10px;border-radius:999px;background:var(--panel2)}
+  input[type="range"]::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:var(--accent);border:3px solid var(--panel)}
+  .mode-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+  .mode-row button{flex:1 1 160px}
+
+  /* ---------- exemplo com câmera / rosto ---------- */
+  .face-section{margin-top:30px}
+  .face-panel{background:var(--panel);border:2px solid var(--accent);border-radius:24px;padding:22px 18px 26px;margin-top:18px}
+  .face-steps{margin:14px 0 0;padding-left:24px;color:var(--muted)}
+  .face-steps li{margin-bottom:6px}
+  .face-steps li::marker{font-weight:900;color:var(--accent)}
+  .face-steps strong{color:var(--ink)}
+  .cam-btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  #btnCamStart{flex:1 1 100%;max-width:none;background:var(--accent);color:var(--accent-ink);font-size:25px;padding:26px 20px;min-height:88px}
+  #btnCamStop{flex:1 1 100%;max-width:none;display:none}
+  .face-status{text-align:center;padding:16px 4px 4px;min-height:78px}
+  .face-status .big{font-size:clamp(22px,5.6vw,29px);font-weight:900;line-height:1.2}
+  .face-status .big.showing{color:var(--good)}
+  .face-status .big.hidden-state{color:var(--warn)}
+  .face-status .small{color:var(--muted);font-size:16px;margin-top:2px}
+  .face-grid{display:grid;gap:16px;margin-top:14px}
+  @media(min-width:760px){.face-grid{grid-template-columns:1fr 1fr;align-items:start}}
+  .cam-wrap{position:relative;aspect-ratio:4/3;background:#02131c;border:2px solid var(--line);border-radius:20px;overflow:hidden}
+  .cam-wrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:none}
+  .cam-wrap canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+  .cam-guide{position:absolute;left:50%;top:50%;width:48%;height:66%;transform:translate(-50%,-50%);
+    border:3px dashed rgba(255,255,255,.55);border-radius:50%;z-index:2;pointer-events:none;transition:border-color .2s ease}
+  .cam-guide.good{border-color:#3ddc97;border-style:solid}
+  .cam-guide.bad{border-color:#ffc24d}
+  .cam-guide span{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);white-space:nowrap;
+    font-size:13.5px;font-weight:800;color:#e8fbff;text-shadow:0 1px 6px #000}
+  .sim-stage{position:absolute;inset:0;z-index:1}
+  .sim-caption{position:absolute;left:0;right:0;bottom:10px;text-align:center;color:#9fc6d8;font-size:14.5px;font-weight:700;padding:0 12px}
+  .sim-face{position:absolute;top:46%;width:31%;max-width:150px;transform:translate(-50%,-50%);transition:left .45s ease,opacity .3s ease}
+  .sim-face svg{width:100%;height:auto;display:block}
+  .dir-indicator{display:flex;gap:8px;margin-top:10px}
+  .dir-indicator div{flex:1;text-align:center;font-weight:800;font-size:15px;padding:11px 4px;border-radius:12px;
+    border:2px solid var(--line);background:var(--panel2);color:var(--muted)}
+  .dir-indicator div.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .secret-panel{position:relative;background:var(--screen);color:#0a2436;border:2px solid var(--line);
+    border-radius:20px;overflow:hidden;min-height:300px}
+  .secret-inner{padding:20px;display:flex;flex-direction:column;gap:10px;min-height:300px;
+    filter:blur(14px) brightness(.55);transition:filter .18s ease}
+  .secret-panel.showing .secret-inner{filter:none}
+  .secret-inner .who{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px}
+  .secret-code{margin-top:auto;background:#071824;color:#aee9ff;border-radius:16px;padding:13px 15px;font-size:15px}
+  .secret-code b{display:block;color:#fff;font-family:"IBM Plex Mono",monospace;font-size:24px;letter-spacing:.3em;margin-top:2px}
+  .secret-veil{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:6px;text-align:center;padding:20px;background:rgba(2,19,28,.72);color:#e8fbff;transition:opacity .18s ease;pointer-events:none}
+  .secret-panel.showing .secret-veil{opacity:0}
+  .secret-veil svg{width:44px;height:44px;color:#ffc24d}
+  .secret-veil .veil-big{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:30px;letter-spacing:.18em}
+  .secret-veil .veil-reason{font-size:16.5px;color:#cfeefb;max-width:30ch}
+  .readouts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  @media(min-width:760px){.readouts{grid-template-columns:repeat(5,1fr)}}
+  .sync-box{margin-top:20px;background:var(--panel2);border:2px solid var(--accent);border-radius:20px;padding:18px}
+  .sync-flex{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  .sync-photo{width:104px;height:104px;object-fit:cover;border-radius:18px;border:3px solid var(--accent);display:none;flex:0 0 auto}
+  .sync-placeholder{width:104px;height:104px;border-radius:18px;border:3px dashed var(--line);display:grid;place-items:center;flex:0 0 auto;background:var(--panel)}
+  .sync-placeholder svg{width:62px;height:72px}
+  .sync-text{flex:1 1 260px;min-width:0}
+  .sync-text h3{margin-bottom:4px}
+  .sync-text p{color:var(--muted);margin:0}
+  .sync-text p strong{color:var(--ink)}
+  .sync-status{font-weight:800;color:var(--ink) !important;margin-top:6px !important}
+  .sync-btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  #btnSync{flex:1 1 240px;max-width:none;background:var(--accent);color:var(--accent-ink);font-size:19px;min-height:62px}
+  #btnDeleteSync{flex:1 1 160px;max-width:none;border-color:var(--warn);color:var(--warn);display:none}
+  .enroll-overlay{display:none;padding:14px;margin-bottom:10px;border:2px solid var(--accent);border-radius:16px;
+    background:#02131c;color:#e8fbff;text-align:center}
+  .enroll-overlay .e-quality{font-family:"IBM Plex Mono",monospace;font-size:13.5px;font-weight:700;color:#7fe3ff;margin-top:8px}
+  .enroll-overlay .e-step{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:700;color:#7fe3ff;letter-spacing:.05em}
+  .enroll-overlay .e-inst{font-size:clamp(20px,5.4vw,26px);font-weight:900;line-height:1.15;margin-top:2px}
+  .enroll-overlay .e-hint{font-size:15px;color:#cfeefb;margin-top:2px}
+  .hold-bar{height:10px;border-radius:999px;background:rgba(255,255,255,.22);margin-top:10px;overflow:hidden}
+  .hold-bar div{height:100%;width:0;background:#3ddc97;border-radius:999px;transition:width .12s linear}
+  .enroll-steps{display:none;list-style:none;margin:16px 0 0;padding:0;grid-template-columns:1fr 1fr;gap:8px}
+  @media(min-width:640px){.enroll-steps{grid-template-columns:repeat(3,1fr)}}
+  .enroll-steps li{border:2px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:800;font-size:15px;color:var(--muted);background:var(--panel)}
+  .enroll-steps li.current{border-color:var(--accent);color:var(--ink)}
+  .enroll-steps li.done{border-color:var(--good);color:var(--good)}
+  .quality{display:none;margin-top:16px;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px 16px}
+  .quality h4{margin:0 0 10px;font-size:16px}
+  .q-row{display:grid;grid-template-columns:92px 1fr 48px;align-items:center;gap:10px;margin-bottom:8px;font-size:14.5px;font-weight:700}
+  .q-row:last-child{margin-bottom:0}
+  .q-track{height:12px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);overflow:hidden}
+  .q-fill{height:100%;width:0;background:var(--warn);border-radius:999px;transition:width .25s ease}
+  .q-fill.good{background:var(--good)}
+  .q-val{font-family:"IBM Plex Mono",monospace;text-align:right}
+  #btnCaptureNow{display:none;flex:1 1 200px;max-width:none}
+  .sync-gallery{display:none;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+  @media(min-width:640px){.sync-gallery{grid-template-columns:repeat(6,1fr)}}
+  .sync-gallery figure{margin:0;text-align:center}
+  .sync-gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;border:2px solid var(--good);display:block}
+  .sync-gallery figcaption{font-size:13.5px;font-weight:800;color:var(--good);margin-top:4px}
+  .readout{background:var(--panel2);border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+  .readout .r-label{font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .readout .r-value{font-weight:900;font-size:18px;line-height:1.3}
+  .sim-label{margin:22px 0 0;font-weight:800}
+  .sim-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+  .sim-row button{flex:1 1 150px;max-width:none;font-size:15.5px;min-height:52px;padding:12px 10px}
+  .face-note{margin-top:20px}
+
+  /* ---------- como funciona ---------- */
+  .steps{display:grid;gap:14px;margin-top:20px}
+  @media(min-width:720px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:20px}
+  .step .num{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:15px;color:var(--accent-ink);
+    background:var(--accent);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;margin-bottom:12px}
+  .step p{color:var(--muted);margin:0}
+  .diagram{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:18px;margin-top:14px}
+  .diagram svg{width:100%;height:auto;display:block}
+  .diagram figcaption{color:var(--muted);font-size:15.5px;margin-top:10px;text-align:center}
+  figure{margin:0}
+
+  /* ---------- tipos / interno ---------- */
+  .cards{display:grid;gap:14px;margin-top:20px}
+  @media(min-width:720px){.cards{grid-template-columns:repeat(3,1fr)} .cards.two{grid-template-columns:1fr 1fr}}
+  .card{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column}
+  .card .kind{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+  .card p{color:var(--muted)}
+  .card ul{margin:4px 0 0;padding-left:20px;color:var(--muted)}
+  .card li{margin-bottom:6px}
+  .card .foot{margin-top:auto;padding-top:14px;font-weight:800}
+  .alert{background:var(--warn-bg);border:2px solid var(--warn);border-radius:20px;padding:20px;margin-top:16px}
+  .alert h3{color:var(--warn)}
+  .alert p{margin:0}
+
+  /* ---------- vantagens e limites ---------- */
+  .cols{display:grid;gap:14px;margin-top:20px}
+  @media(min-width:720px){.cols{grid-template-columns:1fr 1fr}}
+  .col{border-radius:20px;padding:20px;border:2px solid var(--line);background:var(--panel)}
+  .col.good h3{color:var(--good)} .col.bad h3{color:var(--warn)}
+  .col ul{margin:8px 0 0;padding:0;list-style:none}
+  .col li{padding:9px 0 9px 34px;position:relative;border-top:1px solid var(--line)}
+  .col li:first-child{border-top:0}
+  .col li::before{position:absolute;left:2px;top:8px;font-weight:900}
+  .col.good li::before{content:"✓";color:var(--good)}
+  .col.bad li::before{content:"!";color:var(--warn)}
+
+  .final{background:var(--panel2);border:2px solid var(--accent);border-radius:24px;padding:24px 20px;margin-top:52px}
+  .final ol{margin:10px 0 0;padding-left:24px}
+  .final li{margin-bottom:10px}
+  .final li::marker{font-weight:900;color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+
+  <span class="tag">PERGUNTA RESPONDIDA</span>
+  <h1>Chama <span class="hl">película de privacidade</span></h1>
+  <p class="lead">Também chamam de <strong>película anti-espião</strong>. Em inglês: <strong>privacy filter</strong>.
+  É a tela de segredo: <strong>você, de frente, vê normal. Quem está do lado vê a tela escura.</strong></p>
+
+  <!-- EXEMPLO COM CÂMERA: SEGREDO PELO ROSTO -->
+  <section class="face-section">
+    <h2>Exemplo funcionando: segredo pelo seu rosto</h2>
+    <p class="sub">Sem película e <strong>sem virar o celular pra lado nenhum</strong>. O celular fica parado,
+    a câmera frontal fica <strong>sempre reconhecendo o rosto e a direção dele</strong> — e, depois de sincronizar o seu rosto,
+    o conteúdo secreto só aparece pra <strong>você, de frente e no centro</strong>.</p>
+
+    <div class="face-panel">
+      <ol class="face-steps">
+        <li>Ao abrir, ela <strong>já pede a permissão sozinha: câmera e microfone juntos, uma vez só</strong>. Toca em <strong>Permitir</strong> uma vez — depois fica salvo e liga sozinho, sem pedir de novo. Se o navegador exigir um toque, é só tocar no botão grande <strong>“Permitir câmera e microfone”</strong>.</li>
+        <li>Toca em <strong>“Sincronizar meu rosto”</strong> aqui embaixo e segue o cadastro guiado: frente, esquerda, direita, cima, baixo e os olhos de perto. Fica salvo <strong>só neste aparelho</strong>, pra reconhecer você nas próximas vezes.</li>
+        <li>Deixa o <strong>celular parado</strong> e o rosto no centro, dentro do círculo.</li>
+        <li>Testa: <strong>sai do centro, vira o rosto, chama outra pessoa pra frente ou alguém aparece do lado</strong> — esconde na hora. Volta você, de frente, mostra de novo.</li>
+      </ol>
+
+      <div class="cam-btn-row">
+        <button type="button" id="btnCamStart">Permitir câmera e microfone</button>
+        <button type="button" id="btnCamStop">Parar câmera</button>
+      </div>
+
+      <div class="face-status" aria-live="polite">
+        <div class="big hidden-state" id="faceStatusBig">Escondido — esperando seu rosto</div>
+        <div class="small" id="faceStatusSmall">Liga a câmera e fica de frente, no centro, pra liberar o exemplo.</div>
+      </div>
+
+      <div class="face-grid">
+        <div>
+          <div class="enroll-overlay" id="enrollOverlay">
+            <div class="e-step" id="enrollStepLabel">PASSO 1 DE 6 — FRENTE</div>
+            <div class="e-inst" id="enrollInst">Olha de frente pra câmera</div>
+            <div class="e-hint" id="enrollHint">Rosto no centro, dentro do círculo. Segura assim…</div>
+            <div class="hold-bar"><div id="holdFill"></div></div>
+            <div class="e-quality" id="enrollQuality">Precisão da captura: —</div>
+          </div>
+          <div class="cam-wrap">
+            <video id="camVideo" autoplay playsinline muted></video>
+            <div class="sim-stage" id="simStage">
+              <div class="sim-face" id="simFace1" style="left:50%;opacity:.45">
+                <svg viewBox="0 0 120 140" aria-hidden="true"><ellipse cx="60" cy="66" rx="46" ry="56" fill="none" stroke="#00c2f0" stroke-width="4" stroke-dasharray="8 7"/><circle cx="43" cy="58" r="5" fill="#00c2f0"/><circle cx="77" cy="58" r="5" fill="#00c2f0"/><path d="M44 92 Q60 104 76 92" fill="none" stroke="#00c2f0" stroke-width="4" stroke-linecap="round"/></svg>
+              </div>
+              <div class="sim-face" id="simFace2" style="left:80%;opacity:0">
+                <svg viewBox="0 0 120 140" aria-hidden="true"><ellipse cx="60" cy="66" rx="46" ry="56" fill="none" stroke="#ffc24d" stroke-width="4"/><circle cx="43" cy="58" r="5" fill="#ffc24d"/><circle cx="77" cy="58" r="5" fill="#ffc24d"/><path d="M44 92 Q60 104 76 92" fill="none" stroke="#ffc24d" stroke-width="4" stroke-linecap="round"/></svg>
+              </div>
+              <div class="sim-caption" id="simCaption">Sua câmera aparece aqui</div>
+            </div>
+            <div class="cam-guide" id="camGuide"><span>rosto aqui no centro</span></div>
+            <canvas id="camCanvas"></canvas>
+          </div>
+          <div class="dir-indicator" aria-hidden="true">
+            <div id="dirLeft">← esquerda</div>
+            <div id="dirCenter">centro</div>
+            <div id="dirRight">direita →</div>
+          </div>
+        </div>
+
+        <div class="secret-panel" id="secretPanel" aria-label="Conteúdo secreto de exemplo">
+          <div class="secret-inner" id="secretInner">
+            <div class="who">
+              <span class="avatar" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+              </span>
+              Conversa privada (exemplo)
+            </div>
+            <div class="bubble them">Oi! Isso aqui só você pode ler.</div>
+            <div class="bubble me">Estou de frente, só eu vendo.</div>
+            <div class="bubble them">Se alguém aparecer do lado, some na hora.</div>
+            <div class="secret-code">Código secreto (exemplo)<b>4 8 2 9</b></div>
+          </div>
+          <div class="secret-veil">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            <div class="veil-big">ESCONDIDO</div>
+            <div class="veil-reason" id="veilReason">Ligue a câmera pra liberar</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="readouts">
+        <div class="readout"><div class="r-label">Posição do rosto</div><div class="r-value" id="readPos">—</div></div>
+        <div class="readout"><div class="r-label">Rosto virado</div><div class="r-value" id="readTurn">—</div></div>
+        <div class="readout"><div class="r-label">Distância</div><div class="r-value" id="readDist">—</div></div>
+        <div class="readout"><div class="r-label">Rostos na câmera</div><div class="r-value" id="readCount">—</div></div>
+        <div class="readout"><div class="r-label">É o seu rosto?</div><div class="r-value" id="readId">—</div></div>
+      </div>
+
+      <div class="sync-box">
+        <div class="sync-flex">
+          <img class="sync-photo" id="syncPhoto" alt="Foto do seu rosto sincronizado neste aparelho">
+          <div class="sync-placeholder" id="syncPlaceholder" aria-hidden="true">
+            <svg viewBox="0 0 120 140"><ellipse cx="60" cy="66" rx="46" ry="56" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="8 7" opacity=".55"/><circle cx="43" cy="58" r="5" fill="currentColor" opacity=".55"/><circle cx="77" cy="58" r="5" fill="currentColor" opacity=".55"/><path d="M44 92 Q60 104 76 92" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".55"/></svg>
+          </div>
+          <div class="sync-text">
+            <h3>Seu rosto sincronizado</h3>
+            <p>É um cadastro guiado, igual criar conta: ele captura seu rosto de <strong>todos os lados</strong> —
+            frente, esquerda, direita, cima e baixo — e depois <strong>escaneia os dois olhos de perto</strong>,
+            conferindo cada captura antes de aceitar. O conjunto fica salvo <strong>só neste aparelho</strong>,
+            pra identificar que é você nas próximas vezes. Foto e medidas <strong>não saem do aparelho</strong>.</p>
+            <p class="sync-status" id="syncStatus">Ainda não sincronizado: por enquanto, qualquer rosto de frente libera o exemplo.</p>
+          </div>
+        </div>
+        <ol class="enroll-steps" id="enrollSteps">
+          <li data-step="frente">1 · Frente</li>
+          <li data-step="esquerda">2 · Esquerda</li>
+          <li data-step="direita">3 · Direita</li>
+          <li data-step="cima">4 · Cima</li>
+          <li data-step="baixo">5 · Baixo</li>
+          <li data-step="olhos">6 · Olhos de perto</li>
+        </ol>
+        <div class="quality" id="qualityBox">
+          <h4>Precisão da captura</h4>
+          <div class="q-row"><span>Luz</span><div class="q-track"><div class="q-fill" id="qLightFill"></div></div><span class="q-val" id="qLightVal">—</span></div>
+          <div class="q-row"><span>Foco</span><div class="q-track"><div class="q-fill" id="qFocusFill"></div></div><span class="q-val" id="qFocusVal">—</span></div>
+          <div class="q-row"><span>Distância</span><div class="q-track"><div class="q-fill" id="qDistFill"></div></div><span class="q-val" id="qDistVal">—</span></div>
+          <div class="q-row"><span>Geral</span><div class="q-track"><div class="q-fill" id="qAllFill"></div></div><span class="q-val" id="qAllVal">—</span></div>
+        </div>
+        <div class="sync-gallery" id="syncGallery"></div>
+        <div class="sync-btn-row">
+          <button type="button" id="btnSync">Sincronizar meu rosto</button>
+          <button type="button" id="btnCaptureNow">Capturar agora</button>
+          <button type="button" id="btnDeleteSync">Apagar foto salva</button>
+        </div>
+      </div>
+
+      <p class="sim-label">Sem câmera ou ela bloqueou? Testa simulado, sem câmera:</p>
+      <div class="sim-row" role="group" aria-label="Teste simulado sem câmera">
+        <button type="button" data-sim="center" aria-pressed="false">Seu rosto no centro</button>
+        <button type="button" data-sim="other" aria-pressed="false">Outro rosto de frente</button>
+        <button type="button" data-sim="side" aria-pressed="false">Seu rosto virado / do lado</button>
+        <button type="button" data-sim="second" aria-pressed="false">Segundo rosto do lado</button>
+        <button type="button" data-sim="none" aria-pressed="false">Sem rosto</button>
+      </div>
+
+      <div class="alert face-note">
+        <h3>Importante: reconhecimento aproximado, foto só no seu aparelho</h3>
+        <p>Depois de sincronizar, ele compara o rosto da câmera com a <strong>medida do seu rosto</strong> e só libera se parecer você, de frente.
+        Mas é um reconhecimento <strong>aproximado, feito na página</strong>: <strong>não é igual ao desbloqueio facial do celular</strong>.
+        Uma pessoa parecida — ou uma foto sua na frente da câmera — pode enganar. Não usa isso pra guardar senha de verdade.
+        A câmera comum do celular lê rosto e olhos com boa precisão <strong>pra este teste</strong>, mas <strong>não é scanner de íris profissional com infravermelho</strong> — no escuro, ela não enxerga igual.</p>
+        <p style="margin-top:10px">Sua foto e a medida ficam salvas <strong>só neste aparelho, neste navegador</strong> e não são enviadas pra lugar nenhum.
+        Se limpar os dados do navegador ou trocar de aparelho, apaga junto — aí é só sincronizar de novo. Quer trocar a foto? Toca em <strong>Refazer</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMONSTRAÇÃO -->
+  <div class="demo" aria-label="Demonstração interativa">
+    <div class="stage">
+      <div class="phone" id="phone">
+        <div class="screen">
+          <div class="notch"></div>
+          <div class="chat" id="chatContent">
+            <div class="who">
+              <span class="avatar" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+              </span>
+              Conversa privada
+            </div>
+            <div class="bubble them">Oi! Isso aqui é segredo, tá?</div>
+            <div class="bubble me">Tá. Só eu estou lendo.</div>
+            <div class="bubble them">Quem estiver do seu lado não consegue ver nada.</div>
+            <div class="secret">Código secreto (exemplo)<b>• • • • • •</b></div>
+          </div>
+          <div class="veil" id="veil"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="verdict" aria-live="polite">
+      <div class="big" id="verdictBig">De frente: você vê tudo</div>
+      <div class="small" id="verdictSmall">A tela aparece normal pra quem está bem na frente dela.</div>
+    </div>
+    <div class="angle-read" id="angleRead">ângulo: 0° (de frente)</div>
+
+    <div class="btn-row" role="group" aria-label="Posição de quem olha">
+      <button type="button" id="btnLeft" aria-pressed="false">← Do lado esquerdo</button>
+      <button type="button" id="btnFront" aria-pressed="true">De frente</button>
+      <button type="button" id="btnRight" aria-pressed="false">Do lado direito →</button>
+    </div>
+
+    <div class="slider-wrap">
+      <div class="slider-labels"><span>← bem do lado</span><span>de frente</span><span>bem do lado →</span></div>
+      <input type="range" id="angle" min="-60" max="60" step="1" value="0"
+             aria-label="Ângulo de quem está olhando para a tela">
+    </div>
+
+    <div class="mode-row" role="group" aria-label="Com ou sem película">
+      <button type="button" id="btnWith" aria-pressed="true">Com película anti-espião</button>
+      <button type="button" id="btnWithout" aria-pressed="false">Sem película (tela normal)</button>
+    </div>
+  </div>
+
+  <!-- COMO FUNCIONA -->
+  <section>
+    <h2>Como funciona?</h2>
+    <p class="sub">Dentro da película tem milhares de <strong>micro-persianas</strong> — igual persiana de janela, só que minúscula.
+    Elas deixam a luz sair só pra frente e bloqueiam a luz que iria pros lados.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 640 250" role="img" aria-label="Desenho: a luz da tela sai só para a frente; para os lados, as micro-persianas bloqueiam e a tela fica escura">
+        <!-- tela -->
+        <rect x="250" y="196" width="140" height="16" rx="4" fill="#0077a8"/>
+        <text x="320" y="236" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">TELA DO CELULAR</text>
+        <!-- persianas -->
+        <g fill="#071824" opacity="0.85">
+          <rect x="258" y="168" width="5" height="24"/><rect x="276" y="168" width="5" height="24"/>
+          <rect x="294" y="168" width="5" height="24"/><rect x="312" y="168" width="5" height="24"/>
+          <rect x="330" y="168" width="5" height="24"/><rect x="348" y="168" width="5" height="24"/>
+          <rect x="366" y="168" width="5" height="24"/>
+        </g>
+        <text x="320" y="158" text-anchor="middle" font-size="14" fill="currentColor">micro-persianas</text>
+        <!-- luz pra frente -->
+        <g stroke="#00a8d8" stroke-width="5" stroke-linecap="round">
+          <line x1="285" y1="160" x2="285" y2="66"/><line x1="320" y1="160" x2="320" y2="52"/><line x1="355" y1="160" x2="355" y2="66"/>
+        </g>
+        <g fill="#00a8d8">
+          <path d="M285 48 l-9 18 h18 z"/><path d="M320 34 l-9 18 h18 z"/><path d="M355 48 l-9 18 h18 z"/>
+        </g>
+        <text x="320" y="24" text-anchor="middle" font-size="17" font-weight="800" fill="#00a8d8">VOCÊ VÊ NORMAL</text>
+        <!-- luz pros lados bloqueada -->
+        <g stroke="#c0392b" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10">
+          <line x1="252" y1="180" x2="130" y2="110"/><line x1="388" y1="180" x2="510" y2="110"/>
+        </g>
+        <g stroke="#c0392b" stroke-width="5" stroke-linecap="round">
+          <line x1="106" y1="86" x2="132" y2="112"/><line x1="132" y1="86" x2="106" y2="112"/>
+          <line x1="508" y1="86" x2="534" y2="112"/><line x1="534" y1="86" x2="508" y2="112"/>
+        </g>
+        <text x="128" y="140" text-anchor="middle" font-size="15" font-weight="800" fill="#c0392b">DO LADO: ESCURO</text>
+        <text x="512" y="140" text-anchor="middle" font-size="15" font-weight="800" fill="#c0392b">DO LADO: ESCURO</text>
+      </svg>
+      <figcaption>A luz só sai pra frente. Pros lados, as micro-persianas tampam — por isso escurece.</figcaption>
+    </figure>
+
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>De frente</h3><p>Você olha reto pra tela e vê tudo normal, como sempre.</p></div>
+      <div class="step"><div class="num">2</div><h3>Um pouco do lado</h3><p>A tela começa a escurecer. Dá pra notar que tem algo, mas não dá pra ler.</p></div>
+      <div class="step"><div class="num">3</div><h3>Bem do lado</h3><p>Fica quase preta. Quem está do lado não lê mensagem, senha nem saldo.</p></div>
+    </div>
+  </section>
+
+  <!-- TIPOS -->
+  <section>
+    <h2>Os 3 tipos que existem</h2>
+    <div class="cards">
+      <article class="card">
+        <div class="kind">Tipo 1 · o mais comum</div>
+        <h3>Película anti-espião colada</h3>
+        <p>É uma película que você cola por cima da tela, igual película de vidro comum. Já tem as micro-persianas dentro dela.</p>
+        <ul>
+          <li>Serve em quase qualquer celular</li>
+          <li>É a opção mais barata</li>
+          <li>Fica sempre ativa, não desliga</li>
+        </ul>
+        <p class="foot">Pra usar hoje: é essa.</p>
+      </article>
+      <article class="card">
+        <div class="kind">Tipo 2 · de fábrica</div>
+        <h3>Tela de privacidade embutida</h3>
+        <p>Alguns aparelhos já nascem com a privacidade dentro da própria tela. Dá pra <strong>ligar e desligar</strong> quando quiser.</p>
+        <ul>
+          <li>Exemplo: <strong>HP Sure View</strong>, em alguns notebooks da HP</li>
+          <li>Desligado: tela normal pra todo mundo</li>
+          <li>Ligado: só quem está de frente vê</li>
+        </ul>
+        <p class="foot">Só em aparelho que já vem assim.</p>
+      </article>
+      <article class="card">
+        <div class="kind">Tipo 3 · com botão</div>
+        <h3>Vidro que muda com botão</h3>
+        <p>Um vidro/película especial que muda de transparente pra “só de frente” apertando um botão ou ligando uma chavinha. Em inglês: <strong>switchable privacy</strong>.</p>
+        <ul>
+          <li>Você escolhe a hora de esconder</li>
+          <li>É mais raro e mais caro</li>
+          <li>Aparece mais em vidros e telas especiais</li>
+        </ul>
+        <p class="foot">Existe, mas não é o comum no celular.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- INTERNO, SEM PELÍCULA -->
+  <section>
+    <h2>Dá pra criar interno, sem película física?</h2>
+    <p class="sub">Dá, de dois jeitos. Mas cada um tem um limite importante:</p>
+    <div class="cards two">
+      <article class="card">
+        <div class="kind">Jeito 1 · dentro da tela</div>
+        <h3>Camada de privacidade interna</h3>
+        <p>As micro-persianas (ou uma luz de fundo direcional) ficam <strong>dentro da própria tela</strong>, de fábrica. Liga e desliga por botão ou no sistema.</p>
+        <ul>
+          <li>Esconde de verdade, igual à película</li>
+          <li><strong>Mas só funciona se o aparelho já nascer com isso</strong></li>
+          <li>Não dá pra instalar depois num celular comum</li>
+        </ul>
+        <p class="foot">É o Tipo 2, de fábrica.</p>
+      </article>
+      <article class="card">
+        <div class="kind">Jeito 2 · programa inteligente</div>
+        <h3>Software que reconhece o dono</h3>
+        <p>A <strong>câmera frontal reconhece o seu rosto</strong>. Se aparecer outra pessoa do lado — ou se o seu rosto sair da frente — o programa age na hora:</p>
+        <ul>
+          <li>Borra ou esconde o conteúdo</li>
+          <li>Escurece as bordas da tela</li>
+          <li>Esconde as notificações</li>
+          <li>Funciona em qualquer celular, sem peça nova</li>
+        </ul>
+        <p class="foot">Dá pra criar como programa.</p>
+      </article>
+    </div>
+    <div class="alert">
+      <h3>Mas atenção: software sozinho não deixa a tela invisível de lado</h3>
+      <p>Numa tela comum, a luz sai igual pra todos os lados. O programa <strong>não muda o ângulo da luz</strong> — ele só borra depois que percebe alguém.
+      Então, quem olhar rápido ainda pode ver alguma coisa <strong>antes</strong> de borrar.
+      Pra esconder de verdade, na hora, precisa da película ou da camada interna na tela.</p>
+    </div>
+  </section>
+
+  <!-- VANTAGENS E LIMITES -->
+  <section>
+    <h2>Vantagens e limites, sem exagero</h2>
+    <div class="cols">
+      <div class="col good">
+        <h3>O que ela faz bem</h3>
+        <ul>
+          <li>Quem está do lado não lê suas mensagens</li>
+          <li>Protege senha, saldo e código no ônibus, na fila, no trabalho</li>
+          <li>A película colada é barata e fácil de achar</li>
+          <li>Não precisa de bateria nem de programa</li>
+        </ul>
+      </div>
+      <div class="col bad">
+        <h3>Os limites honestos</h3>
+        <ul>
+          <li>Escurece um pouco o brilho, mesmo pra você</li>
+          <li>Quem estiver <strong>bem atrás de você</strong>, olhando reto, ainda pode ver</li>
+          <li>Não é invisível de verdade — de lado fica escura, não some</li>
+          <li>Em alguns ângulos, ainda dá pra notar vultos e cores</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESUMO -->
+  <div class="final">
+    <h2>Resumindo: qual escolher?</h2>
+    <ol>
+      <li><strong>Quer agora, no seu celular:</strong> película de privacidade (anti-espião) colada.</li>
+      <li><strong>Quer ligar e desligar:</strong> aparelho que já vem com tela de privacidade de fábrica.</li>
+      <li><strong>Quer sem película nenhuma:</strong> programa com câmera que reconhece você e borra — ajuda muito, mas não esconde na hora igual à película.</li>
+    </ol>
+  </div>
+
+</main>
+
+<script>
+(function(){
+  var phone = document.getElementById('phone');
+  var veil = document.getElementById('veil');
+  var chat = document.getElementById('chatContent');
+  var slider = document.getElementById('angle');
+  var read = document.getElementById('angleRead');
+  var big = document.getElementById('verdictBig');
+  var small = document.getElementById('verdictSmall');
+  var btns = {
+    left: document.getElementById('btnLeft'),
+    front: document.getElementById('btnFront'),
+    right: document.getElementById('btnRight'),
+    withFilm: document.getElementById('btnWith'),
+    without: document.getElementById('btnWithout')
+  };
+  var withFilm = true;
+  var anim = null;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function render(angle){
+    var abs = Math.abs(angle);
+    // Com película: começa a escurecer depois de ~15°, quase preta aos 55°.
+    var dark = withFilm ? Math.min(1, Math.max(0, (abs - 15) / 40)) : 0;
+    veil.style.opacity = (dark * 0.97).toFixed(3);
+    chat.style.filter = 'brightness(' + (1 - dark * 0.55).toFixed(3) + ') blur(' + (dark * 2.5).toFixed(2) + 'px)';
+    phone.style.transform = 'rotateY(' + (angle * 0.55).toFixed(1) + 'deg)';
+
+    var side = angle < -8 ? 'do lado esquerdo' : (angle > 8 ? 'do lado direito' : 'de frente');
+    read.textContent = 'ângulo: ' + Math.round(abs) + '° (' + side + ')';
+
+    if (!withFilm && abs > 15){
+      big.textContent = 'Sem película: do lado, lê tudo';
+      small.textContent = 'Numa tela normal a luz sai pra todos os lados. Quem está do lado lê igual a você.';
+    } else if (abs <= 15){
+      big.textContent = 'De frente: você vê tudo';
+      small.textContent = 'A tela aparece normal pra quem está bem na frente dela.';
+    } else if (abs <= 38){
+      big.textContent = 'Um pouco do lado: já escurece';
+      small.textContent = 'Dá pra notar que a tela está ligada, mas não dá pra ler o que está escrito.';
+    } else {
+      big.textContent = 'Bem do lado: tela quase preta';
+      small.textContent = 'Quem está do lado não lê mensagem, senha nem saldo. Só você, de frente, vê.';
+    }
+
+    btns.left.setAttribute('aria-pressed', angle <= -38 ? 'true' : 'false');
+    btns.front.setAttribute('aria-pressed', abs <= 15 ? 'true' : 'false');
+    btns.right.setAttribute('aria-pressed', angle >= 38 ? 'true' : 'false');
+  }
+
+  function goTo(target){
+    if (anim) cancelAnimationFrame(anim);
+    var start = parseFloat(slider.value);
+    if (reduced || start === target){ slider.value = target; render(target); return; }
+    var t0 = null, dur = 550;
+    function step(t){
+      if (!t0) t0 = t;
+      var k = Math.min(1, (t - t0) / dur);
+      var eased = 1 - Math.pow(1 - k, 3);
+      var v = start + (target - start) * eased;
+      slider.value = v;
+      render(v);
+      if (k < 1) anim = requestAnimationFrame(step);
+    }
+    anim = requestAnimationFrame(step);
+  }
+
+  slider.addEventListener('input', function(){
+    if (anim) cancelAnimationFrame(anim);
+    render(parseFloat(slider.value));
+  });
+  btns.left.addEventListener('click', function(){ goTo(-52); });
+  btns.front.addEventListener('click', function(){ goTo(0); });
+  btns.right.addEventListener('click', function(){ goTo(52); });
+
+  function setMode(film){
+    withFilm = film;
+    btns.withFilm.setAttribute('aria-pressed', film ? 'true' : 'false');
+    btns.without.setAttribute('aria-pressed', film ? 'false' : 'true');
+    render(parseFloat(slider.value));
+  }
+  btns.withFilm.addEventListener('click', function(){ setMode(true); });
+  btns.without.addEventListener('click', function(){ setMode(false); });
+
+  render(0);
+})();
+</script>
+<script>
+(function(){
+  'use strict';
+  var CDN = 'https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619/';
+  var STORAGE_KEY = 'tela-privacidade-rosto-v2';
+  var $ = function(id){ return document.getElementById(id); };
+  var video=$('camVideo'), canvas=$('camCanvas'), ctx=canvas.getContext('2d');
+  var simStage=$('simStage'), simFace1=$('simFace1'), simFace2=$('simFace2'), simCaption=$('simCaption');
+  var guide=$('camGuide'), secretPanel=$('secretPanel'), veilReason=$('veilReason');
+  var statusBig=$('faceStatusBig'), statusSmall=$('faceStatusSmall');
+  var btnStart=$('btnCamStart'), btnStop=$('btnCamStop');
+  var btnSync=$('btnSync'), btnDelete=$('btnDeleteSync'), btnCapture=$('btnCaptureNow');
+  var syncPhoto=$('syncPhoto'), syncPlaceholder=$('syncPlaceholder'), syncStatus=$('syncStatus'), syncGallery=$('syncGallery');
+  var overlay=$('enrollOverlay'), eStep=$('enrollStepLabel'), eInst=$('enrollInst'), eHint=$('enrollHint'), holdFill=$('holdFill'), eQuality=$('enrollQuality');
+  var enrollStepsEl=$('enrollSteps'), qualityBox=$('qualityBox');
+  var reads={pos:$('readPos'),turn:$('readTurn'),dist:$('readDist'),count:$('readCount'),id:$('readId')};
+  var dirs={left:$('dirLeft'),center:$('dirCenter'),right:$('dirRight')};
+  var simBtns=[].slice.call(document.querySelectorAll('[data-sim]'));
+
+  var stream=null, faceMesh=null, running=false, busy=false, rafId=null, lastSend=0, loadPromise=null;
+  var mode='idle'; // idle | camera | sim
+  var stateShown=false, goodSince=0, lastStatusKey='';
+  var smoothIdDist=null, lastFaces=[];
+  var enrolled=null, storageOK=true, deleteArmed=false, deleteTimer=null;
+
+  var STEPS=[
+    {key:'frente', label:'Frente', inst:'Olha de frente pra câmera', hint:'Rosto no centro, dentro do círculo. Segura assim…'},
+    {key:'esquerda', label:'Esquerda', inst:'Vira o rosto pra sua esquerda', hint:'Devagar, sem sair do centro. Segura virado…'},
+    {key:'direita', label:'Direita', inst:'Vira o rosto pra sua direita', hint:'Devagar, sem sair do centro. Segura virado…'},
+    {key:'cima', label:'Cima', inst:'Levanta o rosto, olha pra cima', hint:'Levanta o queixo devagar. Segura assim…'},
+    {key:'baixo', label:'Baixo', inst:'Abaixa o rosto, olha pra baixo', hint:'Abaixa o queixo devagar. Segura assim…'},
+    {key:'olhos', label:'Olhos de perto', inst:'Aproxima o rosto da câmera', hint:'Chega perto até os dois olhos ficarem grandes e nítidos. Segura…'}
+  ];
+  var enrollActive=false, enrollStep=0, captures={}, baseline=null;
+  var holdMs=0, holdSamples=[], lastTickAt=0, enrollLockUntil=0, qualityCooldownUntil=0, lastQualityAt=0, lastQuality=null;
+
+  var FEATURES=[[10,.55],[152,.7],[234,.55],[454,.55],[33,1.2],[133,1.2],[362,1.2],[263,1.2],
+    [159,1],[386,1],[145,1],[374,1],[1,1.25],[4,1.1],[168,1],[61,1.15],[291,1.15],[0,1],[17,1],
+    [70,.8],[300,.8],[105,.8],[334,.8],[172,.6],[397,.6],[58,.55],[288,.55],[205,.7],[425,.7]];
+  var EYE_POINTS=[33,160,158,133,153,144,362,385,387,263,373,380,468,469,470,471,472,473,474,475,476,477];
+
+  function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+  function avgPt(lm,a,b){ return {x:(lm[a].x+lm[b].x)/2, y:(lm[a].y+lm[b].y)/2}; }
+
+  /* ---------- armazenamento só no aparelho ---------- */
+  function testStorage(){
+    try{ localStorage.setItem(STORAGE_KEY+'-teste','1'); localStorage.removeItem(STORAGE_KEY+'-teste'); storageOK=true; }
+    catch(e){ storageOK=false; }
+  }
+  function loadEnrolled(){
+    testStorage();
+    if(!storageOK) return;
+    try{
+      var raw=localStorage.getItem(STORAGE_KEY);
+      if(!raw) return;
+      var obj=JSON.parse(raw);
+      if(obj && obj.identity && obj.identity.length===FEATURES.length*2 && obj.poses && obj.poses.frente && obj.poses.frente.photo){
+        enrolled=obj;
+      }
+    }catch(e){ enrolled=null; }
+  }
+  function saveEnrolled(){
+    if(!storageOK) return false;
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(enrolled)); return true; }
+    catch(e){ storageOK=false; return false; }
+  }
+
+  /* ---------- medida do rosto (descritor geométrico) ---------- */
+  function descriptor(lm){
+    var le=avgPt(lm,33,133), re=avgPt(lm,362,263);
+    var mid={x:(le.x+re.x)/2, y:(le.y+re.y)/2};
+    var dx=re.x-le.x, dy=re.y-le.y, d=Math.sqrt(dx*dx+dy*dy)||0.001;
+    var ex={x:dx/d,y:dy/d}, ey={x:-ex.y,y:ex.x};
+    var out=[];
+    for(var i=0;i<FEATURES.length;i++){
+      var p=lm[FEATURES[i][0]], w=FEATURES[i][1];
+      var px=p.x-mid.x, py=p.y-mid.y;
+      out.push((px*ex.x+py*ex.y)/d*w);
+      out.push((px*ey.x+py*ey.y)/d*w);
+    }
+    return out;
+  }
+  function descDistance(a,b){
+    var s=0; for(var i=0;i<a.length;i++){ var d=a[i]-b[i]; s+=d*d; }
+    return Math.sqrt(s);
+  }
+  function avgDescriptors(list){
+    if(!list.length) return null;
+    var out=new Array(list[0].length).fill(0);
+    list.forEach(function(v){ for(var i=0;i<v.length;i++) out[i]+=v[i]/list.length; });
+    return out;
+  }
+
+  function analyzeFace(lm){
+    var minX=1,maxX=0,minY=1,maxY=0,i,p;
+    for(i=0;i<468 && i<lm.length;i++){ p=lm[i];
+      if(p.x<minX)minX=p.x; if(p.x>maxX)maxX=p.x;
+      if(p.y<minY)minY=p.y; if(p.y>maxY)maxY=p.y; }
+    var w=maxX-minX, h=maxY-minY, rawCx=(minX+maxX)/2, cy=(minY+maxY)/2;
+    var le=avgPt(lm,33,133), re=avgPt(lm,362,263), eyeY=(le.y+re.y)/2;
+    var faceH=Math.max(0.01, lm[152].y-lm[10].y);
+    return {
+      lm:lm, minX:minX,maxX:maxX,minY:minY,maxY:maxY,w:w,h:h,
+      cx:1-rawCx, rawCx:rawCx, cy:cy,
+      yaw:-((lm[1].x-rawCx)/Math.max(0.01,w)),
+      pitch:(lm[1].y-eyeY)/faceH,
+      identity:null, idDist:null
+    };
+  }
+  function checkIdentity(face){
+    if(!enrolled){ face.identity=null; return; }
+    var frontalish=Math.abs(face.yaw)<=0.2 && Math.abs(face.cx-0.5)<=0.22 && face.w>=0.16 && face.w<=0.72;
+    if(!frontalish){ face.identity=null; return; }
+    var dist=descDistance(descriptor(face.lm), enrolled.identity);
+    smoothIdDist=(smoothIdDist===null)?dist:(smoothIdDist*0.6+dist*0.4);
+    face.idDist=smoothIdDist;
+    face.identity=(smoothIdDist<=(stateShown?0.54:0.44))?'his':'other';
+  }
+
+  /* ---------- tela: estado, leituras, direção ---------- */
+  function setSecret(show, reason){
+    stateShown=show;
+    secretPanel.classList.toggle('showing', show);
+    if(!show && reason) veilReason.textContent=reason;
+    guide.className='cam-guide'+(show?' good':(mode==='camera'&&lastFaces.length?' bad':''));
+  }
+  function setStatus(key,big,small,cls){
+    if(key===lastStatusKey) return;
+    lastStatusKey=key;
+    statusBig.textContent=big;
+    statusBig.className='big '+(cls||'');
+    statusSmall.textContent=small;
+  }
+  function setRead(el,val){ if(el.textContent!==val) el.textContent=val; }
+  function updateReadouts(faces){
+    if(!faces.length){
+      setRead(reads.pos,'—'); setRead(reads.turn,'—'); setRead(reads.dist,'—');
+      setRead(reads.count,'0'); setRead(reads.id,enrolled?'—':'Sem sincronizar');
+      dirs.left.className=''; dirs.center.className=''; dirs.right.className='';
+      return;
+    }
+    var f=faces[0];
+    var pos=f.cx<0.38?'Esquerda':(f.cx>0.62?'Direita':'Centro');
+    var turn=f.yaw<-0.08?'Pra esquerda':(f.yaw>0.08?'Pra direita':'De frente');
+    var dist=f.w<0.2?'Longe':(f.w>0.6?'Perto':'Boa');
+    setRead(reads.pos,pos); setRead(reads.turn,turn); setRead(reads.dist,dist);
+    setRead(reads.count,String(faces.length));
+    if(faces.length!==1) setRead(reads.id,'—');
+    else if(f.identity==='his') setRead(reads.id,'Sim, é você');
+    else if(f.identity==='other') setRead(reads.id,'Não é você');
+    else if(enrolled) setRead(reads.id,'Conferindo…');
+    else setRead(reads.id,'Sem sincronizar');
+    dirs.left.className=(pos==='Esquerda')?'active':'';
+    dirs.center.className=(pos==='Centro')?'active':'';
+    dirs.right.className=(pos==='Direita')?'active':'';
+  }
+
+  var REASONS={
+    none:['Escondido — sem rosto na câmera','Volta pra frente da câmera, no centro, que mostra de novo.','Sem rosto na frente'],
+    second:['Escondido — segundo rosto do lado','Apareceu outra pessoa. Só mostra com um rosto só: o seu.','Segundo rosto do lado'],
+    position:['Escondido — rosto fora do centro','Volta pro centro do círculo que mostra de novo.','Rosto fora do centro'],
+    turned:['Escondido — rosto virado','Olha de frente pra câmera que mostra de novo.','Rosto virado'],
+    far:['Escondido — rosto longe demais','Chega mais perto da câmera que mostra de novo.','Rosto longe demais'],
+    near:['Escondido — rosto perto demais','Afasta um pouquinho da câmera que mostra de novo.','Rosto perto demais'],
+    other:['Escondido — esse rosto não é o seu','O rosto na câmera é diferente do sincronizado. Só libera pro seu rosto, de frente.','Rosto diferente do seu'],
+    recognizing:['Escondido — reconhecendo seu rosto…','Fica de frente, no centro, um instante.','Reconhecendo seu rosto']
+  };
+  function evaluate(faces, opts){
+    opts=opts||{};
+    updateReadouts(faces);
+    var suffix=opts.sim?' (teste simulado, sem câmera)':'';
+    var reason=null;
+    if(faces.length===0) reason='none';
+    else if(faces.length>1) reason='second';
+    else{
+      var f=faces[0];
+      if(f.w<0.17) reason='far';
+      else if(f.w>0.66) reason='near';
+      else if(Math.abs(f.cx-0.5)>0.15 || Math.abs(f.cy-0.5)>0.22) reason='position';
+      else if(Math.abs(f.yaw)>0.15) reason='turned';
+      else if(f.identity==='other') reason='other';
+      else if(enrolled && f.identity!=='his') reason='recognizing';
+    }
+    if(reason){
+      goodSince=0;
+      setSecret(false, REASONS[reason][2]);
+      setStatus('hidden-'+reason+(opts.sim?'-sim':'')+(enrolled?'-enr':''),
+        REASONS[reason][0], REASONS[reason][1]+suffix, 'hidden-state');
+      return;
+    }
+    var now=Date.now();
+    if(!stateShown && !opts.immediate){
+      if(!goodSince) goodSince=now;
+      if(now-goodSince<250){
+        setSecret(false,'Reconhecendo seu rosto');
+        setStatus('recognizing-wait','Reconhecendo…','Um instante, conferindo seu rosto de frente.','hidden-state');
+        return;
+      }
+    }
+    setSecret(true);
+    if(enrolled || opts.sim){
+      setStatus('showing-his'+(opts.sim?'-sim':''),'Mostrando — é você, rosto reconhecido',
+        'Um rosto só, o seu, de frente e no centro. Sai do centro, vira o rosto ou chama alguém: esconde na hora.'+suffix,'showing');
+    }else{
+      setStatus('showing-any','Mostrando — só pra você',
+        'Sem rosto sincronizado, qualquer rosto de frente libera. Sincroniza o seu aqui embaixo pra travar só pra você.','showing');
+    }
+  }
+
+  /* ---------- desenho sobre a câmera ---------- */
+  function drawFaces(faces){
+    var W=canvas.clientWidth, H=canvas.clientHeight;
+    if(!W||!H) return;
+    if(canvas.width!==W) canvas.width=W;
+    if(canvas.height!==H) canvas.height=H;
+    ctx.clearRect(0,0,W,H);
+    faces.forEach(function(f){
+      var x=(1-f.maxX)*W, y=f.minY*H, w=(f.maxX-f.minX)*W, h=(f.maxY-f.minY)*H;
+      ctx.strokeStyle=stateShown||enrollActive?'#3ddc97':'#ffc24d';
+      ctx.lineWidth=3;
+      ctx.beginPath();
+      if(ctx.roundRect) ctx.roundRect(x,y,w,h,18); else ctx.rect(x,y,w,h);
+      ctx.stroke();
+      ctx.fillStyle='#00c2f0';
+      ctx.beginPath(); ctx.arc((1-f.lm[1].x)*W, f.lm[1].y*H, 4, 0, 7); ctx.fill();
+      if(enrollActive && STEPS[enrollStep].key==='olhos'){
+        EYE_POINTS.forEach(function(idx){
+          if(!f.lm[idx]) return;
+          var iris=(idx===468||idx===473);
+          ctx.fillStyle=iris?'#3ddc97':'#7fe3ff';
+          ctx.beginPath(); ctx.arc((1-f.lm[idx].x)*W, f.lm[idx].y*H, iris?5:2.6, 0, 7); ctx.fill();
+        });
+      }
+    });
+  }
+
+  /* ---------- qualidade da captura: luz, foco, distância ---------- */
+  var qCanvas=document.createElement('canvas'); qCanvas.width=64; qCanvas.height=64;
+  var qCtx=qCanvas.getContext('2d',{willReadFrequently:true});
+  function distScore(w, eyes){
+    if(eyes){
+      if(w<0.5) return clamp(w/0.5*70,0,70);
+      if(w<=0.78) return 100;
+      return clamp(100-(w-0.78)*160,55,100);
+    }
+    if(w<0.2) return clamp(w/0.2*62,0,62);
+    if(w<=0.6) return 88+12*(1-Math.abs(w-0.38)/0.24);
+    return clamp(100-(w-0.6)*150,50,100);
+  }
+  function computeQuality(face, eyes){
+    var vw=video.videoWidth, vh=video.videoHeight;
+    if(!vw||!vh) return null;
+    var sx=clamp((face.minX-0.03)*vw,0,vw-2), sy=clamp((face.minY-0.03)*vh,0,vh-2);
+    var sw=clamp((face.w+0.06)*vw,2,vw-sx), sh=clamp((face.h+0.06)*vh,2,vh-sy);
+    qCtx.drawImage(video,sx,sy,sw,sh,0,0,64,64);
+    var data;
+    try{ data=qCtx.getImageData(0,0,64,64).data; }catch(e){ return null; }
+    var lum=new Float32Array(64*64), sum=0, i;
+    for(i=0;i<64*64;i++){
+      lum[i]=0.299*data[i*4]+0.587*data[i*4+1]+0.114*data[i*4+2];
+      sum+=lum[i];
+    }
+    var avg=sum/(64*64), grad=0, n=0, x, y;
+    for(y=0;y<64;y++) for(x=1;x<64;x++){ grad+=Math.abs(lum[y*64+x]-lum[y*64+x-1]); n++; }
+    grad/=n;
+    var light=avg<=120?clamp(avg/120*100,0,100):clamp(100-(avg-150)/1.3,0,100);
+    var focus=clamp((grad-1.4)/8.5*100,0,100);
+    var dist=distScore(face.w, eyes);
+    var all=Math.round(light*0.3+focus*0.35+dist*0.35);
+    return {light:Math.round(light),focus:Math.round(focus),dist:Math.round(dist),all:all,avg:Math.round(avg)};
+  }
+  function setQBar(fillId,valId,val){
+    var fill=$(fillId), lab=$(valId);
+    fill.style.width=val+'%';
+    fill.className='q-fill'+(val>=60?' good':'');
+    lab.textContent=val+'%';
+  }
+  function updateQualityUI(q){
+    if(!q) return;
+    setQBar('qLightFill','qLightVal',q.light);
+    setQBar('qFocusFill','qFocusVal',q.focus);
+    setQBar('qDistFill','qDistVal',q.dist);
+    setQBar('qAllFill','qAllVal',q.all);
+    eQuality.textContent='Precisão da captura: '+q.all+'% · luz '+q.light+'% · foco '+q.focus+'% · distância '+q.dist+'%';
+  }
+  function qualityHint(q, eyes){
+    if(!q) return 'Não consegui medir a imagem. Tenta de novo.';
+    if(q.light<35) return 'Pouca luz no rosto: acende uma luz ou vira o rosto pra luz.';
+    if(q.dist<55) return eyes?'Chega mais perto: os olhos precisam ficar grandes na tela.':'Distância ruim: chega um pouco mais perto da câmera.';
+    if(q.focus<35) return 'Imagem borrada ou tremida: segura firme e limpa a lente da câmera.';
+    return 'Quase lá: segura firme, com luz no rosto, que ele captura sozinho.';
+  }
+  function qualityPass(q, eyes){
+    if(!q) return false;
+    return eyes ? (q.all>=58 && q.dist>=65 && q.light>=28 && q.focus>=20)
+                : (q.all>=48 && q.light>=22 && q.focus>=15);
+  }
+
+  /* ---------- fotos das capturas ---------- */
+  function capturePosePhoto(face){
+    var vw=video.videoWidth, vh=video.videoHeight, S=260;
+    var c=document.createElement('canvas'); c.width=S; c.height=S;
+    var g=c.getContext('2d');
+    var sizePx=face.w*2.1*vw;
+    var sx=clamp(face.rawCx*vw-sizePx/2,0,Math.max(0,vw-sizePx));
+    var sy=clamp(face.cy*vh-sizePx/2,0,Math.max(0,vh-sizePx));
+    var sw=Math.min(sizePx,vw-sx), sh=Math.min(sizePx,vh-sy);
+    g.translate(S,0); g.scale(-1,1);
+    g.drawImage(video,sx,sy,sw,sh,0,0,S,S);
+    return c.toDataURL('image/jpeg',0.82);
+  }
+  function captureEyesPhoto(face){
+    var lm=face.lm, vw=video.videoWidth, vh=video.videoHeight;
+    var x0=Math.min(lm[33].x,lm[263].x)-0.1, x1=Math.max(lm[33].x,lm[263].x)+0.1;
+    var y0=Math.min(lm[159].y,lm[386].y)-0.085, y1=Math.max(lm[145].y,lm[374].y)+0.085;
+    x0=clamp(x0,0,0.95); y0=clamp(y0,0,0.95); x1=clamp(x1,x0+0.05,1); y1=clamp(y1,y0+0.05,1);
+    var W=440,H=200;
+    var c=document.createElement('canvas'); c.width=W; c.height=H;
+    var g=c.getContext('2d');
+    g.drawImage(video,x0*vw,y0*vh,(x1-x0)*vw,(y1-y0)*vh,0,0,W,H);
+    EYE_POINTS.forEach(function(idx){
+      if(!lm[idx]) return;
+      var px=(lm[idx].x-x0)/(x1-x0)*W, py=(lm[idx].y-y0)/(y1-y0)*H;
+      var iris=(idx===468||idx===473);
+      g.fillStyle=iris?'#3ddc97':'#00c2f0';
+      g.strokeStyle='rgba(0,0,0,.65)'; g.lineWidth=1.4;
+      g.beginPath(); g.arc(px,py,iris?7:3.6,0,7); g.fill(); g.stroke();
+      if(iris){ g.strokeStyle='#3ddc97'; g.lineWidth=2.4;
+        g.beginPath(); g.arc(px,py,13,0,7); g.stroke(); }
+    });
+    var flipped=document.createElement('canvas'); flipped.width=W; flipped.height=H;
+    var fg=flipped.getContext('2d');
+    fg.translate(W,0); fg.scale(-1,1); fg.drawImage(c,0,0);
+    return flipped.toDataURL('image/jpeg',0.85);
+  }
+
+  /* ---------- cadastro guiado ---------- */
+  function poseCheck(stepKey, face){
+    var baseYaw=baseline?baseline.yaw:0, basePitch=baseline?baseline.pitch:face.pitch;
+    if(Math.abs(face.cx-0.5)>0.2 || Math.abs(face.cy-0.5)>0.24)
+      return {ok:false,hint:'Volta pro centro do círculo, sem sair da frente da câmera.'};
+    if(stepKey!=='olhos' && face.w<0.2) return {ok:false,hint:'Chega um pouco mais perto da câmera.'};
+    if(stepKey!=='olhos' && face.w>0.7) return {ok:false,hint:'Afasta um pouquinho da câmera.'};
+    switch(stepKey){
+      case 'frente':
+        if(Math.abs(face.yaw)>0.11) return {ok:false,hint:'Olha reto pra câmera, sem virar o rosto.'};
+        break;
+      case 'esquerda':
+        if(face.yaw>baseYaw-0.15) return {ok:false,hint:'Vira mais o rosto pra sua esquerda…'};
+        if(face.yaw<-0.52) return {ok:false,hint:'Virou demais: volta um pouquinho.'};
+        break;
+      case 'direita':
+        if(face.yaw<baseYaw+0.15) return {ok:false,hint:'Vira mais o rosto pra sua direita…'};
+        if(face.yaw>0.52) return {ok:false,hint:'Virou demais: volta um pouquinho.'};
+        break;
+      case 'cima':
+        if(Math.abs(face.yaw)>0.17) return {ok:false,hint:'Sem virar pros lados: só levanta o rosto.'};
+        if(face.pitch>basePitch-0.052) return {ok:false,hint:'Levanta mais o queixo, olhando pra cima…'};
+        break;
+      case 'baixo':
+        if(Math.abs(face.yaw)>0.17) return {ok:false,hint:'Sem virar pros lados: só abaixa o rosto.'};
+        if(face.pitch<basePitch+0.052) return {ok:false,hint:'Abaixa mais o queixo, olhando pra baixo…'};
+        break;
+      case 'olhos':
+        if(face.w<0.5) return {ok:false,hint:'Chega mais perto: os dois olhos precisam ficar grandes.'};
+        if(face.w>0.88) return {ok:false,hint:'Perto demais: afasta um pouquinho.'};
+        if(Math.abs(face.yaw)>0.11) return {ok:false,hint:'Olha reto pra câmera, os dois olhos de frente.'};
+        if(Math.abs(face.cx-0.5)>0.16) return {ok:false,hint:'Centraliza os olhos no meio da tela.'};
+        break;
+    }
+    return {ok:true,hint:STEPS[enrollStep].hint};
+  }
+  function updateEnrollUI(){
+    var step=STEPS[enrollStep];
+    eStep.textContent='PASSO '+(enrollStep+1)+' DE 6 — '+step.label.toUpperCase();
+    eInst.textContent=step.inst;
+    eHint.textContent=step.hint;
+    holdFill.style.width='0%';
+    var items=enrollStepsEl.children;
+    for(var i=0;i<items.length;i++){
+      items[i].className=captures[STEPS[i].key]?'done':(i===enrollStep?'current':'');
+      items[i].textContent=(captures[STEPS[i].key]?'✓ ':'')+(i+1)+' · '+STEPS[i].label;
+    }
+  }
+  function tryCapture(face, manual){
+    var step=STEPS[enrollStep], eyes=(step.key==='olhos');
+    var q=computeQuality(face, eyes);
+    lastQuality=q; updateQualityUI(q);
+    if(!qualityPass(q, eyes)){
+      eHint.textContent='Ainda não ficou boa. '+qualityHint(q, eyes)+' Ele repete até ficar boa.';
+      holdMs=0; holdSamples=[]; holdFill.style.width='0%';
+      qualityCooldownUntil=Date.now()+1000;
+      return false;
+    }
+    var samples=holdSamples.length?holdSamples:[descriptor(face.lm)];
+    captures[step.key]={
+      photo:eyes?captureEyesPhoto(face):capturePosePhoto(face),
+      descriptor:avgDescriptors(samples),
+      yaw:face.yaw, pitch:face.pitch, quality:q.all
+    };
+    if(step.key==='frente') baseline={yaw:face.yaw,pitch:face.pitch};
+    holdMs=0; holdSamples=[];
+    if(enrollStep>=STEPS.length-1){ finishEnroll(); return true; }
+    enrollStep++;
+    enrollLockUntil=Date.now()+750;
+    eStep.textContent='✓ '+step.label.toUpperCase()+' CAPTURADO';
+    eInst.textContent='Boa! Próximo: '+STEPS[enrollStep].label.toLowerCase();
+    eHint.textContent=STEPS[enrollStep].inst+' — '+STEPS[enrollStep].hint;
+    holdFill.style.width='100%';
+    var items=enrollStepsEl.children;
+    for(var i=0;i<items.length;i++){
+      items[i].className=captures[STEPS[i].key]?'done':(i===enrollStep?'current':'');
+      items[i].textContent=(captures[STEPS[i].key]?'✓ ':'')+(i+1)+' · '+STEPS[i].label;
+    }
+    setTimeout(function(){ if(enrollActive) updateEnrollUI(); },760);
+    return true;
+  }
+  function enrollTick(faces){
+    updateReadouts(faces);
+    setSecret(false,'Cadastrando seu rosto');
+    var now=Date.now(), dt=lastTickAt?Math.min(200,now-lastTickAt):50;
+    lastTickAt=now;
+    if(now<enrollLockUntil) return;
+    var step=STEPS[enrollStep], eyes=(step.key==='olhos');
+    if(faces.length===0){
+      holdMs=0; holdSamples=[]; holdFill.style.width='0%';
+      eHint.textContent='Não estou vendo seu rosto. Fica na frente da câmera, no centro.';
+      return;
+    }
+    if(faces.length>1){
+      holdMs=0; holdSamples=[]; holdFill.style.width='0%';
+      eHint.textContent='Só você na câmera pra cadastrar. A outra pessoa sai do enquadramento.';
+      return;
+    }
+    var face=faces[0];
+    if(now-lastQualityAt>280){
+      lastQualityAt=now;
+      lastQuality=computeQuality(face, eyes);
+      updateQualityUI(lastQuality);
+    }
+    var check=poseCheck(step.key, face);
+    if(!check.ok){
+      holdMs=0; holdSamples=[]; holdFill.style.width='0%';
+      guide.className='cam-guide bad';
+      eHint.textContent=check.hint;
+      return;
+    }
+    guide.className='cam-guide good';
+    if(now<qualityCooldownUntil){
+      eHint.textContent='Ajusta e segura de novo: '+qualityHint(lastQuality, eyes);
+      return;
+    }
+    eHint.textContent=eyes?'Segura aí, olhos bem abertos e nítidos…':'Segura assim, capturando…';
+    holdMs+=dt;
+    if(holdSamples.length<30) holdSamples.push(descriptor(face.lm));
+    holdFill.style.width=clamp(holdMs/750*100,0,100)+'%';
+    if(holdMs>=750) tryCapture(face,false);
+  }
+  function finishEnroll(){
+    var identity=avgDescriptors([captures.frente.descriptor, captures.olhos.descriptor]);
+    enrolled={v:2, savedAt:new Date().toISOString(), identity:identity, poses:captures};
+    var saved=saveEnrolled();
+    enrollActive=false;
+    overlay.style.display='none';
+    enrollStepsEl.style.display='none';
+    qualityBox.style.display='none';
+    btnCapture.style.display='none';
+    updateSyncUI();
+    lastStatusKey='';
+    setStatus('enrolled-done','Rosto sincronizado neste aparelho',
+      saved?'Cadastro completo: frente, lados, cima, baixo e olhos. Agora o segredo só abre pro seu rosto, de frente.'
+           :'Cadastro completo, mas neste navegador não deu pra salvar pra sempre: fica só nesta sessão. Abre no Chrome pra salvar no aparelho.',
+      'showing');
+    syncStatus.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  function cancelEnroll(msg){
+    enrollActive=false;
+    overlay.style.display='none';
+    enrollStepsEl.style.display='none';
+    qualityBox.style.display='none';
+    btnCapture.style.display='none';
+    updateSyncUI();
+    if(msg){ lastStatusKey=''; setStatus('enroll-cancel','Cadastro cancelado',msg,'hidden-state'); }
+  }
+  function startEnroll(){
+    if(enrollActive){ cancelEnroll(enrolled?'Seu cadastro anterior continua salvo.':'Nada foi salvo. Toca em sincronizar quando quiser.'); return; }
+    var begin=function(){
+      if(!running) return;
+      captures={}; baseline=null; enrollStep=0; holdMs=0; holdSamples=[]; lastTickAt=0;
+      enrollActive=true;
+      overlay.style.display='block';
+      enrollStepsEl.style.display='grid';
+      qualityBox.style.display='block';
+      btnCapture.style.display='block';
+      btnSync.textContent='Cancelar cadastro';
+      btnDelete.style.display='none';
+      updateEnrollUI();
+      lastStatusKey='';
+      setStatus('enrolling','Cadastrando seu rosto','Segue a instrução na câmera: frente, esquerda, direita, cima, baixo e olhos de perto.','hidden-state');
+      overlay.scrollIntoView({behavior:'smooth',block:'start'});
+    };
+    if(running) begin();
+    else startCamera().then(begin);
+  }
+
+  /* ---------- painel de sincronização ---------- */
+  function fmtDate(iso){
+    try{ return new Date(iso).toLocaleDateString('pt-BR'); }catch(e){ return ''; }
+  }
+  function updateSyncUI(){
+    if(enrollActive) return;
+    if(enrolled){
+      syncPhoto.src=enrolled.poses.frente.photo;
+      syncPhoto.style.display='block';
+      syncPlaceholder.style.display='none';
+      syncGallery.innerHTML='';
+      STEPS.forEach(function(step){
+        var cap=enrolled.poses[step.key];
+        if(!cap) return;
+        var fig=document.createElement('figure');
+        var img=document.createElement('img');
+        img.src=cap.photo; img.alt='Captura do seu rosto: '+step.label;
+        var capEl=document.createElement('figcaption');
+        capEl.textContent='✓ '+step.label;
+        fig.appendChild(img); fig.appendChild(capEl);
+        syncGallery.appendChild(fig);
+      });
+      syncGallery.style.display='grid';
+      syncStatus.textContent='Sincronizado neste aparelho em '+fmtDate(enrolled.savedAt)+
+        ' — frente, esquerda, direita, cima, baixo e olhos. O segredo só abre pro seu rosto.'+
+        (storageOK?'':' Atenção: neste navegador o salvamento não ficou permanente; abre no Chrome pra salvar pra sempre.');
+      btnSync.textContent='Refazer cadastro do rosto';
+      btnDelete.style.display='block';
+      btnDelete.textContent='Apagar foto salva';
+      deleteArmed=false;
+    }else{
+      syncPhoto.removeAttribute('src');
+      syncPhoto.style.display='none';
+      syncPlaceholder.style.display='grid';
+      syncGallery.innerHTML='';
+      syncGallery.style.display='none';
+      syncStatus.textContent='Ainda não sincronizado: por enquanto, qualquer rosto de frente libera o exemplo.'+
+        (storageOK?'':' Neste navegador o salvamento pode não ficar permanente; no Chrome ele salva no aparelho.');
+      btnSync.textContent='Sincronizar meu rosto';
+      btnDelete.style.display='none';
+    }
+    setRead(reads.id, enrolled?reads.id.textContent:'Sem sincronizar');
+  }
+
+  /* ---------- câmera + reconhecimento ---------- */
+  function loadFaceMeshLib(){
+    if(window.FaceMesh) return Promise.resolve();
+    if(loadPromise) return loadPromise;
+    loadPromise=new Promise(function(resolve,reject){
+      var s=document.createElement('script');
+      s.src=CDN+'face_mesh.js';
+      s.onload=function(){ resolve(); };
+      s.onerror=function(){ loadPromise=null; reject(new Error('lib')); };
+      document.head.appendChild(s);
+    });
+    return loadPromise;
+  }
+  function onResults(results){
+    busy=false;
+    var faces=[];
+    if(results && results.multiFaceLandmarks){
+      faces=results.multiFaceLandmarks.map(analyzeFace);
+    }
+    if(faces.length!==1) smoothIdDist=null;
+    else checkIdentity(faces[0]);
+    lastFaces=faces;
+    drawFaces(faces);
+    if(enrollActive) enrollTick(faces);
+    else evaluate(faces,{});
+  }
+  function loop(){
+    if(!running) return;
+    var now=Date.now();
+    if(video.readyState>=2 && !busy && now-lastSend>55){
+      lastSend=now; busy=true;
+      try{
+        var p=faceMesh.send({image:video});
+        if(p && p.catch) p.catch(function(){ busy=false; });
+      }catch(e){ busy=false; }
+    }
+    rafId=requestAnimationFrame(loop);
+  }
+  function clearSim(){
+    simBtns.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+  }
+  function camError(msg){
+    mode='idle'; running=false;
+    video.style.display='none'; simStage.style.display='block';
+    simCaption.textContent='Câmera não abriu — testa simulado aqui embaixo';
+    btnStart.style.display='block'; btnStart.disabled=false; btnStart.textContent='Permitir câmera e microfone';
+    btnStop.style.display='none';
+    setSecret(false,'Câmera não abriu');
+    lastStatusKey='';
+    setStatus('cam-error','Não consegui abrir a câmera',msg,'hidden-state');
+    updateReadouts([]);
+  }
+  function startCamera(){
+    if(running) return Promise.resolve();
+    clearSim();
+    mode='camera';
+    btnStart.disabled=true; btnStart.textContent='Abrindo câmera…';
+    lastStatusKey='';
+    setStatus('cam-opening','Pedindo permissão…','Câmera e microfone juntos, num pedido só. Toca em Permitir uma vez: depois fica salvo e liga sozinho, sem pedir de novo.','hidden-state');
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      camError('Este navegador não libera câmera aqui dentro. Abre esta página no Chrome e toca em Permitir câmera e microfone.');
+      return Promise.resolve();
+    }
+    var videoConstraints={facingMode:'user',width:{ideal:640},height:{ideal:480}};
+    var requestStream=function(){
+      return navigator.mediaDevices.getUserMedia({
+        video:videoConstraints, audio:true
+      }).then(function(s){
+        s.getAudioTracks().forEach(function(t){ t.stop(); });
+        return s;
+      }).catch(function(e){
+        var name=e&&e.name?e.name:'';
+        if(name==='NotFoundError'||name==='OverconstrainedError'){
+          return navigator.mediaDevices.getUserMedia({video:videoConstraints,audio:false});
+        }
+        if((name==='NotAllowedError'||name==='SecurityError') &&
+           navigator.permissions && navigator.permissions.query){
+          return navigator.permissions.query({name:'camera'}).then(function(p){
+            if(p.state==='granted')
+              return navigator.mediaDevices.getUserMedia({video:videoConstraints,audio:false});
+            throw e;
+          },function(){ throw e; });
+        }
+        throw e;
+      });
+    };
+    return requestStream().then(function(s){
+      stream=s;
+      video.srcObject=s;
+      video.style.display='block';
+      simStage.style.display='none';
+      return video.play();
+    }).then(function(){
+      lastStatusKey='';
+      setStatus('cam-loading','Carregando o reconhecimento de rosto…','Um instante: ele prepara a leitura do rosto e da direção aqui no aparelho.','hidden-state');
+      return loadFaceMeshLib();
+    }).then(function(){
+      if(!faceMesh){
+        faceMesh=new window.FaceMesh({locateFile:function(f){ return CDN+f; }});
+        faceMesh.setOptions({maxNumFaces:2,refineLandmarks:true,
+          minDetectionConfidence:0.5,minTrackingConfidence:0.5});
+        faceMesh.onResults(onResults);
+      }
+      running=true; busy=false; lastSend=0;
+      btnStart.style.display='none'; btnStart.disabled=false; btnStart.textContent='Permitir câmera e microfone';
+      btnStop.style.display='block';
+      lastStatusKey='';
+      setStatus('cam-on','Reconhecendo seu rosto…','Celular parado, rosto no centro do círculo. Ele fica sempre lendo a direção do rosto.','hidden-state');
+      loop();
+    }).catch(function(e){
+      if(stream){ stream.getTracks().forEach(function(t){ t.stop(); }); stream=null; video.srcObject=null; }
+      var name=e&&e.name?e.name:'';
+      if(e&&e.message==='lib')
+        camError('A câmera abriu, mas o reconhecimento não carregou (internet?). Confere a conexão e tenta de novo, ou testa simulado aqui embaixo.');
+      else if(name==='NotAllowedError'||name==='SecurityError')
+        camError('Permissão negada ou bloqueada aqui. Toca no botão grande Permitir câmera e microfone; se não pedir de novo, libera câmera e microfone nas configurações do navegador (Chrome) pra esta página e tenta de novo.');
+      else if(name==='NotFoundError'||name==='OverconstrainedError')
+        camError('Não achei câmera frontal neste aparelho. Testa o modo simulado aqui embaixo.');
+      else if(name==='NotReadableError')
+        camError('A câmera está ocupada por outro app. Fecha o outro app e toca de novo.');
+      else
+        camError('Algo bloqueou a câmera aqui. Abre esta página no Chrome, permite a câmera uma vez e tenta de novo.');
+    });
+  }
+  function stopCamera(){
+    if(enrollActive) cancelEnroll(null);
+    running=false; mode='idle';
+    if(rafId) cancelAnimationFrame(rafId);
+    if(stream){ stream.getTracks().forEach(function(t){ t.stop(); }); stream=null; }
+    video.srcObject=null; video.style.display='none';
+    simStage.style.display='block';
+    simFace1.style.left='50%'; simFace1.style.opacity='.45'; simFace1.style.filter='';
+    simFace2.style.opacity='0';
+    simCaption.textContent='Sua câmera aparece aqui';
+    btnStart.style.display='block'; btnStop.style.display='none';
+    lastFaces=[]; smoothIdDist=null;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    setSecret(false,'Ligue a câmera pra liberar');
+    lastStatusKey='';
+    setStatus('cam-off','Câmera desligada','Toca em Permitir câmera e microfone pra voltar ao modo segredo pelo rosto.','hidden-state');
+    updateReadouts([]);
+  }
+
+  /* ---------- teste simulado ---------- */
+  var SIMS={
+    center:{faces:[{cx:.5,cy:.5,w:.38,yaw:0,identity:'his'}],left:'50%',second:false,filter:'',
+      caption:'Simulado: seu rosto no centro, de frente'},
+    other:{faces:[{cx:.5,cy:.5,w:.38,yaw:0,identity:'other'}],left:'50%',second:false,filter:'hue-rotate(150deg)',
+      caption:'Simulado: outro rosto de frente, no centro'},
+    side:{faces:[{cx:.79,cy:.5,w:.36,yaw:.24,identity:'his'}],left:'79%',second:false,filter:'',
+      caption:'Simulado: seu rosto virado e fora do centro'},
+    second:{faces:[{cx:.4,cy:.5,w:.36,yaw:0,identity:'his'},{cx:.76,cy:.5,w:.3,yaw:0,identity:'other'}],
+      left:'40%',second:true,filter:'',caption:'Simulado: você e um segundo rosto do lado'},
+    none:{faces:[],left:'50%',second:false,filter:'',caption:'Simulado: nenhum rosto na câmera'}
+  };
+  function runSim(key){
+    if(running) stopCamera();
+    mode='sim';
+    var sim=SIMS[key];
+    simBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-sim')===key?'true':'false'); });
+    video.style.display='none'; simStage.style.display='block';
+    simFace1.style.left=sim.left;
+    simFace1.style.opacity=key==='none'?'0':'1';
+    simFace1.style.filter=sim.filter;
+    simFace2.style.left='76%';
+    simFace2.style.opacity=sim.second?'1':'0';
+    simCaption.textContent=sim.caption;
+    lastFaces=sim.faces;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    lastStatusKey='';
+    evaluate(sim.faces,{immediate:true,sim:true});
+  }
+
+  /* ---------- botões e início ---------- */
+  btnStart.addEventListener('click',function(){ startCamera(); });
+  btnStop.addEventListener('click',function(){ stopCamera(); });
+  btnSync.addEventListener('click',function(){ startEnroll(); });
+  btnCapture.addEventListener('click',function(){
+    if(!enrollActive) return;
+    if(lastFaces.length!==1){
+      eHint.textContent=lastFaces.length===0?'Não estou vendo seu rosto pra capturar.':'Só você na câmera pra capturar.';
+      return;
+    }
+    var check=poseCheck(STEPS[enrollStep].key, lastFaces[0]);
+    if(!check.ok){ eHint.textContent='Ainda não está na posição. '+check.hint; return; }
+    tryCapture(lastFaces[0],true);
+  });
+  btnDelete.addEventListener('click',function(){
+    if(!deleteArmed){
+      deleteArmed=true;
+      btnDelete.textContent='Tocar de novo pra apagar mesmo';
+      clearTimeout(deleteTimer);
+      deleteTimer=setTimeout(function(){ deleteArmed=false; btnDelete.textContent='Apagar foto salva'; },4000);
+      return;
+    }
+    clearTimeout(deleteTimer);
+    enrolled=null; smoothIdDist=null;
+    try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+    updateSyncUI();
+    lastStatusKey='';
+    setStatus('deleted','Foto e medida apagadas','Apaguei seu rosto sincronizado deste aparelho. Sem sincronizar, qualquer rosto de frente libera o exemplo.','hidden-state');
+    if(mode==='camera' && lastFaces.length) evaluate(lastFaces,{immediate:true});
+    else setSecret(false,'Ligue a câmera pra liberar');
+  });
+  simBtns.forEach(function(b){
+    b.addEventListener('click',function(){ runSim(b.getAttribute('data-sim')); });
+  });
+
+  loadEnrolled();
+  updateSyncUI();
+  updateReadouts([]);
+  setSecret(false, enrolled?'Ligue a câmera pra liberar':'Ligue a câmera pra liberar');
+  if(enrolled){
+    lastStatusKey='';
+    setStatus('welcome-enrolled','Seu rosto já está sincronizado',
+      'Liga a câmera: o segredo só abre pro seu rosto, de frente e no centro. Outro rosto ou alguém do lado esconde na hora.','hidden-state');
+  }
+  var autoPermissionTried=false;
+  (function autoAskPermission(){
+    if(autoPermissionTried || mode!=='idle' || running) return;
+    autoPermissionTried=true;
+    var ask=function(){ if(mode==='idle' && !running) startCamera(); };
+    if(!(navigator.permissions && navigator.permissions.query)){ ask(); return; }
+    var queryState=function(name){
+      return navigator.permissions.query({name:name}).then(
+        function(p){ return p.state; },
+        function(){ return 'prompt'; });
+    };
+    Promise.all([queryState('camera'),queryState('microphone')]).then(function(states){
+      if(states.indexOf('denied')>=0){
+        btnStart.style.display='block'; btnStart.disabled=false;
+        btnStart.textContent='Permitir câmera e microfone';
+        lastStatusKey='';
+        setStatus('perm-denied','Permissão bloqueada neste navegador',
+          'Câmera ou microfone estão bloqueados pra esta página, então o navegador não mostra o pedido de novo sozinho. Toca no botão grande acima; se não pedir, libera câmera e microfone nas configurações do navegador (Chrome) pra esta página e recarrega.',
+          'hidden-state');
+        return;
+      }
+      ask();
+    });
+  })();
+})();
+</script>
+</body>
+</html>
