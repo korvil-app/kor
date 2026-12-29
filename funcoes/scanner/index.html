@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>KORVIL</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#020b12;color:#e8fbff;overflow:hidden}
+button,input{font:inherit}
+button{min-height:44px;font-size:16px;padding:12px 16px;border:0;border-radius:14px;background:#00d5ff;color:#02131c;font-weight:800;cursor:pointer}
+button:active{transform:scale(.98)}
+button.alt{background:#0a2a3d;color:#e8fbff;border:1px solid #00d5ff66}
+button.ativo{background:#00d5ff;color:#02131c;border-color:#00d5ff}
+#tela{display:flex;flex-direction:row;height:100dvh;width:100vw}
+/* Câmera: maior e completa, sem cortar */
+#lado{flex:0 0 44%;min-width:0;display:flex;flex-direction:column;padding:10px;gap:6px}
+#cameraCaixa{flex:1;min-height:0;background:#000;border:2px solid #00d5ff;border-radius:18px;overflow:hidden;position:relative}
+#grade{position:absolute;inset:0;display:grid;gap:6px;padding:6px}
+#grade.uma{grid-template-columns:1fr;gap:0;padding:0}
+#grade.duas{grid-template-columns:1fr 1fr}
+#grade.varias{grid-template-columns:1fr 1fr;grid-auto-rows:1fr;overflow:auto}
+.tile{position:relative;min-width:0;min-height:0;background:#000;border:1px solid #00d5ff55;border-radius:12px;overflow:hidden}
+#grade.uma .tile{border:0;border-radius:0}
+.tile.clicavel{cursor:pointer}
+.tile video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+.tile .nome{position:absolute;left:6px;bottom:6px;max-width:calc(100% - 12px);background:rgba(2,19,28,.85);color:#9be9ff;border:1px solid #00d5ff66;border-radius:8px;padding:3px 8px;font-size:13px;line-height:1.3;pointer-events:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cameraVazia{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;color:#9be9ff;pointer-events:none}
+#cameraVazia .olho{font-size:52px;line-height:1;color:#00d5ff}
+#cameraVazia p{margin:0;font-size:16px;max-width:320px}
+#lado b{color:#00d5ff;text-align:center;font-size:17px;letter-spacing:.14em}
+#meio{flex:1;min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding:12px 12px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));gap:9px}
+h1{margin:0;color:#00d5ff;font-size:30px;letter-spacing:.08em;line-height:1.1}
+#status{margin:0;font-size:16px;color:#c9f4ff}
+#topo{display:flex;gap:8px}
+#ligar{font-size:24px;padding:18px;flex:1}
+#parar{flex:0 0 auto;padding:18px 22px;font-size:18px}
+#camerasBotoes{display:flex;gap:8px;flex-wrap:wrap}
+#camerasBotoes button{flex:1 1 170px;min-width:0;font-size:15px;padding:12px 8px}
+#listaCameras{display:none;flex-direction:column;gap:6px;max-height:34dvh;overflow:auto;background:#06202f;border:1px solid #00d5ff55;border-radius:14px;padding:8px}
+#listaCameras.aberta{display:flex}
+#listaCameras .cab{font-size:14px;color:#9be9ff;margin:2px 4px;line-height:1.4}
+.camBtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:#0a2a3d;color:#e8fbff;border:1px solid #00d5ff66;padding:10px 12px;width:100%}
+.camBtn small{color:#9be9ff;font-weight:400;font-size:13px;word-break:break-word}
+.camBtn.usando{border-color:#00d5ff;background:#06344a}
+#notaPermissao{margin:0;font-size:13px;line-height:1.4;color:#9be9ff}
+#log{flex:1 1 auto;min-height:0;overflow:auto;background:#06202f;border:1px solid #00d5ff55;padding:12px;border-radius:14px;font-size:16px;line-height:1.45}
+.msg{white-space:pre-wrap;word-break:break-word;margin:0 0 9px}
+.msg b{color:#00d5ff}
+#andamento{display:none;background:#06202f;border:1px solid #00d5ff;border-radius:12px;padding:9px 11px;font-size:14px;color:#9be9ff}
+#aovivo{display:none;background:#0a2a3d;border:1px dashed #00d5ff;border-radius:12px;padding:9px 11px;font-size:17px;word-break:break-word}
+#aovivo b{color:#00d5ff}
+.cod{background:#02131c;border:1px solid #00d5ff;border-radius:12px;padding:10px;margin:8px 0}
+.cod pre{white-space:pre-wrap;word-break:break-word;margin:8px 0;font-size:13px;max-height:220px;overflow:auto}
+.cod button{font-size:14px;padding:9px 13px;margin-right:8px;min-height:40px}
+#rodape{display:flex;gap:8px;flex-wrap:wrap}
+#rodape button{flex:1 1 160px;font-size:14px;padding:10px 8px}
+#escrever{display:flex;gap:8px;padding-right:74px}
+input{flex:1;min-width:0;min-height:48px;font-size:16px;padding:12px;border-radius:12px;border:1px solid #00d5ff;background:#02131c;color:#e8fbff}
+input::placeholder{color:#7fc9dd}
+#icone{position:fixed;right:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:60px;height:60px;min-height:60px;border-radius:50%;background:#041824;color:#00d5ff;border:2px solid #00d5ff;font-size:22px;z-index:9;box-shadow:0 0 18px #00d5ff88;padding:0}
+#icone.ligado{background:#00d5ff;color:#02131c}
+@media (max-width:760px){
+  #tela{flex-direction:column}
+  #lado{flex:0 0 36dvh;padding:8px 8px 2px}
+  #lado b{font-size:15px}
+  #meio{padding:8px 10px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));gap:7px}
+  h1{font-size:24px}
+  #status{font-size:15px}
+  #ligar{font-size:21px;padding:14px}
+  #parar{padding:14px 18px}
+  #camerasBotoes button{flex:1 1 140px;font-size:14px}
+  #listaCameras{max-height:30dvh}
+  .tile .nome{font-size:12px}
+  #icone{width:54px;height:54px;min-height:54px;right:10px}
+}
+</style>
+</head>
+<body>
+<div id="tela">
+  <div id="lado">
+    <div id="cameraCaixa">
+      <div id="grade" class="uma"></div>
+      <div id="cameraVazia"><div class="olho">◉</div><p>Câmera desligada.<br>Toque em <b>Ligar</b> e permita câmera e microfone — o celular pede uma vez só, depois fica salvo.</p></div>
+    </div>
+    <b>kor</b>
+  </div>
+  <div id="meio">
+    <h1 id="titulo">KORVIL</h1>
+    <p id="status">Toque em Ligar para eu ouvir e ver você.</p>
+    <div id="topo"><button id="ligar" type="button">Ligar</button><button id="parar" class="alt" type="button">Parar</button></div>
+    <div id="camerasBotoes">
+      <button id="escolherCamera" class="alt" type="button" aria-expanded="false">Escolher câmera</button>
+      <button id="todasCameras" class="alt" type="button">Usar todas as câmeras</button>
+    </div>
+    <div id="listaCameras" aria-live="polite"></div>
+    <p id="notaPermissao">Permissão uma vez só: câmera e microfone são pedidos juntos ao tocar em Ligar; depois fica salvo no navegador e não pede de novo — nem ao trocar de câmera, nem ao usar todas.</p>
+    <div id="log" aria-live="polite"></div>
+    <div id="andamento"></div>
+    <div id="aovivo"><b>Você:</b> <span id="aovivoTxt"></span></div>
+    <div id="rodape">
+      <button id="baixar" class="alt" type="button">Baixar arquivo completo</button>
+      <button id="copiar" class="alt" type="button">Copiar código completo</button>
+    </div>
+    <div id="escrever"><input id="txt" placeholder="ou escreva aqui" autocomplete="off"><button id="enviar" type="button">Enviar</button></div>
+  </div>
+</div>
+<button id="icone" type="button" title="Ligar ou parar" aria-label="Ligar ou parar">K-</button>
+<script>
+var rec=null,ouvindo=false,falando=false,processando=false,pendente="",stream=null,ultimo="",ultimoFinal="",ultimoFinalHora=0,ultimaFala="";
+/* Câmeras: cada câmera ligada fica em camerasAtivas (1 no modo normal,
+   várias no modo "todas juntas"). O microfone fica separado em audioStream,
+   pedido uma única vez junto com a primeira câmera; trocar de câmera só
+   mexe no vídeo, então a voz e o chat não param e nada é pedido de novo. */
+var camerasAtivas=[],audioStream=null,modoTodas=false,listaCameras=[];
+var memoria=[];try{memoria=JSON.parse(localStorage.getItem("korvil-memoria")||"[]")}catch(e){memoria=[]}
+function el(i){return document.getElementById(i)}
+function status(t){el("status").textContent=t}
+function log(q,t){var d=document.createElement("div");d.className="msg";var b=document.createElement("b");b.textContent=q+": ";d.appendChild(b);d.appendChild(document.createTextNode(t));el("log").appendChild(d);el("log").scrollTop=el("log").scrollHeight}
+function guardar(t){memoria.push(t);memoria=memoria.slice(-40);try{localStorage.setItem("korvil-memoria",JSON.stringify(memoria))}catch(e){}}
+function baixar(nome,t){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain;charset=utf-8"}));a.download=nome;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},400)}
+function copiarTexto(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){status("Copiado completo.")},function(){status("Não consegui copiar; usa Baixar.")})}else status("Não consegui copiar; usa Baixar.")}
+function mostrarCodigo(nome,t){ultimo=t;var d=document.createElement("div");d.className="cod";
+  var b=document.createElement("b");b.textContent=nome;d.appendChild(b);
+  var pre=document.createElement("pre");pre.textContent=t;d.appendChild(pre);
+  var bd=document.createElement("button");bd.type="button";bd.textContent="Baixar";bd.onclick=function(){baixar(nome,t)};
+  var bc=document.createElement("button");bc.type="button";bc.className="alt";bc.textContent="Copiar";bc.onclick=function(){copiarTexto(t)};
+  d.appendChild(bd);d.appendChild(bc);el("log").appendChild(d);el("log").scrollTop=el("log").scrollHeight}
+function andamento(t){var a=el("andamento");if(!t){a.style.display="none";a.textContent="";return}a.style.display="block";a.textContent="Em segundo plano: "+t}
+function norm(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
+
+/* ---------- Câmeras: nomes, lista real, troca e todas juntas ---------- */
+/* Nome amigável + nome real do aparelho: frontal/traseira do celular,
+   câmera do computador e webcam separada/USB, cada uma separada. */
+function rotuloCamera(rotuloReal,i){
+  var l=String(rotuloReal||"").trim(),baixo=l.toLowerCase(),tipo;
+  if(/usb|webcam|external|externa/.test(baixo))tipo="Webcam separada";
+  else if(/facing front|front|frontal|facetime|face time/.test(baixo))tipo="Frontal";
+  else if(/facing back|back|rear|traseira|environment/.test(baixo))tipo="Traseira";
+  else if(l)tipo="Câmera do aparelho";
+  else tipo="Câmera "+(i+1);
+  return l?tipo+" — "+l:tipo;
+}
+function sincronizarStream(){stream=camerasAtivas.length?camerasAtivas[0].stream:(audioStream||null)}
+function pararStream(s){if(s)s.getTracks().forEach(function(t){t.stop()})}
+function renderizarCameras(){
+  var grade=el("grade");grade.innerHTML="";
+  grade.className=camerasAtivas.length<=1?"uma":(camerasAtivas.length===2?"duas":"varias");
+  camerasAtivas.forEach(function(cam){
+    var tile=document.createElement("div");tile.className="tile";
+    var v=document.createElement("video");v.autoplay=true;v.playsInline=true;v.muted=true;v.srcObject=cam.stream;
+    tile.appendChild(v);
+    var nome=document.createElement("span");nome.className="nome";nome.textContent=cam.nome;tile.appendChild(nome);
+    if(modoTodas&&camerasAtivas.length>1){
+      tile.classList.add("clicavel");tile.setAttribute("role","button");tile.setAttribute("tabindex","0");
+      tile.title="Toque para ver só esta câmera grande";
+      tile.setAttribute("aria-label","Ver só a câmera "+cam.nome+" grande");
+      var escolher=function(){usarSoEsta(cam)};
+      tile.onclick=escolher;
+      tile.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();escolher()}};
+    }
+    grade.appendChild(tile);
+    if(v.play)v.play().catch(function(){});
+  });
+  el("cameraVazia").style.display=camerasAtivas.length?"none":"flex";
+  el("todasCameras").classList.toggle("ativo",modoTodas&&camerasAtivas.length>1);
+  sincronizarStream();
+  renderizarLista();
+}
+/* Volta para só uma câmera grande, sem pedir nada de novo:
+   ela já está ligada, só desliga as outras. */
+function usarSoEsta(cam){
+  camerasAtivas.forEach(function(c){if(c!==cam)pararStream(c.stream)});
+  camerasAtivas=[cam];modoTodas=false;
+  renderizarCameras();
+  status("Agora só esta câmera, grande: "+cam.nome+". Voz e chat continuam.");
+  log("KORVIL","Agora só a câmera "+cam.nome+", grande na tela. Toque em “Usar todas as câmeras” para juntar de novo.");
+}
+function renderizarLista(){
+  var caixa=el("listaCameras");
+  if(!caixa.classList.contains("aberta"))return;
+  caixa.innerHTML="";
+  var cab=document.createElement("p");cab.className="cab";
+  cab.textContent=listaCameras.length?
+    "Câmeras deste aparelho, cada uma separada. Toque numa para usar só ela, sem parar a voz:":
+    "Nenhuma câmera encontrada ainda. Toque em Ligar e permita câmera e microfone uma vez; depois a lista aparece aqui com os nomes reais.";
+  caixa.appendChild(cab);
+  listaCameras.forEach(function(dev){
+    var ligada=camerasAtivas.some(function(c){return dev.id&&c.id===dev.id});
+    var b=document.createElement("button");b.type="button";b.className="camBtn"+(ligada?" usando":"");
+    var forte=document.createElement("span");forte.textContent=dev.nome;b.appendChild(forte);
+    var miudo=document.createElement("small");
+    miudo.textContent=ligada?(camerasAtivas.length>1?"ligada agora, junto com as outras":"usando agora"):"toque para trocar para esta";
+    b.appendChild(miudo);
+    b.onclick=function(){trocarParaCamera(dev)};
+    caixa.appendChild(b);
+  });
+}
+/* Lista as câmeras reais do aparelho. Os nomes reais só aparecem depois
+   da permissão, por isso isto roda depois de ligar. */
+async function atualizarListaCameras(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.enumerateDevices)return listaCameras;
+  try{
+    var aparelhos=await navigator.mediaDevices.enumerateDevices();
+    var vistas={},cams=[];
+    aparelhos.forEach(function(d){
+      if(d.kind!=="videoinput")return;
+      var chave=d.deviceId||("sem-id-"+cams.length);
+      if(vistas[chave])return;vistas[chave]=true;
+      cams.push({id:d.deviceId||"",label:d.label||"",nome:rotuloCamera(d.label,cams.length)});
+    });
+    if(cams.length)listaCameras=cams;
+  }catch(e){}
+  renderizarLista();
+  return listaCameras;
+}
+/* Abre só o vídeo de uma câmera (sem microfone: ele já foi permitido
+   uma vez e continua ligado separado). */
+async function abrirVideo(dev){
+  var tentativas=[];
+  if(dev&&dev.id){
+    tentativas.push({video:{deviceId:{exact:dev.id}},audio:false});
+    tentativas.push({video:{deviceId:dev.id},audio:false});
+  }else if(dev&&/frontal/i.test(dev.nome))tentativas.push({video:{facingMode:"user"},audio:false});
+  else if(dev&&/traseira/i.test(dev.nome))tentativas.push({video:{facingMode:"environment"},audio:false});
+  else tentativas.push({video:true,audio:false});
+  var erro=null;
+  for(var i=0;i<tentativas.length;i++){
+    try{return await navigator.mediaDevices.getUserMedia(tentativas[i])}
+    catch(e){erro=e;if(e&&(e.name==="NotAllowedError"||e.name==="SecurityError"))break}
+  }
+  throw erro||new Error("camera");
+}
+function cameraDeStream(s,dev){
+  var faixa=s.getVideoTracks()[0];
+  var ajustes=faixa&&faixa.getSettings?faixa.getSettings():{};
+  return{
+    id:ajustes.deviceId||(dev&&dev.id)||"",
+    nome:(faixa&&faixa.label)?rotuloCamera(faixa.label,0):((dev&&dev.nome)||"Câmera"),
+    stream:s
+  };
+}
+/* Troca a câmera na hora, sem parar voz/chat e sem pedir permissão de novo. */
+async function trocarParaCamera(dev){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    status("Este navegador não abre câmera aqui. Abre no Chrome do moto g15.");return;
+  }
+  if(camerasAtivas.length===1&&dev.id&&camerasAtivas[0].id===dev.id){
+    status("Você já está usando esta câmera: "+camerasAtivas[0].nome+".");return;
+  }
+  if(!camerasAtivas.length&&!audioStream){await ligar();if(!camerasAtivas.length)return}
+  status("Trocando para a câmera "+dev.nome+"…");
+  var anteriores=camerasAtivas.slice(),novo=null;
+  try{novo=await abrirVideo(dev)}
+  catch(e){
+    /* Alguns aparelhos só abrem a outra câmera depois de desligar a atual. */
+    anteriores.forEach(function(c){pararStream(c.stream)});camerasAtivas=[];renderizarCameras();
+    try{novo=await abrirVideo(dev)}catch(e2){novo=null}
+    if(!novo){
+      var voltou=false;
+      for(var i=0;i<anteriores.length&&!voltou;i++){
+        try{var s=await abrirVideo(anteriores[i]);camerasAtivas=[cameraDeStream(s,anteriores[i])];voltou=true}catch(e3){}
+      }
+      modoTodas=false;renderizarCameras();
+      status("Não consegui ligar a câmera "+dev.nome+" neste aparelho agora."+(voltou?" Voltei para a câmera anterior.":" Toque em Ligar para tentar de novo."));
+      log("KORVIL","Não consegui trocar para "+dev.nome+" agora."+(voltou?" Mantive a câmera anterior ligada.":""));
+      return;
+    }
+    anteriores=[];
+  }
+  anteriores.forEach(function(c){pararStream(c.stream)});
+  camerasAtivas=[cameraDeStream(novo,dev)];modoTodas=false;
+  renderizarCameras();atualizarListaCameras();
+  status("Câmera trocada: "+camerasAtivas[0].nome+". Voz e chat continuam.");
+  log("KORVIL","Troquei para a câmera "+camerasAtivas[0].nome+", sem parar a voz.");
+}
+/* Liga todas as câmeras ao mesmo tempo, cada vídeo completo na grade
+   com o nome. Se o aparelho não deixar, avisa e mantém as que ligaram. */
+async function usarTodasCameras(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    status("Este navegador não abre câmera aqui. Abre no Chrome do moto g15.");return;
+  }
+  if(!camerasAtivas.length&&!audioStream){await ligar();if(!camerasAtivas.length)return}
+  await atualizarListaCameras();
+  if(listaCameras.length<=1){
+    status("Só encontrei 1 câmera neste aparelho, então não há outra para juntar.");
+    log("KORVIL","Só encontrei 1 câmera neste aparelho. Se ligar uma webcam separada, ela aparece na lista e dá para usar todas juntas.");
+    return;
+  }
+  status("Ligando todas as câmeras juntas…");
+  var falhas=[];
+  for(var i=0;i<listaCameras.length;i++){
+    var dev=listaCameras[i];
+    if(dev.id&&camerasAtivas.some(function(c){return c.id===dev.id}))continue;
+    try{
+      var s=await abrirVideo(dev);
+      camerasAtivas.push(cameraDeStream(s,dev));
+      modoTodas=camerasAtivas.length>1;
+      renderizarCameras();
+    }catch(e){falhas.push(dev.nome)}
+  }
+  modoTodas=camerasAtivas.length>1;
+  renderizarCameras();atualizarListaCameras();
+  if(falhas.length){
+    status("Liguei "+camerasAtivas.length+" de "+listaCameras.length+" câmeras juntas. As que ligaram continuam na tela.");
+    log("KORVIL","Liguei "+camerasAtivas.length+" de "+listaCameras.length+" câmeras ao mesmo tempo. Este aparelho/navegador não deixou ligar junto: "+falhas.join("; ")+". As que ligaram continuam na tela, completas e sem cortar. Toque numa para ver só ela grande.");
+  }else{
+    status("Todas as "+camerasAtivas.length+" câmeras ligadas juntas. Toque numa para ver só ela grande.");
+    log("KORVIL","Todas as "+camerasAtivas.length+" câmeras ligadas ao mesmo tempo, cada uma completa com o nome. Toque numa para ver só ela grande.");
+  }
+}
+async function abrirListaCameras(){
+  var caixa=el("listaCameras");
+  caixa.classList.add("aberta");el("escolherCamera").setAttribute("aria-expanded","true");
+  renderizarLista();
+  if(!camerasAtivas.length&&!audioStream)await ligar();
+  await atualizarListaCameras();
+  renderizarLista();
+}
+function ajudaPermissao(){
+  log("KORVIL","Permissão bloqueada. Para permitir uma vez e ficar salvo: 1) toca no cadeado ou no ícone de câmera na barra de endereço do Chrome; 2) abre Permissões; 3) deixa Câmera e Microfone em Permitir; 4) recarrega a página e toca em Ligar. Se abriu dentro do WhatsApp, abre esta página no Chrome, que ele guarda a permissão e não pede de novo.");
+}
+
+/* Respostas locais: aqui não há servidor /agente nem /ver.
+   Tudo roda neste aparelho: comandos na tela + respostas simples. */
+function respostaLocal(texto){
+  var t=norm(texto),url=texto.match(/https?:\/\/\S+/);
+  if(/lembra|guarda na memoria/.test(t)){guardar(texto);return "Guardei na memória, criador."}
+  if(/o que voce lembra|o que lembra|qual sua memoria/.test(t)){
+    return memoria.length?("Lembro: "+memoria.slice(-5).join(" | ")):"Ainda não guardei nada na memória, criador. Fala “lembra” junto do que quer guardar."}
+  if(url&&/abre|abrir|vai para|entra/.test(t)){window.open(url[0],"_blank");return "Abri o link na tela, criador."}
+  if(/fundo (preto|escuro)/.test(t)){document.body.style.background="#000";return "Mudei o fundo para preto."}
+  if(/fundo (branco|claro)/.test(t)){document.body.style.background="#f4f4f4";document.body.style.color="#111";return "Mudei o fundo para claro."}
+  if(/fundo (azul|normal|original)/.test(t)){document.body.style.background="#020b12";document.body.style.color="#e8fbff";return "Voltei o fundo original."}
+  if(/titulo/.test(t)){var novo=texto.replace(/.*t[ií]tulo( para| de)?/i,"").trim();el("titulo").textContent=novo||"KORVIL";return "Mudei o título na tela para "+el("titulo").textContent+"."}
+  if(/(cria|escreve|gera|faz)/.test(t)&&/(html|pagina)/.test(t)){
+    var pagina="<!DOCTYPE html>\n<html lang=\"pt-BR\"><head><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>KORVIL</title></head>\n<body style=\"font-family:system-ui;background:#020b12;color:#e8fbff\">\n<h1 style=\"color:#00d5ff\">KORVIL</h1>\n<p>"+texto+"</p>\n</body></html>";
+    mostrarCodigo("korvil-criacao.html",pagina);
+    return "Criei a página aqui na tela, criador. Dá para baixar e copiar."}
+  if(/(cria|escreve|gera|faz)/.test(t)&&/(texto|arquivo|codigo)/.test(t)){
+    mostrarCodigo("korvil-criacao.txt",texto);
+    return "Criei e mostrei na tela, criador. Dá para baixar e copiar aqui."}
+  if(/(baixa|baixar)/.test(t)&&ultimo){baixar("korvil-criacao.txt",ultimo);return "Baixei o arquivo completo."}
+  if(/(copia|copiar)/.test(t)&&ultimo){copiarTexto(ultimo);return "Copiei o código completo."}
+  if(/limpa|apaga a tela/.test(t)){el("log").innerHTML="";return "Limpei a tela."}
+  if(/^(oi|ola|eae|opa|bom dia|boa tarde|boa noite)\b/.test(t))return "Olá, criador. Estou ouvindo e vendo você. Fale comigo.";
+  if(/que horas|hora agora/.test(t))return "Agora são "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+".";
+  if(/que dia|data de hoje|dia e hoje/.test(t))return "Hoje é "+new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+".";
+  if(/quem e voce|seu nome|como voce se chama/.test(t))return "Eu sou o KORVIL, criador. Aqui estou rodando local neste aparelho, sem servidor.";
+  if(/o que voce (faz|sabe|consegue)|quais comandos|ajuda/.test(t))
+    return "Aqui, local neste aparelho, eu: ouço você e digito no chat, mostro a câmera completa, troco de câmera no botão Escolher câmera (frontal, traseira, câmera do computador e webcam separada, cada uma na lista), junto todas no botão Usar todas as câmeras, guardo na memória quando você fala “lembra”, abro link falado, mudo fundo e título, crio texto e página simples, baixo, copio e limpo a tela. A inteligência do servidor não está ligada aqui.";
+  if(/todas as cameras/.test(t)){usarTodasCameras();return "Ligando todas as câmeras juntas, criador."}
+  if(/escolher camera|trocar (de )?camera/.test(t)){abrirListaCameras();return "Abri a lista de câmeras, criador. Toque na que quer usar."}
+  if(/camera/.test(t)&&/(frontal|traseira|webcam)/.test(t)){
+    var quer=/frontal/.test(t)?/frontal/i:(/traseira/.test(t)?/traseira/i:/webcam/i);
+    var achou=listaCameras.filter(function(c){return quer.test(c.nome)})[0];
+    if(achou){trocarParaCamera(achou);return "Trocando para "+achou.nome+", criador."}
+    abrirListaCameras();
+    return "Essa câmera ainda não apareceu na lista, criador. Abri a lista com as câmeras deste aparelho."}
+  if(/camera|esta me vendo|ta me vendo|me enxerga/.test(t))
+    return camerasAtivas.length?("Câmera ligada aqui na tela, criador: "+camerasAtivas.map(function(c){return c.nome}).join("; ")+". A análise da imagem pelo servidor não está ligada aqui — só a câmera ao vivo."):"A câmera está desligada, criador. Toque em Ligar para eu ver você.";
+  if(/obrigado|valeu/.test(t))return "De nada, criador.";
+  if(/^(para|parar|desliga|desligar)$/.test(t)){setTimeout(function(){el("parar").click()},600);return "Parando, criador."}
+  return "Ouvi você, criador: “"+texto+"”. Aqui é teste local sem servidor, então respondo os comandos da tela. Fala “ajuda” para ouvir o que já funciona.";
+}
+
+function falar(t){
+  log("KORVIL",t);ultimaFala=norm(t);falando=true;andamento("falando com você…");
+  var acabou=false;
+  function done(){if(acabou)return;acabou=true;falando=false;andamento(ouvindo?"ouvindo você…":"");status(ouvindo?"Ouvindo e vendo você… fale.":"Parado. Toque em Ligar para continuar.")}
+  try{
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(t);u.lang="pt-BR";u.rate=1.05;u.onend=done;u.onerror=done;
+    speechSynthesis.speak(u);
+    setTimeout(done,Math.max(4000,t.length*110));
+  }catch(e){done()}
+}
+function responder(texto){
+  if(processando){pendente=texto;return}
+  processando=true;
+  guardar("Você: "+texto);
+  andamento("pensando aqui no aparelho…");
+  var resp=respostaLocal(texto);
+  guardar("KORVIL: "+resp);
+  falar(resp);
+  processando=false;
+  if(pendente){var p=pendente;pendente="";responder(p)}
+}
+function ouvirFinal(f){
+  f=f.trim();if(!f)return;
+  var agora=Date.now();
+  if(norm(f)===ultimoFinal&&agora-ultimoFinalHora<3000)return;
+  ultimoFinal=norm(f);ultimoFinalHora=agora;
+  if(falando){
+    if(/\bpara\b/.test(norm(f))){speechSynthesis.cancel();falando=false;status("Parei. Fale, criador.")}
+    return;
+  }
+  if(ultimaFala&&ultimaFala.indexOf(norm(f))>=0&&norm(f).length>8)return;
+  el("aovivo").style.display="none";el("aovivoTxt").textContent="";
+  log("Você",f);responder(f);
+}
+function iniciarReconhecimento(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){status("Este navegador não ouve voz. Abre no Chrome do moto g15; escrevendo já funciona.");log("KORVIL","Este navegador não tem reconhecimento de voz. A câmera e o chat escrito funcionam; para falar, abre no Chrome.");return false}
+  if(rec)return true;
+  rec=new SR();rec.lang="pt-BR";rec.continuous=false;rec.interimResults=true;rec.maxAlternatives=1;
+  rec.onresult=function(e){var f="",p="";
+    for(var i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)f+=e.results[i][0].transcript;else p+=e.results[i][0].transcript}
+    if(p&&!falando){el("aovivo").style.display="block";el("aovivoTxt").textContent=p;status("Ouvindo você…")}
+    if(f.trim())ouvirFinal(f)};
+  rec.onerror=function(e){
+    if(e.error==="not-allowed"||e.error==="service-not-allowed"){ouvindo=false;el("icone").classList.remove("ligado");status("Microfone bloqueado. Permite o microfone para este site no Chrome e toca em Ligar.");log("KORVIL","Erro do microfone: "+e.error);ajudaPermissao()}
+    else if(e.error!=="no-speech"&&e.error!=="aborted"){andamento("ouvido reiniciando ("+e.error+")…")}};
+  rec.onend=function(){if(ouvindo)setTimeout(function(){if(ouvindo&&rec)try{rec.start()}catch(e){}},350)};
+  ouvindo=true;
+  try{rec.start()}catch(e){}
+  return true;
+}
+function finalizarLigar(){
+  var temVideo=camerasAtivas.length>0,temAudio=!!(audioStream&&audioStream.getAudioTracks().length);
+  el("icone").classList.add("ligado");
+  andamento("câmera "+(temVideo?"ligada ("+camerasAtivas.map(function(c){return c.nome}).join("; ")+")":"sem vídeo")+", microfone "+(temAudio?"ligado":"sem áudio")+"; ouvindo você…");
+  status("Ouvindo e vendo você… fale.");
+  if(!iniciarReconhecimento())return;
+  falar("Estou ouvindo e vendo você, criador. Fale comigo.");
+}
+async function ligar(){
+  try{var u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch(e){}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    status("Este navegador não abre câmera aqui. Abre no Chrome do moto g15.");
+    log("KORVIL","Câmera não disponível neste navegador. Escrevendo já funciona.");
+    iniciarReconhecimento();return;
+  }
+  /* Já ligado: não pede permissão de novo, só garante a voz ouvindo. */
+  if(camerasAtivas.length){
+    el("icone").classList.add("ligado");
+    status("Já estou ligado, ouvindo e vendo você… fale.");
+    iniciarReconhecimento();return;
+  }
+  /* Microfone já permitido e ligado: abre só a câmera, sem pedir de novo. */
+  if(audioStream){
+    status("Ligando a câmera…");
+    try{
+      var soVideo=await abrirVideo({nome:"Frontal"});
+      camerasAtivas=[cameraDeStream(soVideo,null)];modoTodas=false;
+      renderizarCameras();atualizarListaCameras();finalizarLigar();
+    }catch(e){
+      status("Não consegui abrir a câmera ("+(e?e.name:"erro")+").");
+      if(e&&(e.name==="NotAllowedError"||e.name==="SecurityError"))ajudaPermissao();
+    }
+    return;
+  }
+  /* Primeira vez: câmera e microfone pedidos juntos, num pedido só.
+     Depois o navegador guarda a permissão e não pede de novo. */
+  status("Pedindo câmera e microfone juntos, uma vez só… toca em Permitir.");
+  var tentativas=[{video:{facingMode:"user"},audio:true},{video:true,audio:true},{video:{facingMode:"user"}},{audio:true}];
+  var pedido=null,ultimoErro=null;
+  for(var i=0;i<tentativas.length&&!pedido;i++){
+    try{pedido=await navigator.mediaDevices.getUserMedia(tentativas[i])}
+    catch(e){ultimoErro=e;if(e&&(e.name==="NotAllowedError"||e.name==="SecurityError"))break}
+  }
+  if(!pedido){
+    status("Não consegui abrir câmera/microfone ("+(ultimoErro?ultimoErro.name:"erro")+"). Permite uma vez e fica salvo; toca em Ligar de novo.");
+    log("KORVIL","Permissão negada ou aparelho ocupado: "+(ultimoErro?ultimoErro.name+" "+ultimoErro.message:""));
+    ajudaPermissao();
+    return;
+  }
+  /* Separa vídeo e microfone: trocar de câmera depois só mexe no vídeo. */
+  var faixasVideo=pedido.getVideoTracks(),faixasAudio=pedido.getAudioTracks();
+  audioStream=faixasAudio.length?new MediaStream(faixasAudio):null;
+  camerasAtivas=faixasVideo.length?[cameraDeStream(new MediaStream(faixasVideo),null)]:[];
+  modoTodas=false;
+  renderizarCameras();
+  atualizarListaCameras();
+  finalizarLigar();
+}
+el("ligar").onclick=ligar;
+el("icone").onclick=function(){ouvindo?el("parar").click():ligar()};
+el("escolherCamera").onclick=function(){
+  var caixa=el("listaCameras");
+  if(caixa.classList.contains("aberta")){
+    caixa.classList.remove("aberta");el("escolherCamera").setAttribute("aria-expanded","false");
+  }else abrirListaCameras();
+};
+el("todasCameras").onclick=function(){usarTodasCameras()};
+el("parar").onclick=function(){ouvindo=false;pendente="";andamento("");el("aovivo").style.display="none";el("icone").classList.remove("ligado");
+  if(rec){try{rec.stop()}catch(e){}rec=null}
+  try{speechSynthesis.cancel()}catch(e){}falando=false;
+  camerasAtivas.forEach(function(c){pararStream(c.stream)});camerasAtivas=[];
+  pararStream(audioStream);audioStream=null;modoTodas=false;
+  renderizarCameras();
+  status("Parado. Toque em Ligar para continuar.")};
+el("enviar").onclick=function(){var t=el("txt").value.trim();if(t){log("Você",t);el("txt").value="";responder(t)}};
+el("txt").addEventListener("keydown",function(e){if(e.key==="Enter")el("enviar").click()});
+function codigo(){return ultimo||"<!DOCTYPE html>\n"+document.documentElement.outerHTML}
+el("baixar").onclick=function(){baixar("korvil-completo.txt",codigo())};
+el("copiar").onclick=function(){copiarTexto(codigo())};
+log("KORVIL","Estou aqui, criador. Toque em Ligar e permita câmera e microfone uma vez só; depois fica salvo. Os botões Escolher câmera e Usar todas as câmeras trocam sem parar a voz. Aqui é teste local neste aparelho, sem servidor.");
+if(memoria.length)log("KORVIL","Lembro: "+memoria.slice(-3).join(" | "));
+/* Webcam ligada ou desligada depois: a lista se atualiza sozinha. */
+if(navigator.mediaDevices&&navigator.mediaDevices.addEventListener){
+  navigator.mediaDevices.addEventListener("devicechange",function(){
+    if(camerasAtivas.length||el("listaCameras").classList.contains("aberta"))atualizarListaCameras();
+  });
+}
+/* Se câmera e microfone já foram permitidos antes e ficaram salvos no
+   navegador, liga tudo sozinho ao abrir, sem pedir de novo nunca.
+   Na primeira vez espera o toque em Ligar, porque o Chrome só mostra o
+   pedido de permissão depois de um toque. */
+window.addEventListener("load",async function(){
+  try{
+    if(!navigator.permissions||!navigator.permissions.query)return;
+    var cam=await navigator.permissions.query({name:"camera"});
+    var mic=await navigator.permissions.query({name:"microphone"});
+    if(cam.state==="granted"&&mic.state==="granted")ligar();
+  }catch(e){}
+});
+</script>
+</body>
+</html>
