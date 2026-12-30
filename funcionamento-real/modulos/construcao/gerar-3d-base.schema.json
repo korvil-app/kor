@@ -1,0 +1,12 @@
+{
+  "funcao": "gerar-3d-base",
+  "categoria": "construcao",
+  "dona": "K-O.R",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

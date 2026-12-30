@@ -1,0 +1,12 @@
+{
+  "funcao": "parar-camera",
+  "categoria": "cameras",
+  "dona": "K-O.R",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "funcao": "maos-gestos",
+  "categoria": "visao",
+  "dona": "K-O.R",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

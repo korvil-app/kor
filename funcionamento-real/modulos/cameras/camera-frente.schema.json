@@ -1,0 +1,12 @@
+{
+  "funcao": "camera-frente",
+  "categoria": "cameras",
+  "dona": "K-O.R",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

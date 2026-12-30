@@ -1,0 +1,12 @@
+{
+  "funcao": "ler-tela",
+  "categoria": "leitura",
+  "dona": "K-O.R",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

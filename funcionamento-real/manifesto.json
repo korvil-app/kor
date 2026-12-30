@@ -1,0 +1,83 @@
+{
+  "ia": "K-O.R",
+  "repo": "korvil-app/kor",
+  "funcao": "cameras, visao e construcao visual",
+  "versao": "2026-12-30.1",
+  "ativacao": "automatica ao abrir",
+  "pecas": [
+    {
+      "nome": "MediaPipe",
+      "url": "https://github.com/google-ai-edge/mediapipe",
+      "licenca": "Apache-2.0",
+      "uso": "pose/maos/rosto"
+    },
+    {
+      "nome": "YOLOX",
+      "url": "https://github.com/Megvii-BaseDetection/YOLOX",
+      "licenca": "Apache-2.0",
+      "uso": "objetos ONNX"
+    },
+    {
+      "nome": "Tesseract.js",
+      "url": "https://github.com/naptha/tesseract.js",
+      "licenca": "Apache-2.0",
+      "uso": "OCR por"
+    },
+    {
+      "nome": "PaddleOCR",
+      "url": "https://github.com/PaddlePaddle/PaddleOCR",
+      "licenca": "Apache-2.0",
+      "uso": "OCR Android/PC"
+    },
+    {
+      "nome": "ONNX Runtime",
+      "url": "https://github.com/microsoft/onnxruntime",
+      "licenca": "MIT",
+      "uso": "runtime visao"
+    },
+    {
+      "nome": "Qwen3-VL",
+      "url": "https://github.com/QwenLM/Qwen3-VL",
+      "licenca": "Apache-2.0",
+      "uso": "imagem PC"
+    }
+  ],
+  "categorias": {
+    "cameras": [
+      "camera-frente",
+      "camera-tras",
+      "duas-cameras",
+      "virar-camera",
+      "parar-camera"
+    ],
+    "visao": [
+      "detectar-objetos",
+      "pose-corpo",
+      "maos-gestos",
+      "rosto",
+      "segmentar-pessoa"
+    ],
+    "leitura": [
+      "ocr-texto",
+      "ler-tela",
+      "descrever-imagem",
+      "identificar-visual",
+      "comparar-imagens"
+    ],
+    "construcao": [
+      "montar-visual",
+      "medir-proporcao",
+      "gerar-3d-base",
+      "iluminacao",
+      "exportar-visual"
+    ]
+  },
+  "regras": [
+    "um dono por funcao",
+    "sem apagar antigo",
+    "sem segredos",
+    "licenca respeitada",
+    "compactacao sem perda com hash",
+    "buscador confere licenca antes"
+  ]
+}

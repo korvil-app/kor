@@ -1,0 +1,12 @@
+{
+  "funcao": "camera-tras",
+  "categoria": "cameras",
+  "dona": "K-O.R",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}
