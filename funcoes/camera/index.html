@@ -1,0 +1,46 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Câmera do Kor</title>
+<style>body{margin:0;background:#041824;color:#e8fbff;font-family:system-ui}video{width:100%;height:62vh;object-fit:cover;background:#000}.botoes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:14px}button,a{border:1px solid #00d5ff;background:#0a2a3d;color:#e8fbff;border-radius:14px;padding:14px 6px;text-align:center;text-decoration:none;font-weight:700}</style></head>
+<body><video id="v" autoplay playsinline muted></video>
+<div class="botoes">
+<button onclick="foto()">Foto</button>
+<button onclick="gravar()" id="rec">Vídeo</button>
+<a href="https://korvil-app.github.io/kor/funcoes/scanner/index.html">Scanner</a>
+<a href="https://korvil-app.github.io/konversa/funcoes/leitura-labial/index.html">CLL</a>
+<a href="https://korvil-app.github.io/kor/funcoes/tela/anti-espiao/index.html">Anti-espião</a>
+<button onclick="trocar()">Trocar câmera</button>
+<button onclick="qr()">QR Code</button>
+<a href="https://korvil-app.github.io/korvil-app/funcoes/agrupamento/index.html">Agrupar</a>
+</div><p id="msg" style="padding:0 14px"></p>
+<script>
+var stream,frontal=true,gravador,partes=[];
+async function ligar(){
+ try{
+  if(stream)stream.getTracks().forEach(t=>t.stop());
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:frontal?'user':'environment'},audio:true});
+  document.getElementById('v').srcObject=stream;
+ }catch(e){document.getElementById('msg').textContent='Permita câmera e microfone uma vez.'}
+}
+function trocar(){frontal=!frontal;ligar()}
+function foto(){
+ var v=document.getElementById('v'),c=document.createElement('canvas');
+ c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);
+ var a=document.createElement('a');a.download='kor-foto.png';a.href=c.toDataURL();a.click();
+}
+function gravar(){
+ if(gravador&&gravador.state==='recording'){gravador.stop();document.getElementById('rec').textContent='Vídeo';return}
+ partes=[];gravador=new MediaRecorder(stream);
+ gravador.ondataavailable=e=>partes.push(e.data);
+ gravador.onstop=function(){
+  var a=document.createElement('a');a.download='kor-video.webm';
+  a.href=URL.createObjectURL(new Blob(partes,{type:'video/webm'}));a.click();
+ };
+ gravador.start();document.getElementById('rec').textContent='Parar';
+}
+async function qr(){
+ if(!('BarcodeDetector' in window)){document.getElementById('msg').textContent='QR não suportado neste navegador.';return}
+ var d=new BarcodeDetector({formats:['qr_code']});
+ var r=await d.detect(document.getElementById('v'));
+ document.getElementById('msg').textContent=r.length?r[0].rawValue:'Nenhum QR na tela.';
+}
+ligar();
+</script></body></html>
