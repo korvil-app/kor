@@ -1,0 +1,1493 @@
+{
+  "versao": "2026-12-30.1",
+  "geradoEm": "2026-12-30T18:17:03.980304+00:00",
+  "sequencia": [
+    "alfa guarda e lembra",
+    "kai entende, decide e comanda",
+    "kbd monta logica e codigo",
+    "kor ve camera, tela e imagem",
+    "konversa fala, ouve e traduz",
+    "forja constroi e instala",
+    "omega executa e conclui",
+    "ktp treina todas",
+    "alfa aprende e atualiza os pesos"
+  ],
+  "mentalidade": [
+    "um dono por funcao, sem duplicar funcao, todas funcionando ao mesmo tempo combinadas",
+    "nunca apagar nem substituir versoes antigas; versao nova entra como arquivo novo",
+    "baixar arquivo completo e copiar codigo completo sempre visiveis, nunca travado",
+    "auto-save de tudo, sem botao de salvar",
+    "chaves e tokens so no cofre do aparelho, nunca em codigo, repo, download ou copia",
+    "nao mudar nada que KORVIL nao mandou mudar",
+    "so chamar de real o que foi testado; teste no aparelho dele e a prova",
+    "aprender com cada uso, ideia nova e correcao, atualizando indice, treino e pesos",
+    "nomes falados sem ponto nem traco: Kai, KBD, KOR, Sok, Kod"
+  ],
+  "repos": {
+    "alfa": {
+      "ia": "ALFA",
+      "funcao": "cerebro, memoria, fonte, backup e laboratorio",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "laboratorio/renderizador.html",
+        "prompt-master/",
+        "cerebro/",
+        "funcionamento-real/"
+      ]
+    },
+    "kai": {
+      "ia": "K-A.I",
+      "funcao": "pensamento, ideias e prompts, zero voz",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "prompt-master/index.html",
+        "funcionamento-real/"
+      ]
+    },
+    "kbd": {
+      "ia": "K-B.D",
+      "funcao": "logica, dados e codigo em todas as linguagens, incluindo K-O.D",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "versoes/interna/logica/",
+        "funcionamento-real/"
+      ]
+    },
+    "kor": {
+      "ia": "K-O.R",
+      "funcao": "cameras, imagens, visual e construcao",
+      "arquivos": 103,
+      "bytes": 96888,
+      "pastas": {
+        "funcionamento-real": 103
+      },
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "konversa": {
+      "ia": "K-ONVERSA",
+      "funcao": "toda voz, conversa, mensagens e pronuncia",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "index.html (dicionario de pronuncia)",
+        "funcionamento-real/"
+      ]
+    },
+    "keditor": {
+      "ia": "K-EDITOR",
+      "funcao": "imagem e video",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "sok": {
+      "ia": "S.O.K",
+      "funcao": "sistema operacional, controla tudo",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "forja": {
+      "ia": "FORJA",
+      "funcao": "gera, cria, constroi e instala",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "k-onvertor/",
+        "funcionamento-real/"
+      ]
+    },
+    "omega": {
+      "ia": "OMEGA",
+      "funcao": "executa e conclui",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "sistemak": {
+      "ia": "SISTEMA K",
+      "funcao": "documentos e servicos",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "ktp": {
+      "ia": "K-TP",
+      "funcao": "treinamento personalizado e treina as IAs",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "versoes/interna/treinamento/",
+        "funcionamento-real/"
+      ]
+    },
+    "kafortunado": {
+      "ia": "K-AFORTUNADO",
+      "funcao": "financas e empreendedorismo",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "kalma": {
+      "ia": "K-ALMA",
+      "funcao": "saude e beleza",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "kloja": {
+      "ia": "K.L",
+      "funcao": "so vende, a loja",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "komfome": {
+      "ia": "K-OMFOME",
+      "funcao": "so comida",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "klone": {
+      "ia": "K-LONE",
+      "funcao": "clona e recria personalizado, sem plagio",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "kod": {
+      "ia": "K-O.D",
+      "funcao": "linguagem propria KORVIL",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "linguagem/",
+        "funcionamento-real/"
+      ]
+    }
+  },
+  "arquivos": [
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/README.md",
+      "tamanho": 301,
+      "sha": "34fd05594218e3da36b6690b4b8d8459f53ff3f5",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/buscador-importador.js",
+      "tamanho": 261,
+      "sha": "3e4a542d8be515b86112ddee63be5613a37a6cf5",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/buscador-importador.py",
+      "tamanho": 802,
+      "sha": "b88b9b0dca44c9c159ca201f96aa228baec144cb",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/compactacao.js",
+      "tamanho": 237,
+      "sha": "26e9c058fb61a097287f6cc7376ad23758b883bd",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/corretor-identificador.js",
+      "tamanho": 309,
+      "sha": "3455f69b1eda437fc5993fc07e3b5ea066878988",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/index.html",
+      "tamanho": 3975,
+      "sha": "2b5caed91bc6b4d7a2507b94df88c3d3b7a12a29",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "pagina",
+      "extensao": "html",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/konector.js",
+      "tamanho": 201,
+      "sha": "c6f4e08e5afa5155b7a1509c9c19800aa95f014e",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/manifesto.json",
+      "tamanho": 1865,
+      "sha": "cc04766563eea4429a25a24a49207b33b2067ed0",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/nucleo.js",
+      "tamanho": 2493,
+      "sha": "062922e2975e8f71d764b2da73f7327e1cab81f6",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/cameras/camera-frente.js",
+      "tamanho": 629,
+      "sha": "32f93dccea71c90f8d4e8b37a83501d4d5bcb60c",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/cameras/camera-frente.py",
+      "tamanho": 394,
+      "sha": "0c725a76a61b3dee4c651c938eb492c009acff7f",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/cameras/camera-frente.schema.json",
+      "tamanho": 182,
+      "sha": "5fb23dce80c35add5411ffc67a39ebc070080f30",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/cameras/camera-tras.js",
+      "tamanho": 619,
+      "sha": "1e6595a3b88cc1b694fa916b876b700950cd3ac9",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/cameras/camera-tras.py",
+      "tamanho": 388,
+      "sha": "98d22bef85fac171f578a2b0f714ab8bf0a1eb0f",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/cameras/camera-tras.schema.json",
+      "tamanho": 180,
+      "sha": "392eb03edec2c9ddcd440fea6645f758e9635433",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/cameras/duas-cameras.js",
+      "tamanho": 624,
+      "sha": "8b6370f6f36b730afdcd9a4bedb365361778377d",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/cameras/duas-cameras.py",
+      "tamanho": 391,
+      "sha": "0662dbea4b9466462f22ba94f334b676760d3db6",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/cameras/duas-cameras.schema.json",
+      "tamanho": 181,
+      "sha": "5af6e8b99a9beb5b26ce55a2b9b02a6a9e90c30d",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/cameras/parar-camera.js",
+      "tamanho": 624,
+      "sha": "735313c3fa076442cc84f5ea5bb7f29bf84e9a4d",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/cameras/parar-camera.py",
+      "tamanho": 391,
+      "sha": "390ca89cfd58889429f6547be12b98515b6300cd",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/cameras/parar-camera.schema.json",
+      "tamanho": 181,
+      "sha": "c52d878f192f76d7a11f66ac22677ef3f405703c",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/cameras/virar-camera.js",
+      "tamanho": 624,
+      "sha": "70614f3807429ae2f7f606a5cf45841bc942f101",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/cameras/virar-camera.py",
+      "tamanho": 391,
+      "sha": "e222d2d7d16f5fe77041d8730b6a8a2e3f4731eb",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/cameras/virar-camera.schema.json",
+      "tamanho": 181,
+      "sha": "bde18669b392b0fcc2b346d0a96141584fc2625d",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/visao/detectar-objetos.js",
+      "tamanho": 636,
+      "sha": "eb6c5594bb6400c350dc00b7c128fe67a2d33714",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/visao/detectar-objetos.py",
+      "tamanho": 399,
+      "sha": "09b034d9fd73ca8ec5bca14acd765e16f32ecaaf",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/visao/detectar-objetos.schema.json",
+      "tamanho": 183,
+      "sha": "fd7126b705bdbcad09dc64be61d0ee5bcaee8683",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/visao/maos-gestos.js",
+      "tamanho": 611,
+      "sha": "6acdb354fd17e561d82399d5c138e92f879d165a",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/visao/maos-gestos.py",
+      "tamanho": 384,
+      "sha": "1a44bc3e92c682c75793d3fbbea32a0f424fc724",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/visao/maos-gestos.schema.json",
+      "tamanho": 178,
+      "sha": "0fa62241e650c7255bafaf84e0dd1e20dda2a120",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/visao/pose-corpo.js",
+      "tamanho": 606,
+      "sha": "9c6f0fc50156bc5c3db38ce8eaf4c5c5d022a559",
+      "dona": "kalma",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/visao/pose-corpo.py",
+      "tamanho": 381,
+      "sha": "d494b44f79410659a151ef4e10688fd341c61530",
+      "dona": "kalma",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/visao/pose-corpo.schema.json",
+      "tamanho": 177,
+      "sha": "1c4d510361560fff906832cdaa27302f2a897e14",
+      "dona": "kalma",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/visao/rosto.js",
+      "tamanho": 581,
+      "sha": "f57df57aa8f693645cac20c52cde46c68f827543",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/visao/rosto.py",
+      "tamanho": 366,
+      "sha": "4b55dcdce61420e5a590a262024321946145ec87",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/visao/rosto.schema.json",
+      "tamanho": 172,
+      "sha": "8ac54ed94bba8eb9bdfa4ef424417efeb34d14d0",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/visao/segmentar-pessoa.js",
+      "tamanho": 636,
+      "sha": "ed5dc99b96a089fe2cb6025a1c0917062b5e4526",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/visao/segmentar-pessoa.py",
+      "tamanho": 399,
+      "sha": "2094e85183d6121831fe3a4833495b4c10915f7f",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/visao/segmentar-pessoa.schema.json",
+      "tamanho": 183,
+      "sha": "059610504ee36fb7986f6229103c85462fe0145d",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/leitura/comparar-imagens.js",
+      "tamanho": 644,
+      "sha": "9a3893575c05397db45d0d40ece49764a2a088df",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/leitura/comparar-imagens.py",
+      "tamanho": 403,
+      "sha": "2bfbbb32cd56bb7041492f735cb1f58a3b6d1635",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/leitura/comparar-imagens.schema.json",
+      "tamanho": 185,
+      "sha": "6a7daeb38bda18ef00fb893be14727066b6f2aaa",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/leitura/descrever-imagem.js",
+      "tamanho": 644,
+      "sha": "797a49596d83c82968f4f3a92b7281edc27641a4",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/leitura/descrever-imagem.py",
+      "tamanho": 403,
+      "sha": "a6e90f64b72bbb79cebb4a9fa5007b3f12a03ed3",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/leitura/descrever-imagem.schema.json",
+      "tamanho": 185,
+      "sha": "5f5fff66e9781e8bd2a2fc19bb7d6791a3a61472",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/leitura/identificar-visual.js",
+      "tamanho": 654,
+      "sha": "0544a24f3d98588cfb3b2b8a7e07e255834f2290",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/leitura/identificar-visual.py",
+      "tamanho": 409,
+      "sha": "5eba8d6c16e14c0715166946f72fd4daa2efa5b6",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/leitura/identificar-visual.schema.json",
+      "tamanho": 187,
+      "sha": "06a0ebe7e935ef35eb17ba9086cc486b054b4114",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/leitura/ler-tela.js",
+      "tamanho": 604,
+      "sha": "9bab9062cb44e072062f0fc7b1eabb9c9389563b",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/leitura/ler-tela.py",
+      "tamanho": 379,
+      "sha": "47ab8e4f2362b3c5e25499d7133884b2f106bfcb",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/leitura/ler-tela.schema.json",
+      "tamanho": 177,
+      "sha": "d9c7969ecb5f90d9fb4448e1a61e610ffe4a0e4b",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/leitura/ocr-texto.js",
+      "tamanho": 609,
+      "sha": "94ced124af17e7adde9feeb3b4e434232dfaf1ef",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/leitura/ocr-texto.py",
+      "tamanho": 382,
+      "sha": "2eeef39cd65394f958e905db454ab6eef917e359",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/leitura/ocr-texto.schema.json",
+      "tamanho": 178,
+      "sha": "c30f489bb7cb9a59b75a3bfdaa32630c21826b0d",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/construcao/exportar-visual.js",
+      "tamanho": 651,
+      "sha": "8a7c143dcf9f361444431ac73b7f31438a72787d",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/construcao/exportar-visual.py",
+      "tamanho": 406,
+      "sha": "2a1f9e12194e61d322fcccc4ca56123a9f432a39",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/construcao/exportar-visual.schema.json",
+      "tamanho": 187,
+      "sha": "99ec1799730c3d1b1b4523103d41d46d137bf0d1",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/construcao/gerar-3d-base.js",
+      "tamanho": 641,
+      "sha": "83c2a6a8d0cc319db38e7490e8b4271fca63c30d",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/construcao/gerar-3d-base.py",
+      "tamanho": 400,
+      "sha": "cfd930bd4a2180a4a924b689f2d13162a8c0578f",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/construcao/gerar-3d-base.schema.json",
+      "tamanho": 185,
+      "sha": "c17a972954e01c690e2f8d5dc30ac4f1257e96d2",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/construcao/iluminacao.js",
+      "tamanho": 626,
+      "sha": "469a7711c28dc3535fee752b526ff6192c34f00f",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/construcao/iluminacao.py",
+      "tamanho": 391,
+      "sha": "0d4bceaff34f564616d2b2625c213e66e88fd32c",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/construcao/iluminacao.schema.json",
+      "tamanho": 182,
+      "sha": "98f9e0dcd0a9cb1dd97cd6e69075ccc21819cf00",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/construcao/medir-proporcao.js",
+      "tamanho": 651,
+      "sha": "853196c11b4538ae581398645626013911fc5578",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/construcao/medir-proporcao.py",
+      "tamanho": 406,
+      "sha": "e9e22ebd5366939d8944875b502d84275f006a5f",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/construcao/medir-proporcao.schema.json",
+      "tamanho": 187,
+      "sha": "661cd68178ed6d0d6476d75d2be5441a2c09930a",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/construcao/montar-visual.js",
+      "tamanho": 641,
+      "sha": "9182c3bddbb1d787ba0c514a38a65c969549b47b",
+      "dona": "kor",
+      "combinadas": [
+        "forja"
+      ],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/construcao/montar-visual.py",
+      "tamanho": 400,
+      "sha": "46f41e207ea1e801785af9830169c52810acfed5",
+      "dona": "kor",
+      "combinadas": [
+        "forja"
+      ],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/modulos/construcao/montar-visual.schema.json",
+      "tamanho": 185,
+      "sha": "3f4f64f1cefcaa988b9c988d87d455605f712359",
+      "dona": "kor",
+      "combinadas": [
+        "forja"
+      ],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/testes/cameras-camera-frente.md",
+      "tamanho": 161,
+      "sha": "93486508bfdc3827800a6c7809e04dc1b05d4c14",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/testes/cameras-camera-tras.md",
+      "tamanho": 157,
+      "sha": "8f517351cdc114b022d8261a5a9adab2004c7da8",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/testes/cameras-duas-cameras.md",
+      "tamanho": 159,
+      "sha": "e7f74cc65941476ae7b8e4768a91b512452b6c82",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/testes/cameras-parar-camera.md",
+      "tamanho": 159,
+      "sha": "e4405a64504f82a587d68d55710818652adb2b23",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/testes/cameras-virar-camera.md",
+      "tamanho": 159,
+      "sha": "e11ddf153b7a44627de16bbae2dc66de661e7442",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/testes/construcao-exportar-visual.md",
+      "tamanho": 165,
+      "sha": "0ec93431da94981fc7b6a151e87f9e982d52c9fa",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/testes/construcao-gerar-3d-base.md",
+      "tamanho": 161,
+      "sha": "7537c2682b6003d70e830b15f2e0b3e2ef115124",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/testes/construcao-iluminacao.md",
+      "tamanho": 155,
+      "sha": "1384859e40155122edd4387a71517ac206381e44",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/testes/construcao-medir-proporcao.md",
+      "tamanho": 165,
+      "sha": "e6b9c83518052e85abd33beb7bcafa9ea2c2d71e",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/testes/construcao-montar-visual.md",
+      "tamanho": 161,
+      "sha": "1fb3cddad3b93544ee250f111f405d75c16bb285",
+      "dona": "kor",
+      "combinadas": [
+        "forja"
+      ],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/testes/leitura-comparar-imagens.md",
+      "tamanho": 167,
+      "sha": "14db6de9b43c9dde37c36fd9d5b9b933ded68385",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/testes/leitura-descrever-imagem.md",
+      "tamanho": 167,
+      "sha": "7f7d80d0793b0351b65d3ee1e130bfd96c6c3878",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/testes/leitura-identificar-visual.md",
+      "tamanho": 171,
+      "sha": "86592f21c20784ba05224d91616eb5976c7b7bda",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/testes/leitura-ler-tela.md",
+      "tamanho": 151,
+      "sha": "4a0247891ec3a0c7fde872fb3ec7efb501d33bba",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/testes/leitura-ocr-texto.md",
+      "tamanho": 153,
+      "sha": "ba0b317a135b06da8d8ca01c7231cd079ddde99d",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/testes/visao-detectar-objetos.md",
+      "tamanho": 167,
+      "sha": "4ccd7d9564a8b2baf03c9d4d36d45ea24dbd3ade",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/testes/visao-maos-gestos.md",
+      "tamanho": 157,
+      "sha": "d1d2af93ad9008345e229b6e9891634c672c6f61",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/testes/visao-pose-corpo.md",
+      "tamanho": 155,
+      "sha": "8ed9511a17afa24a2afe5d79b3db4d589ea12d9e",
+      "dona": "kalma",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/testes/visao-rosto.md",
+      "tamanho": 145,
+      "sha": "f3bcc6e40a42bd9073a1cc661fbb725fac56984f",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/testes/visao-segmentar-pessoa.md",
+      "tamanho": 167,
+      "sha": "67ceacb872bd1c36b7603cebbabff8b20941965b",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/reconhecimento-geral/README.md",
+      "tamanho": 833,
+      "sha": "e4d9c8f909573cce3da7e4af0a839f45721c4fde",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/reconhecimento-geral/cerebro-aprendizado.js",
+      "tamanho": 1503,
+      "sha": "d8872329be8f417d48420ac08ae3e45d090de627",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/reconhecimento-geral/cerebro-aprendizado.py",
+      "tamanho": 934,
+      "sha": "f4020ad7a6a91c4adf7f46bde01719dbae5350ee",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/reconhecimento-geral/identificador-intencao.js",
+      "tamanho": 1212,
+      "sha": "51bb1e1e50281fc4ef37bde36dc9f1ce2ebd0386",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/reconhecimento-geral/identificador-intencao.py",
+      "tamanho": 1078,
+      "sha": "eab2cae7d43f0273fc9a8974208535e4c3b7a6d5",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/reconhecimento-geral/index.html",
+      "tamanho": 12916,
+      "sha": "b0024bd9d6af61b42409726c15d5b0f59ef42856",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "pagina",
+      "extensao": "html",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/reconhecimento-geral/indice-criacoes.json",
+      "tamanho": 3618,
+      "sha": "a74e6c3bc06791ff8a68b6487985b00339db4db0",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/reconhecimento-geral/kod-konector-tempo-real.js",
+      "tamanho": 1843,
+      "sha": "8f178bf4f87b2cb549715c3bbb5a67d0396cf1ec",
+      "dona": "kod",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/reconhecimento-geral/manifesto-aprendizado.json",
+      "tamanho": 4810,
+      "sha": "1f7d9c991b12ff3ea6544a1f4a41276a9f933bbd",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/reconhecimento-geral/manifesto-reconhecimento.json",
+      "tamanho": 2418,
+      "sha": "66c5b01208232cc4e23babb97689a3252def2a53",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/reconhecimento-geral/mapa-geral.js",
+      "tamanho": 12642,
+      "sha": "59ea8ffafe8ebb40b5f08c81464bfbf57bdcde07",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/reconhecimento-geral/mapa-geral.json",
+      "tamanho": 12622,
+      "sha": "ee20ae24eae45675d6b7996de3c50a6e4027867d",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/reconhecimento-geral/teste-reconhecimento.mjs",
+      "tamanho": 570,
+      "sha": "2d146d226b6619bd897ab5c36cddc15fe2fc9cc8",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "mjs",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kor",
+      "caminho": "funcionamento-real/reconhecimento-geral/treinamento-da-ia.json",
+      "tamanho": 2189,
+      "sha": "940e48ee7e026d3dfacc4dd262b60f8c6f4206b2",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    }
+  ],
+  "funcoes": [],
+  "criacoes": [
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "laboratorio/renderizador.html"
+    },
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "prompt-master/"
+    },
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "cerebro/"
+    },
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kai",
+      "dona": "kai",
+      "caminho": "prompt-master/index.html"
+    },
+    {
+      "repo": "kai",
+      "dona": "kai",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kbd",
+      "dona": "kbd",
+      "caminho": "versoes/interna/logica/"
+    },
+    {
+      "repo": "kbd",
+      "dona": "kbd",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kor",
+      "dona": "kor",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "konversa",
+      "dona": "konversa",
+      "caminho": "index.html (dicionario de pronuncia)"
+    },
+    {
+      "repo": "konversa",
+      "dona": "konversa",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "keditor",
+      "dona": "keditor",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "sok",
+      "dona": "sok",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "forja",
+      "dona": "forja",
+      "caminho": "k-onvertor/"
+    },
+    {
+      "repo": "forja",
+      "dona": "forja",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "omega",
+      "dona": "omega",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "sistemak",
+      "dona": "sistemak",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "ktp",
+      "dona": "ktp",
+      "caminho": "versoes/interna/treinamento/"
+    },
+    {
+      "repo": "ktp",
+      "dona": "ktp",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kafortunado",
+      "dona": "kafortunado",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kalma",
+      "dona": "kalma",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kloja",
+      "dona": "kloja",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "komfome",
+      "dona": "komfome",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "klone",
+      "dona": "klone",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kod",
+      "dona": "kod",
+      "caminho": "linguagem/"
+    },
+    {
+      "repo": "kod",
+      "dona": "kod",
+      "caminho": "funcionamento-real/"
+    }
+  ],
+  "resumo": {
+    "repositorios": 17,
+    "arquivos": 103,
+    "funcoes": 0,
+    "criacoes": 26,
+    "conteudosLidos": 0
+  },
+  "nota": "Indice inicial gerado do que ja e conhecido deste repositorio e das criacoes das 17 IAs. Ao abrir a pagina, o indexador le a arvore real dos 17 repositorios e atualiza este entendimento automaticamente."
+}
