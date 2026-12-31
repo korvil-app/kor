@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K-O.R — Câmera e visão</title><style>*{box-sizing:border-box}body{margin:0;background:#050510;color:#eef;font-family:system-ui,Arial,sans-serif;padding:16px;max-width:860px;margin:auto}
+h1{font-size:22px}h2{font-size:17px;margin-top:26px}.card{background:#101024;border:1px solid #00e5ff;border-radius:16px;padding:14px;margin:10px 0}
+button{background:#00e5ff;color:#000;border:0;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer;margin:4px}
+button.sec{background:#1c1c38;color:#eef;border:1px solid #00e5ff}input,textarea,select{width:100%;background:#0a0a1c;color:#eef;border:1px solid #444;border-radius:10px;padding:10px;margin:5px 0}
+small{color:#aab}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tabs button{opacity:.55}.tabs button.on{opacity:1}
+details{background:#101024;border:1px solid #333;border-radius:14px;padding:12px;margin:8px 0}summary{cursor:pointer;font-weight:700}
+.switch{float:right}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#00e5ff;color:#000;padding:10px 18px;border-radius:99px;font-weight:700;display:none}
+img.logo{width:54px;height:54px;object-fit:contain;vertical-align:middle}video,canvas,img.prev{max-width:100%;border-radius:14px;background:#000}
+.orb{width:150px;height:150px;border-radius:50%;margin:20px auto;background:radial-gradient(circle at 35% 35%,#fff,#00e5ff 45%,#000);animation:p 2s infinite alternate}
+@keyframes p{from{transform:scale(.94)}to{transform:scale(1.05)}}.bar{height:14px;background:#222;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#00e5ff}
+a{color:#00e5ff}</style></head><body>
+<img class="logo" src="../icon.svg" onerror="this.remove()" alt=""> <b>K-O.R — Câmera e visão</b>
+<p><small>Funcionamento recriado de forma original para o KORVIL, grátis e no navegador, sem chave paga. Limites reais no README desta pasta.</small></p>
+<h2>Câmera e visão</h2><video id="cam" autoplay playsinline muted></video>
+<div class="row"><button onclick="startCam()">Ligar câmera</button><button class="sec" onclick="stopCam()">Desligar</button>
+<button onclick="photo()">Tirar foto</button><button class="sec" onclick="scan()">Ler código (se o aparelho suportar)</button></div>
+<canvas id="shot" width="640" height="480"></canvas><div id="info"></div>
+<h2>Ampliação local da imagem</h2><input type="file" accept="image/*" id="file"><br>
+<img class="prev" id="img" alt=""><label>Zoom <input type="range" id="zoom" min="1" max="4" step="0.1" value="1"></label>
+<p><small>Arraste a imagem ampliada para ver o detalhe. Gerar/editar imagem é do K-EDITOR: <a href="https://korvil-app.github.io/keditor/funcionamento-recriado-v1/">abrir</a>.</small></p><div class="toast" id="toast"></div>
+<script>const $=id=>document.getElementById(id);function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
+let stream;async function startCam(){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});$('cam').srcObject=stream;toast('Câmera ligada')}catch(e){toast('Permita a câmera para usar')}}
+function stopCam(){if(stream)stream.getTracks().forEach(t=>t.stop());$('cam').srcObject=null}
+function photo(){const c=$('shot'),x=c.getContext('2d');x.drawImage($('cam'),0,0,c.width,c.height);
+ const a=document.createElement('a');a.download='kor-foto.png';a.href=c.toDataURL();a.textContent='Baixar foto';$('info').replaceChildren(a)}
+async function scan(){if(!('BarcodeDetector' in window))return toast('Este aparelho não tem leitor de código no navegador');
+ try{const d=new BarcodeDetector();const r=await d.detect($('cam'));$('info').textContent=r.length?r.map(x=>x.rawValue).join(' · '):'Nenhum código na imagem'}catch(e){toast('Não consegui ler agora')}}
+$('file').onchange=e=>{const f=e.target.files[0];if(f)$('img').src=URL.createObjectURL(f)};
+$('zoom').oninput=e=>{$('img').style.transform='scale('+e.target.value+')';$('img').style.transformOrigin='center'};</script></body></html>
