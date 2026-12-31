@@ -1,0 +1,18 @@
+{
+  "nome": "kor-ativacao-teclado",
+  "versao": "v2",
+  "marcador": "kor-ativacao-teclado v2 acompanhamento-tela postagem 2026-12-31",
+  "dono": "K-O.R",
+  "local": "gesto/teclado-holografico-ativacao/v2/",
+  "funcoes": [
+    "ativacao por gesto",
+    "sincronizacao das duas maos",
+    "acompanhamento de tela em tempo real automatico ao ativar o teclado"
+  ],
+  "mostra_camera": false,
+  "interligacao": {
+    "sistemak": "tecnologia/acessibilidade/teclado-holografico/v4/",
+    "armageddon": "vigilancia/bloqueio-teclado-holografico/v2/"
+  },
+  "teste_moto_g15": "pendente"
+}
