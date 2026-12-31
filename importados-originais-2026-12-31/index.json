@@ -1,0 +1,13 @@
+{
+ "repo": "kor",
+ "data": "2026-12-31",
+ "arquivos": [
+  "bibliotecas-todos-repos-v1/kor/biblioteca-korvil/README.md",
+  "bibliotecas-todos-repos-v1/kor/biblioteca-korvil/index.html",
+  "camera-de-casa/ESPERAR-CAMERAS.bat",
+  "camera-de-casa/INSTALAR-PYTHON-E-CONECTAR.bat",
+  "camera-de-casa/conectar-cameras.py",
+  "camera-de-casa/esperar-cameras.py",
+  "korvil-pesquisa-combinada-v1/repos/kor/chamada-pesquisa.js"
+ ]
+}

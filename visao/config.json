@@ -1,0 +1,11 @@
+{
+ "ia": "kor",
+ "funcao": "visao",
+ "versao": "v2-frente1-2026-12-31",
+ "base_codigo_aberto": "MediaPipe Tasks Vision (Google, Apache-2.0)",
+ "cdn_oficial": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10",
+ "offline_principal": "analise de pixels local (brilho, cor dominante) e deteccao de movimento entre quadros — sem modelo, sem API",
+ "exige_download": "Landmarks/objetos: download da biblioteca MediaPipe (CDN) + arquivo de modelo .task na 1a vez (internet; tamanho conforme a tarefa, de MBs a dezenas de MB) e permissao de camera. Depois cache. Sem download, so pixels/movimento executam.",
+ "teste": "node teste-offline.mjs",
+ "api": "so agrega; nenhuma chave neste pacote"
+}
