@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K-O.R — Câmera, movimento e luz (local)</title>
+<link rel="stylesheet" href="camera-movimento/estilo.css">
+<style>
+#video{width:100%;max-height:55vh;background:#000;border:1px solid #4b2a8f;border-radius:14px;object-fit:cover}
+#trilho{height:12px;background:#120a33;border-radius:99px;overflow:hidden}
+#barra{height:100%;width:0;background:linear-gradient(90deg,#6d3df0,#37c8ff);transition:width .3s}
+</style></head>
+<body>
+<header><h1>K<b>-</b>O.R</h1><div class="sub">Câmera deste aparelho, movimento e luz · tudo local, nada é enviado</div></header>
+<main>
+<section class="card">
+<video id="video" autoplay playsinline muted></video>
+<div class="linha"><button id="ligar" class="primario">Ligar câmera</button>
+<button id="parar">Desligar</button><button id="trocar">Trocar frontal/traseira</button>
+<button id="foto">Tirar foto</button><button id="lanterna">Lanterna</button></div>
+<div class="linha"><label style="margin:0"><input id="espelho" type="checkbox" checked style="width:auto"> imagem espelhada</label>
+<label style="margin:0"><input id="apitar" type="checkbox" style="width:auto"> falar “movimento detectado”</label>
+<span id="aviso"></span></div>
+<p><span id="movimento">Movimento: —</span> · <span id="luz">Luz: —</span></p>
+<div id="trilho"><div id="barra"></div></div>
+<label>Sensibilidade do movimento (menor = detecta mais fácil)</label>
+<input id="sensibilidade" type="range" min="2" max="50" value="10">
+<p class="mut">Detecção por diferença de quadros neste aparelho, quadro pequeno para não travar. Não reconhece pessoas nem objetos.</p></section>
+
+<section class="card"><h2>Eventos neste aparelho</h2><div id="eventos"></div>
+<div class="linha"><button id="limpar-eventos" class="perigo">Apagar eventos</button></div></section>
+
+<section class="card"><h2>Câmera de casa</h2>
+<p class="mut">Esta página usa só a câmera deste aparelho. Câmera de casa de verdade precisa da ponte já existente (<code>camera-de-casa/</code>) ligada na rede da casa — sem essa ponte, não prometo imagem da casa aqui.</p></section>
+</main>
+<script src="camera-movimento/visao.js"></script>
+<script src="camera-movimento/app.js"></script>
+</body></html>
